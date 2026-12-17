@@ -4,6 +4,8 @@ A support agent for developers using FastAPI. It answers questions from the offi
 
 > **Status: week 1 of 6.** Ingestion, retrieval, cited answers, a web UI, two swappable backends (free local + hosted) and both eval baselines are done. See the [roadmap](#roadmap).
 
+![The web UI answering a question, with a code example and a citation to the exact doc section](docs/screenshot.png)
+
 ## How it works
 
 ```
