@@ -1,0 +1,40 @@
+[project]
+name = "docops-agent"
+version = "0.1.0"
+description = "Documentation support agent with grounded answers, citations and an eval suite"
+readme = "README.md"
+authors = [
+    { name = "Muhammad Sameer", email = "samxxr200@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.22.0",
+    "fastapi>=0.168.1",
+    "python-dotenv>=1.2.4",
+    "qdrant-client[fastembed]>=1.20.1",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.uv.build-backend]
+module-name = "docops"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
