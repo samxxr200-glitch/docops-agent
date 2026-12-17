@@ -1,0 +1,240 @@
+/* docops UI — warm paper/ink, one teal accent, system + mono type.
+   Deliberately not: Inter/Roboto, purple→indigo gradients, feature-card rows,
+   glow/shimmer/pulse. Hierarchy comes from size, color and space — not bold. */
+
+:root {
+  --paper: #fbfaf8;
+  --surface: #ffffff;
+  --ink: #18181b;
+  --muted: #6b6b70;
+  --faint: #ecebe6;
+  --hair: #e0ded7;
+  --accent: #0b7a6e;
+  --accent-weak: #e7f2f0;
+  --danger: #9a5b2a;
+
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --radius: 10px;
+  --maxw: 720px;
+}
+
+[data-theme="dark"] {
+  --paper: #0e0f11;
+  --surface: #16181b;
+  --ink: #ececed;
+  --muted: #9a9aa0;
+  --faint: #212327;
+  --hair: #2a2d31;
+  --accent: #35c9b5;
+  --accent-weak: #11312e;
+  --danger: #d39a6a;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: slide 1.1s ease-in-out infinite;
+  z-index: 10;
+}
+@keyframes slide {
+  0% { background-position: -40% 0; }
+  100% { background-position: 140% 0; }
+}
+
+/* ---- top bar ---- */
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--s4) var(--s5);
+  border-bottom: 1px solid var(--faint);
+}
+.brand { display: flex; align-items: center; gap: var(--s2); font-family: var(--mono); font-size: 13px; }
+.mark {
+  width: 16px; height: 16px; border-radius: 4px; background: var(--accent);
+  display: inline-block; position: relative;
+}
+.mark::after {
+  content: ""; position: absolute; inset: 4px 3px;
+  border-top: 1.4px solid var(--surface); border-bottom: 1.4px solid var(--surface);
+}
+.wordmark { font-weight: 500; letter-spacing: -0.01em; }
+.sep, .scope { color: var(--muted); }
+.top-right { display: flex; align-items: center; gap: var(--s3); }
+.badge {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em;
+  text-transform: uppercase; color: var(--accent);
+  background: var(--accent-weak); border: 1px solid transparent;
+  padding: 3px var(--s2); border-radius: 999px;
+}
+.icon-btn {
+  display: grid; place-items: center; width: 30px; height: 30px;
+  border: 1px solid var(--hair); border-radius: 8px;
+  background: var(--surface); color: var(--muted); cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+}
+.icon-btn:hover { color: var(--ink); border-color: var(--muted); }
+
+/* ---- stage ---- */
+.stage {
+  flex: 1; width: 100%; max-width: var(--maxw);
+  margin: 0 auto; padding: var(--s8) var(--s5) var(--s7);
+}
+.intro { margin-bottom: var(--s6); }
+h1 {
+  margin: 0 0 var(--s3); font-size: 30px; line-height: 1.15;
+  font-weight: 600; letter-spacing: -0.02em;
+}
+.lede { margin: 0; max-width: 54ch; color: var(--muted); font-size: 16px; }
+
+/* ---- ask field ---- */
+.ask { margin-bottom: var(--s4); }
+.field {
+  display: flex; align-items: center; gap: var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--hair); border-radius: var(--radius);
+  padding: var(--s3) var(--s3) var(--s3) var(--s4);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-weak);
+}
+.field-icon { color: var(--muted); flex: none; }
+#q {
+  flex: 1; border: 0; background: transparent; color: var(--ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.5; padding: var(--s1) 0;
+}
+#q:focus { outline: none; }
+#q::placeholder { color: var(--muted); }
+.hint {
+  font-family: var(--mono); font-size: 12px; color: var(--muted);
+  border: 1px solid var(--hair); border-radius: 6px;
+  padding: 1px 6px; flex: none;
+}
+.go {
+  font-family: var(--sans); font-size: 14px; font-weight: 500;
+  color: var(--surface); background: var(--accent);
+  border: 0; border-radius: 8px; padding: var(--s2) var(--s4);
+  cursor: pointer; flex: none; transition: opacity .15s ease;
+}
+.go:hover { opacity: .9; }
+.go:disabled { opacity: .5; cursor: default; }
+
+/* ---- example chips ---- */
+.examples { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s6); }
+.chip {
+  font-size: 13px; color: var(--muted);
+  background: transparent; border: 1px solid var(--hair); border-radius: 999px;
+  padding: 5px var(--s3); cursor: pointer; text-align: left;
+  transition: color .15s ease, border-color .15s ease;
+}
+.chip:hover { color: var(--ink); border-color: var(--muted); }
+
+/* ---- result ---- */
+.result { border-top: 1px solid var(--faint); padding-top: var(--s6); }
+.answer {
+  font-size: 16px; line-height: 1.7;
+}
+.answer p { margin: 0 0 var(--s4); }
+.answer pre {
+  margin: 0 0 var(--s4); padding: var(--s4);
+  background: var(--surface); border: 1px solid var(--faint); border-radius: var(--radius);
+  overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.55;
+}
+.answer code {
+  font-family: var(--mono); font-size: 0.88em;
+  background: var(--faint); padding: 1px 5px; border-radius: 5px;
+}
+.answer pre code { background: transparent; padding: 0; }
+.answer sup a {
+  font-family: var(--mono); font-size: 11px; color: var(--accent);
+  text-decoration: none; padding: 0 1px; font-weight: 500;
+}
+.answer sup a:hover { text-decoration: underline; }
+
+.refused {
+  display: flex; gap: var(--s3); align-items: flex-start;
+  color: var(--danger); font-size: 15px;
+  background: var(--surface); border: 1px dashed var(--hair);
+  border-radius: var(--radius); padding: var(--s4);
+}
+
+/* ---- citations ---- */
+.cites { margin-top: var(--s5); }
+.cites-label, .srcs-label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: var(--s3);
+}
+.cite {
+  display: flex; gap: var(--s3); align-items: baseline;
+  padding: var(--s3) 0; border-top: 1px solid var(--faint); text-decoration: none; color: inherit;
+}
+.cite:hover .cite-title { color: var(--accent); }
+.cite-num {
+  font-family: var(--mono); font-size: 12px; color: var(--accent);
+  flex: none; width: 1.4em;
+}
+.cite-body { min-width: 0; }
+.cite-title { font-size: 14px; font-weight: 500; transition: color .15s ease; }
+.cite-url { font-family: var(--mono); font-size: 12px; color: var(--muted); word-break: break-all; }
+
+/* ---- meta + sources ---- */
+.meta {
+  display: flex; flex-wrap: wrap; gap: var(--s4);
+  margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--faint);
+  font-family: var(--mono); font-size: 12px; color: var(--muted);
+}
+.meta b { color: var(--ink); font-weight: 500; }
+
+details.srcs { margin-top: var(--s4); }
+details.srcs summary {
+  font-family: var(--mono); font-size: 12px; color: var(--muted);
+  cursor: pointer; list-style: none; padding: var(--s1) 0;
+}
+details.srcs summary::-webkit-details-marker { display: none; }
+details.srcs summary::before { content: "▸ "; }
+details.srcs[open] summary::before { content: "▾ "; }
+.src { display: flex; gap: var(--s3); padding: var(--s2) 0; font-size: 13px; }
+.src-score { font-family: var(--mono); color: var(--accent); flex: none; }
+.src a { color: var(--muted); text-decoration: none; word-break: break-all; }
+.src a:hover { color: var(--ink); }
+
+/* ---- footer ---- */
+.foot {
+  padding: var(--s4) var(--s5); border-top: 1px solid var(--faint);
+  color: var(--muted); font-size: 13px; text-align: center;
+}
+
+@media (max-width: 560px) {
+  .stage { padding-top: var(--s6); }
+  h1 { font-size: 24px; }
+  .hint { display: none; }
+  .scope { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress { animation: none; background-position: 0 0; }
+  * { transition: none !important; }
+}
