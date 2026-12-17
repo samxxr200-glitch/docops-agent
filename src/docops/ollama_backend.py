@@ -30,7 +30,8 @@ class OllamaAnswerer:
 
     def __init__(self, cfg: Settings = settings, client: ollama.Client | None = None) -> None:
         self.cfg = cfg
-        self.client = client or ollama.Client(host=cfg.ollama_host)
+        # A timeout stops one stuck generation from blocking the whole run forever.
+        self.client = client or ollama.Client(host=cfg.ollama_host, timeout=cfg.ollama_timeout_s)
 
     def answer(self, question: str, hits: list[Hit]) -> Answer:
         user = f"Search results:\n\n{numbered_sources(hits)}\n\nQuestion: {question}{MARKER_REMINDER}"
@@ -41,7 +42,11 @@ class OllamaAnswerer:
                 {"role": "system", "content": SYSTEM_PROMPT + MARKER_RULES},
                 {"role": "user", "content": user},
             ],
-            options={"temperature": 0},
+            options={
+                "temperature": 0,
+                "num_ctx": self.cfg.ollama_num_ctx,
+                "num_predict": self.cfg.ollama_num_predict,
+            },
         )
         latency = time.perf_counter() - t0
 

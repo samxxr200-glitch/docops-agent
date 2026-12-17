@@ -36,6 +36,11 @@ class Settings:
     claude_effort: str = os.getenv("DOCOPS_CLAUDE_EFFORT", "medium")
     ollama_model: str = os.getenv("DOCOPS_OLLAMA_MODEL", "llama3.2")
     ollama_host: str = os.getenv("DOCOPS_OLLAMA_HOST", "http://localhost:11434")
+    # Context must fit the system prompt + numbered sources + question (the 2048
+    # default truncates them); num_predict caps a runaway generation.
+    ollama_num_ctx: int = int(os.getenv("DOCOPS_OLLAMA_NUM_CTX", "4096"))
+    ollama_num_predict: int = int(os.getenv("DOCOPS_OLLAMA_NUM_PREDICT", "640"))
+    ollama_timeout_s: float = float(os.getenv("DOCOPS_OLLAMA_TIMEOUT_S", "120"))
 
     @property
     def docs_dir(self) -> Path:
