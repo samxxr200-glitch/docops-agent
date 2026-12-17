@@ -77,40 +77,66 @@ def run_retrieval(questions: list[dict], k: int) -> dict:
     return {"metrics": metrics, "rows": rows}
 
 
-def run_e2e(questions: list[dict], k: int) -> dict:
+CHECKPOINT = RESULTS_DIR / "e2e-checkpoint.jsonl"
+
+
+def _load_checkpoint() -> dict[str, dict]:
+    if not CHECKPOINT.exists():
+        return {}
+    done = {}
+    with CHECKPOINT.open(encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                r = json.loads(line)
+                done[r["id"]] = r
+    return done
+
+
+def run_e2e(questions: list[dict], k: int, resume: bool = False) -> dict:
     from docops.answer import build_answerer  # imported lazily: retrieval mode needs no backend
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+    done = _load_checkpoint() if resume else {}
+    if not resume:
+        CHECKPOINT.unlink(missing_ok=True)
+    if done:
+        print(f"Resuming: {len(done)} question(s) already done, skipping them.", flush=True)
 
     retriever = Retriever()
     answerer = build_answerer()
-    rows = []
+    rows: list[dict] = []
     try:
-        for i, q in enumerate(questions, start=1):
-            hits = retriever.search(q["question"], k=k)
-            try:
-                a = answerer.answer(q["question"], hits)
-            except Exception as e:  # one bad call shouldn't waste the whole run
-                rows.append({"id": q["id"], "category": q["category"], "error": str(e)[:200]})
-                print(f"  [{i}/{len(questions)}] {q['id']}: ERROR {type(e).__name__}", flush=True)
-                continue
-            expected_urls = {page_url(d) for d in q["expected_docs"]}
-            cited_pages = {c.url.split("#")[0] for c in a.citations}
-            rows.append(
-                {
-                    "id": q["id"],
-                    "category": q["category"],
-                    "answerable": bool(q["expected_docs"]),
-                    "refused": a.refused,
-                    "n_citations": len(a.citations),
-                    "cited_expected": bool(cited_pages & expected_urls),
-                    "input_tokens": a.input_tokens,
-                    "output_tokens": a.output_tokens,
-                    "latency_s": a.latency_s,
-                    "model": a.model,
-                    "answer": a.text,
-                }
-            )
-            status = "REFUSED" if a.refused else f"{len(a.citations)} cites"
-            print(f"  [{i}/{len(questions)}] {q['id']}: {status} ({a.latency_s:.1f}s)", flush=True)
+        with CHECKPOINT.open("a", encoding="utf-8") as ckpt:
+            for i, q in enumerate(questions, start=1):
+                if q["id"] in done:
+                    rows.append(done[q["id"]])
+                    continue
+                hits = retriever.search(q["question"], k=k)
+                try:
+                    a = answerer.answer(q["question"], hits)
+                    expected_urls = {page_url(d) for d in q["expected_docs"]}
+                    cited_pages = {c.url.split("#")[0] for c in a.citations}
+                    row = {
+                        "id": q["id"],
+                        "category": q["category"],
+                        "answerable": bool(q["expected_docs"]),
+                        "refused": a.refused,
+                        "n_citations": len(a.citations),
+                        "cited_expected": bool(cited_pages & expected_urls),
+                        "input_tokens": a.input_tokens,
+                        "output_tokens": a.output_tokens,
+                        "latency_s": a.latency_s,
+                        "model": a.model,
+                        "answer": a.text,
+                    }
+                    status = "REFUSED" if a.refused else f"{len(a.citations)} cites"
+                    print(f"  [{i}/{len(questions)}] {q['id']}: {status} ({a.latency_s:.1f}s)", flush=True)
+                except Exception as e:  # one bad call shouldn't waste the whole run
+                    row = {"id": q["id"], "category": q["category"], "error": str(e)[:200]}
+                    print(f"  [{i}/{len(questions)}] {q['id']}: ERROR {type(e).__name__}", flush=True)
+                rows.append(row)
+                ckpt.write(json.dumps(row) + "\n")  # persisted immediately, so a crash loses nothing
+                ckpt.flush()
     finally:
         retriever.close()
 
@@ -146,6 +172,7 @@ def main() -> None:
     parser.add_argument("--k", type=int, default=settings.top_k)
     parser.add_argument("--limit", type=int, help="only run the first N questions")
     parser.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.jsonl")
+    parser.add_argument("--resume", action="store_true", help="e2e: continue from the checkpoint")
     args = parser.parse_args()
 
     questions = load_questions(args.questions)
@@ -153,7 +180,11 @@ def main() -> None:
         questions = questions[: args.limit]
 
     t0 = time.perf_counter()
-    result = run_retrieval(questions, args.k) if args.mode == "retrieval" else run_e2e(questions, args.k)
+    if args.mode == "retrieval":
+        result = run_retrieval(questions, args.k)
+    else:
+        result = run_e2e(questions, args.k, resume=args.resume)
+        CHECKPOINT.unlink(missing_ok=True)  # finished cleanly: next run starts fresh
     result["metrics"]["seconds"] = round(time.perf_counter() - t0, 1)
 
     RESULTS_DIR.mkdir(exist_ok=True)
