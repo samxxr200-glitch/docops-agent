@@ -47,34 +47,64 @@ def first_rank(retrieved: list[str], expected: set[str]) -> int | None:
     return None
 
 
-def run_retrieval(questions: list[dict], k: int) -> dict:
-    retriever = Retriever()
-    rows = []
-    try:
-        for q in questions:
-            if not q["expected_docs"]:
-                continue
-            hits = retriever.search(q["question"], k=k)
-            docs = [h.doc_path for h in hits]
-            rank = first_rank(docs, set(q["expected_docs"]))
-            rows.append({"id": q["id"], "category": q["category"], "rank": rank, "retrieved": docs})
-    finally:
-        retriever.close()
+# The retrieval variants compared in one run: name -> search kwargs.
+VARIANTS: dict[str, dict] = {
+    "dense (week-1 baseline)": {"mode": "dense", "rerank": False, "dedup": False},
+    "hybrid (BM25 + dense)": {"mode": "hybrid", "rerank": False, "dedup": False},
+    "hybrid + dedup": {"mode": "hybrid", "rerank": False, "dedup": True},
+    "hybrid + rerank + dedup": {"mode": "hybrid", "rerank": True, "dedup": True},
+}
 
+
+def _score_variant(retriever: Retriever, questions: list[dict], k: int, kwargs: dict) -> dict:
+    rows = []
+    for q in questions:
+        if not q["expected_docs"]:
+            continue
+        hits = retriever.search(q["question"], k=k, **kwargs)
+        docs = [h.doc_path for h in hits]
+        rank = first_rank(docs, set(q["expected_docs"]))
+        rows.append({"id": q["id"], "rank": rank, "retrieved": docs})
     n = len(rows)
 
     def hit_at(cut: int) -> float:
         return sum(1 for r in rows if r["rank"] and r["rank"] <= cut) / n
 
-    metrics = {
-        "n": n,
-        "k": k,
-        "hit@1": round(hit_at(1), 3),
-        "hit@3": round(hit_at(3), 3),
-        f"hit@{k}": round(hit_at(k), 3),
-        "mrr": round(sum(1 / r["rank"] for r in rows if r["rank"]) / n, 3),
+    return {
+        "metrics": {
+            "n": n,
+            "k": k,
+            "hit@1": round(hit_at(1), 3),
+            "hit@3": round(hit_at(3), 3),
+            f"hit@{k}": round(hit_at(k), 3),
+            "mrr": round(sum(1 / r["rank"] for r in rows if r["rank"]) / n, 3),
+        },
+        "rows": rows,
     }
-    return {"metrics": metrics, "rows": rows}
+
+
+def run_retrieval(questions: list[dict], k: int, variant: str | None = None) -> dict:
+    """Score one variant, or all of them for a before/after comparison."""
+    retriever = Retriever()
+    try:
+        if variant:
+            kwargs = VARIANTS.get(variant) or {"mode": variant}
+            result = _score_variant(retriever, questions, k, kwargs)
+            result["metrics"]["variant"] = variant
+            return result
+
+        variants = {name: _score_variant(retriever, questions, k, kw) for name, kw in VARIANTS.items()}
+    finally:
+        retriever.close()
+
+    table = {name: r["metrics"] for name, r in variants.items()}
+    print("\nRetrieval variants (higher is better):")
+    print(f"  {'variant':<28} {'hit@1':>6} {'hit@3':>6} {f'hit@{k}':>6} {'mrr':>6}")
+    for name, m in table.items():
+        print(f"  {name:<28} {m['hit@1']:>6} {m['hit@3']:>6} {m[f'hit@{k}']:>6} {m['mrr']:>6}")
+
+    best = max(VARIANTS, key=lambda nm: (table[nm]["hit@1"], table[nm]["mrr"]))
+    return {"metrics": {"k": k, "best": best, "table": table}, "variants": variants}
 
 
 CHECKPOINT = RESULTS_DIR / "e2e-checkpoint.jsonl"
@@ -173,6 +203,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="only run the first N questions")
     parser.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.jsonl")
     parser.add_argument("--resume", action="store_true", help="e2e: continue from the checkpoint")
+    parser.add_argument("--variant", help="retrieval: score one variant instead of comparing all")
     args = parser.parse_args()
 
     questions = load_questions(args.questions)
@@ -181,7 +212,7 @@ def main() -> None:
 
     t0 = time.perf_counter()
     if args.mode == "retrieval":
-        result = run_retrieval(questions, args.k)
+        result = run_retrieval(questions, args.k, variant=args.variant)
     else:
         result = run_e2e(questions, args.k, resume=args.resume)
         CHECKPOINT.unlink(missing_ok=True)  # finished cleanly: next run starts fresh
@@ -193,7 +224,7 @@ def main() -> None:
     out.write_text(json.dumps(result, indent=2), encoding="utf-8")
 
     print(json.dumps(result["metrics"], indent=2))
-    if args.mode == "retrieval":
+    if args.mode == "retrieval" and "rows" in result:  # single variant
         misses = [r for r in result["rows"] if not r["rank"]]
         if misses:
             print(f"\nMisses ({len(misses)}):")
