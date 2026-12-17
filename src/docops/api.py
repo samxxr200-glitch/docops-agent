@@ -10,10 +10,11 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 
 import anthropic
+import httpx
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from docops.answer import Answerer
+from docops.answer import build_answerer
 from docops.config import settings
 from docops.retrieval import Retriever
 
@@ -23,7 +24,7 @@ state: dict = {}
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     state["retriever"] = Retriever()
-    state["answerer"] = Answerer()
+    state["answerer"] = build_answerer()
     yield
     state["retriever"].close()
 
@@ -42,7 +43,8 @@ class SearchRequest(AskRequest):
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "collection": settings.collection, "model": settings.claude_model}
+    model = settings.claude_model if settings.backend == "claude" else settings.ollama_model
+    return {"status": "ok", "collection": settings.collection, "backend": settings.backend, "model": model}
 
 
 @app.post("/search")
@@ -70,3 +72,6 @@ def ask(req: AskRequest) -> dict:
         raise HTTPException(502, f"Model provider error ({e.status_code})") from e
     except anthropic.APIConnectionError as e:
         raise HTTPException(503, "Could not reach the model provider") from e
+    except httpx.ConnectError as e:
+        # Ollama backend selected but the local server isn't running.
+        raise HTTPException(503, "Could not reach Ollama: is `ollama serve` running?") from e
