@@ -1,12 +1,19 @@
-"""Answer generation with Claude, grounded in retrieved chunks.
+"""Answer generation, grounded in retrieved chunks.
 
-Retrieved chunks are sent as `search_result` content blocks with citations
-enabled, so every claim in the answer comes back linked to the chunk it came
-from: no prompt-parsing of "[1]" markers needed.
+Two backends share one `Answer` shape so the eval and the API don't care which ran:
+
+- ClaudeAnswerer sends chunks as `search_result` blocks with citations enabled,
+  so each claim comes back linked to the chunk it used (no marker parsing).
+- OllamaAnswerer (see ollama_backend.py) runs a local model with no native
+  citations, so it numbers the sources in the prompt and we map the model's
+  "[n]" markers back to chunks here.
+
+Pick one with DOCOPS_BACKEND=claude|ollama; build_answerer() reads it.
 """
 
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import asdict, dataclass, field
 
@@ -29,7 +36,16 @@ knowledge, even if you know the answer.
 Keep answers short and practical: lead with the answer, then a minimal code \
 example only if it helps. Use the same names and APIs the docs use."""
 
+# Extra rules for backends that cite with numeric markers instead of native citations.
+MARKER_RULES = """\
+
+The search results are numbered [1], [2], and so on. When a statement comes \
+from a result, put its number in square brackets right after the statement, \
+like [1]. Only cite numbers that appear in the results."""
+
 NOT_FOUND = "I couldn't find this in the FastAPI docs."
+
+_MARKER_RE = re.compile(r"\[(\d+)\]")
 
 
 @dataclass
@@ -46,6 +62,7 @@ class Answer:
     citations: list[Citation] = field(default_factory=list)
     sources: list[dict] = field(default_factory=list)
     refused: bool = False
+    backend: str = ""
     model: str = ""
     input_tokens: int = 0
     output_tokens: int = 0
@@ -54,6 +71,29 @@ class Answer:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def sources_payload(hits: list[Hit]) -> list[dict]:
+    return [{"url": h.url, "title": h.breadcrumb, "score": round(h.score, 4)} for h in hits]
+
+
+def numbered_sources(hits: list[Hit]) -> str:
+    """Render hits as a numbered block for a prompt (used by marker-citing backends)."""
+    return "\n\n".join(f"[{i}] {h.breadcrumb}\n{h.text}" for i, h in enumerate(hits, start=1))
+
+
+def citations_from_markers(text: str, hits: list[Hit]) -> list[Citation]:
+    """Map the distinct [n] markers in `text` to the hits they point at, in order."""
+    citations: list[Citation] = []
+    seen: set[int] = set()
+    for match in _MARKER_RE.finditer(text):
+        n = int(match.group(1))
+        if n in seen or not (1 <= n <= len(hits)):
+            continue
+        seen.add(n)
+        h = hits[n - 1]
+        citations.append(Citation(url=h.url, title=h.breadcrumb, cited_text=h.text))
+    return citations
 
 
 def _search_result_block(hit: Hit) -> dict:
@@ -66,7 +106,9 @@ def _search_result_block(hit: Hit) -> dict:
     }
 
 
-class Answerer:
+class ClaudeAnswerer:
+    backend = "claude"
+
     def __init__(self, cfg: Settings = settings, client: anthropic.Anthropic | None = None) -> None:
         self.cfg = cfg
         # Zero-arg client: picks up ANTHROPIC_API_KEY or an `ant auth login` profile.
@@ -117,11 +159,23 @@ class Answerer:
             question=question,
             text=text,
             citations=citations,
-            sources=[{"url": h.url, "title": h.breadcrumb, "score": round(h.score, 4)} for h in hits],
+            sources=sources_payload(hits),
             refused=NOT_FOUND.lower() in text.lower(),
+            backend=self.backend,
             model=response.model,
             input_tokens=response.usage.input_tokens,
             output_tokens=response.usage.output_tokens,
             latency_s=round(latency, 3),
             stop_reason=response.stop_reason,
         )
+
+
+def build_answerer(cfg: Settings = settings):
+    """Return the answerer for cfg.backend. Imports the backend lazily."""
+    if cfg.backend == "ollama":
+        from docops.ollama_backend import OllamaAnswerer
+
+        return OllamaAnswerer(cfg)
+    if cfg.backend == "claude":
+        return ClaudeAnswerer(cfg)
+    raise ValueError(f"Unknown DOCOPS_BACKEND: {cfg.backend!r} (expected 'claude' or 'ollama')")
