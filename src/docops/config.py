@@ -25,10 +25,20 @@ class Settings:
     qdrant_path: Path = Path(os.getenv("DOCOPS_QDRANT_PATH", str(ROOT / "data" / "qdrant")))
     collection: str = os.getenv("DOCOPS_COLLECTION", "fastapi_docs")
     embedding_model: str = os.getenv("DOCOPS_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
+    sparse_model: str = os.getenv("DOCOPS_SPARSE_MODEL", "Qdrant/bm25")
+    rerank_model: str = os.getenv("DOCOPS_RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
     model_cache: Path = ROOT / "data" / "models"
 
     # Retrieval.
     top_k: int = int(os.getenv("DOCOPS_TOP_K", "5"))
+    # "hybrid" fuses dense + BM25 (keyword); "dense" is the week-1 baseline.
+    retrieval_mode: str = os.getenv("DOCOPS_RETRIEVAL_MODE", "hybrid")
+    # Reranking is off by default: the eval showed the cross-encoder lowered
+    # hit@1 (0.80 -> 0.68) on this corpus. Kept behind a flag to re-measure.
+    rerank: bool = os.getenv("DOCOPS_RERANK", "0") not in {"0", "false", "False"}
+    dedup_by_page: bool = os.getenv("DOCOPS_DEDUP", "1") not in {"0", "false", "False"}
+    # Candidates pulled before reranking / de-duplication trims to top_k.
+    prefetch: int = int(os.getenv("DOCOPS_PREFETCH", "30"))
 
     # Generation backend: "claude" (paid, native citations) or "ollama" (free, local).
     backend: str = os.getenv("DOCOPS_BACKEND", "claude")
