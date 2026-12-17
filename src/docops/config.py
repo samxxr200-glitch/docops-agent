@@ -27,10 +27,15 @@ class Settings:
     embedding_model: str = os.getenv("DOCOPS_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
     model_cache: Path = ROOT / "data" / "models"
 
-    # Retrieval + generation.
+    # Retrieval.
     top_k: int = int(os.getenv("DOCOPS_TOP_K", "5"))
+
+    # Generation backend: "claude" (paid, native citations) or "ollama" (free, local).
+    backend: str = os.getenv("DOCOPS_BACKEND", "claude")
     claude_model: str = os.getenv("DOCOPS_CLAUDE_MODEL", "claude-opus-5-5")
     claude_effort: str = os.getenv("DOCOPS_CLAUDE_EFFORT", "medium")
+    ollama_model: str = os.getenv("DOCOPS_OLLAMA_MODEL", "llama3.2")
+    ollama_host: str = os.getenv("DOCOPS_OLLAMA_HOST", "http://localhost:11434")
 
     @property
     def docs_dir(self) -> Path:
