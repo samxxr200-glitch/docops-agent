@@ -50,6 +50,12 @@ for (const ex of EXAMPLES) {
   nav.appendChild(b);
 }
 
+// ---------- deep links: ?theme=dark and ?q=... (shareable, auto-asks) ----------
+const params = new URLSearchParams(location.search);
+if (params.get("theme") === "dark" || params.get("theme") === "light") {
+  root.dataset.theme = params.get("theme");
+}
+
 // ---------- keyboard: "/" or Cmd/Ctrl-K focuses the field ----------
 document.addEventListener("keydown", (e) => {
   const typing = document.activeElement === input;
@@ -70,14 +76,9 @@ function escapeHtml(s) {
 }
 
 // Render answer text: fenced code blocks, inline code, paragraphs, and [n]
-// markers turned into superscript links to citation n.
+// markers turned into superscript links to citation n. Code fences become
+// top-level <pre> blocks wherever they sit — a <pre> can't live inside a <p>.
 function renderAnswer(text, citations) {
-  const fences = [];
-  let t = text.replace(/```[\w-]*\n?([\s\S]*?)```/g, (_, code) => {
-    fences.push(code.replace(/\n$/, ""));
-    return `\u0000FENCE${fences.length - 1}\u0000`;
-  });
-
   const linkMarker = (_, n) => {
     const i = parseInt(n, 10);
     if (i >= 1 && i <= citations.length) {
@@ -86,21 +87,29 @@ function renderAnswer(text, citations) {
     return `[${n}]`;
   };
 
-  const html = t
-    .split(/\n{2,}/)
-    .map((block) => {
-      const fence = block.match(/^\u0000FENCE(\d+)\u0000$/);
-      if (fence) {
-        return `<pre><code>${escapeHtml(fences[+fence[1]])}</code></pre>`;
-      }
-      let b = escapeHtml(block);
-      b = b.replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`);
-      b = b.replace(/\[(\d+)\]/g, linkMarker);
-      b = b.replace(/\n/g, "<br />");
-      return `<p>${b}</p>`;
-    })
+  const renderProse = (chunk) =>
+    chunk
+      .split(/\n{2,}/)
+      .map((block) => block.trim())
+      .filter(Boolean)
+      .map((block) => {
+        let b = escapeHtml(block);
+        b = b.replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`);
+        b = b.replace(/\[(\d+)\]/g, linkMarker);
+        b = b.replace(/\n/g, "<br />");
+        return `<p>${b}</p>`;
+      })
+      .join("");
+
+  // Split on fenced code blocks; odd segments are the code inside the fences.
+  const parts = text.split(/```[\w-]*\n?([\s\S]*?)```/g);
+  return parts
+    .map((part, i) =>
+      i % 2 === 1
+        ? `<pre><code>${escapeHtml(part.replace(/\n$/, ""))}</code></pre>`
+        : renderProse(part),
+    )
     .join("");
-  return html;
 }
 
 function citationsHtml(citations) {
@@ -200,3 +209,10 @@ form.addEventListener("submit", async (e) => {
     go.textContent = "Ask";
   }
 });
+
+// Auto-ask when the page is opened with ?q=... (shareable answer links).
+const presetQuestion = params.get("q");
+if (presetQuestion) {
+  input.value = presetQuestion;
+  form.requestSubmit();
+}
