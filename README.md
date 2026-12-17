@@ -15,11 +15,11 @@ FastAPI docs (pinned tag 0.168.1, 148 pages)
 Heading-aware chunker ──► 1,001 chunks, each with a breadcrumb and a deep link
         │                  e.g. "CORS > Use CORSMiddleware" → /tutorial/cors/#use-corsmiddleware
         ▼
-bge-small-en-v1.5 embeddings (fastembed, ONNX, runs on CPU)
+bge-small dense embeddings + BM25 sparse vectors (fastembed, ONNX, CPU)
         ▼
 Qdrant (embedded local mode)
         ▼
-POST /ask ──► top-k chunks ──► answer backend (swappable)
+POST /ask ──► hybrid search (RRF) + page dedup ──► top-k chunks ──► answer backend (swappable)
                                    ├─ Claude: search_result blocks, native citations
                                    └─ Ollama (local, free): numbered sources, [n] markers
                                    └─► answer + citations, or "I couldn't find this in the FastAPI docs."
@@ -32,27 +32,28 @@ Design choices:
 - **Two swappable backends behind one `Answer` shape.** `DOCOPS_BACKEND=claude` uses a hosted model; `ollama` runs a model locally for free. The eval and UI don't care which is active.
 - **Citations, two ways.** Claude returns them natively via `search_result` blocks (no marker parsing). Local models have no such feature, so sources are numbered in the prompt and the model's `[n]` markers are mapped back to chunks.
 - **Refusing is part of the job.** The system prompt requires a fixed "not found" sentence when the sources don't cover the question. The eval counts both wrong refusals and missed refusals.
+- **Hybrid retrieval, chosen by measurement.** Dense embeddings and BM25 keyword search are fused with Reciprocal Rank Fusion, with one chunk per page. The eval drove the config — including turning the reranker off because it hurt (see [Retrieval](#retrieval)).
 - **Reproducible corpus.** The docs are pinned to a release tag, so eval scores are comparable across runs.
 - **Chunks follow the doc structure.** Chunks split on headings (never inside code fences), very short sections merge forward, long ones split by paragraph, and `{* include *}` directives are removed.
 
 ## Results
 
-### Retrieval baseline (week 1)
+### Retrieval
 
-60 answerable questions written by hand from the docs, phrased the way a developer would ask them (e.g. *"My React frontend on localhost:3000 gets CORS errors calling my API. How do I allow it?"*). A hit means the right doc page is in the top-k results.
+60 answerable questions written by hand from the docs, phrased the way a developer would ask them (e.g. *"My React frontend on localhost:3000 gets CORS errors calling my API. How do I allow it?"*). A hit means the right doc page is in the top-k results. `run_eval.py --mode retrieval` scores every variant in one pass.
 
 | Retriever | hit@1 | hit@3 | hit@5 | MRR |
 |---|---|---|---|---|
-| Dense only (bge-small, k=5) | 0.867 | 0.900 | 0.933 | 0.891 |
+| Dense only (bge-small) — week-1 baseline | **0.867** | 0.900 | 0.933 | **0.891** |
+| Hybrid (BM25 + dense, RRF fusion) | 0.800 | 0.917 | 0.950 | 0.867 |
+| Hybrid + page de-duplication | 0.800 | **0.933** | **0.967** | 0.875 |
+| Hybrid + cross-encoder rerank + dedup | 0.683 | 0.883 | 0.950 | 0.794 |
 
-The 4 misses, which week 2 targets:
+**What the numbers say, and the decision they drove.** Hybrid search raises recall — the right page lands in the top 5 more often (0.933 → **0.967**) and in the top 3 more often (0.900 → 0.933) — because BM25 catches exact terms like `lifespan` and `Depends` that embeddings alone ranked lower. But it *lowers* top-1 (0.867 → 0.800): BM25 also pulls up pages that merely share keywords. Adding a cross-encoder reranker made top-1 clearly worse (0.683) on this corpus, so **I measured it and left it off** (it stays behind `DOCOPS_RERANK=1` to re-check on a bigger corpus).
 
-| Question | What went wrong |
-|---|---|
-| Two pydantic models in one body | Matched "form models" and "dataclasses" instead of *multiple body params* |
-| Body as a plain list of objects | Matched the general *request body* page, not *bodies of pure lists* |
-| Run a dependency for every endpoint | Matched *frontend* and *lifespan* |
-| Load an ML model at startup | Top 5 filled with chunks from one page (*deployment concepts*) |
+The answer step reads the top 5 chunks, so recall@5 matters more than rank@1 for answer quality. **Default: hybrid + dedup.** This is a deliberate precision-for-recall trade, backed by the table, not a guess.
+
+Page de-duplication fixed the clearest week-1 miss directly — *"load an ML model at startup"*, where the top 5 had been filled with five chunks of one wrong page; collapsing to one chunk per page let other pages surface.
 
 These point at two fixes: hybrid keyword + vector search for exact terms like `lifespan` and `Depends`, and removing duplicate pages from the results.
 
@@ -61,7 +62,8 @@ These point at two fixes: hybrid keyword + vector search for exact terms like `l
 Full answers over all 70 questions, scored by `evals/run_eval.py --mode e2e`. The
 first baseline uses the **free local backend** (`llama3.2` via Ollama), so the whole
 run costs nothing. The columns are backend-agnostic, so a hosted model (Claude)
-drops straight into the empty column.
+drops straight into the empty column. (This baseline was taken with dense retrieval;
+re-running it under the new hybrid default is a quick follow-up.)
 
 | Metric | llama3.2 (local, free) | Claude (hosted) |
 |---|---|---|
@@ -145,7 +147,7 @@ tests/              unit and API tests (no network, no API key)
 
 - [x] **Week 1:** ingestion, dense retrieval, cited answers, API, a web UI, two swappable backends (free local + hosted), eval set and both baselines
 - [ ] **Week 1.5:** retrieval-score threshold so weak hits refuse (lifts the 0.60 refusal rate); run the Claude column of the e2e table
-- [ ] **Week 2:** hybrid search (BM25 + vectors), reranking, result de-duplication; before/after table
+- [x] **Week 2:** hybrid search (BM25 + vectors), reranking, result de-duplication; before/after table (reranker measured and left off)
 - [ ] **Week 3:** agent tools (search docs, search GitHub issues, draft an issue, hand off to a human) with guardrails
 - [ ] **Week 4:** tracing, a cost and latency dashboard, Docker, deployment, evals required to pass in CI
 - [ ] **Weeks 5–6:** Expo mobile client with streaming answers, feedback that turns into new eval cases, demo video
