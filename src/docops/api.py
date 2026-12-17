@@ -8,16 +8,20 @@ Try:  curl -X POST localhost:8000/ask -H "content-type: application/json" \
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import anthropic
 import httpx
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from docops.answer import build_answerer
 from docops.config import settings
 from docops.retrieval import Retriever
 
+STATIC_DIR = Path(__file__).parent / "static"
 state: dict = {}
 
 
@@ -30,6 +34,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="DocOps Agent", version="0.1.0", lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def ui() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 class AskRequest(BaseModel):

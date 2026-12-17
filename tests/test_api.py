@@ -48,7 +48,16 @@ def client(monkeypatch):
 
 
 def test_health(client):
-    assert client.get("/health").json()["status"] == "ok"
+    body = client.get("/health").json()
+    assert body["status"] == "ok"
+    assert "backend" in body
+
+
+def test_ui_is_served(client):
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "<!doctype html>" in r.text.lower()
+    assert client.get("/static/app.js").status_code == 200
 
 
 def test_search_returns_hits(client):
