@@ -42,7 +42,7 @@ class FakeAnswerer:
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setattr(api, "Retriever", FakeRetriever)
-    monkeypatch.setattr(api, "Answerer", FakeAnswerer)
+    monkeypatch.setattr(api, "build_answerer", lambda: FakeAnswerer())
     with TestClient(api.app) as c:
         yield c
 
