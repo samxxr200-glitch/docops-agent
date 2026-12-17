@@ -84,9 +84,14 @@ def run_e2e(questions: list[dict], k: int) -> dict:
     answerer = build_answerer()
     rows = []
     try:
-        for q in questions:
+        for i, q in enumerate(questions, start=1):
             hits = retriever.search(q["question"], k=k)
-            a = answerer.answer(q["question"], hits)
+            try:
+                a = answerer.answer(q["question"], hits)
+            except Exception as e:  # one bad call shouldn't waste the whole run
+                rows.append({"id": q["id"], "category": q["category"], "error": str(e)[:200]})
+                print(f"  [{i}/{len(questions)}] {q['id']}: ERROR {type(e).__name__}", flush=True)
+                continue
             expected_urls = {page_url(d) for d in q["expected_docs"]}
             cited_pages = {c.url.split("#")[0] for c in a.citations}
             rows.append(
@@ -105,29 +110,32 @@ def run_e2e(questions: list[dict], k: int) -> dict:
                 }
             )
             status = "REFUSED" if a.refused else f"{len(a.citations)} cites"
-            print(f"  {q['id']}: {status} ({a.latency_s:.1f}s)")
+            print(f"  [{i}/{len(questions)}] {q['id']}: {status} ({a.latency_s:.1f}s)", flush=True)
     finally:
         retriever.close()
 
-    answerable = [r for r in rows if r["answerable"]]
-    unanswerable = [r for r in rows if not r["answerable"]]
-    model_used = rows[0]["model"] if rows else ""
+    ok = [r for r in rows if "error" not in r]  # metrics ignore failed calls
+    errors = len(rows) - len(ok)
+    answerable = [r for r in ok if r["answerable"]]
+    unanswerable = [r for r in ok if not r["answerable"]]
+    model_used = ok[0]["model"] if ok else ""
     in_price, out_price = PRICES.get(model_used, (0.0, 0.0))  # 0 for local models
-    cost = sum(r["input_tokens"] * in_price + r["output_tokens"] * out_price for r in rows) / 1e6
+    cost = sum(r["input_tokens"] * in_price + r["output_tokens"] * out_price for r in ok) / 1e6
 
     def rate(items: list[dict], pred) -> float | None:
         return round(sum(1 for r in items if pred(r)) / len(items), 3) if items else None
 
     metrics = {
-        "n": len(rows),
+        "n": len(ok),
+        "errors": errors,
         "backend": answerer.backend,
         "model": model_used,
         "answered_with_correct_citation": rate(answerable, lambda r: not r["refused"] and r["cited_expected"]),
         "false_refusal_rate": rate(answerable, lambda r: r["refused"]),
         "correct_refusal_rate": rate(unanswerable, lambda r: r["refused"]),
         "total_cost_usd": round(cost, 4),
-        "cost_per_answer_usd": round(cost / len(rows), 5) if rows else None,
-        "latency_p50_s": round(statistics.median(r["latency_s"] for r in rows), 2) if rows else None,
+        "cost_per_answer_usd": round(cost / len(ok), 5) if ok else None,
+        "latency_p50_s": round(statistics.median(r["latency_s"] for r in ok), 2) if ok else None,
     }
     return {"metrics": metrics, "rows": rows}
 
