@@ -39,9 +39,14 @@ example only if it helps. Use the same names and APIs the docs use."""
 # Extra rules for backends that cite with numeric markers instead of native citations.
 MARKER_RULES = """\
 
-The search results are numbered [1], [2], and so on. When a statement comes \
-from a result, put its number in square brackets right after the statement, \
-like [1]. Only cite numbers that appear in the results."""
+CITATIONS ARE REQUIRED. The search results are numbered [1], [2], and so on. \
+After every sentence that uses a result, write that result's number in square \
+brackets, for example: "Use the status_code parameter [1]." Every factual \
+sentence of your answer must end with at least one such [n] marker. Only use \
+numbers that appear in the results. Do not list the sources separately."""
+
+# Appended to the user message so a small local model can't lose the rule in a long system prompt.
+MARKER_REMINDER = "\n\nRemember: end each factual sentence with its source number in brackets, like [1]."
 
 NOT_FOUND = "I couldn't find this in the FastAPI docs."
 

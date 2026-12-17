@@ -12,6 +12,7 @@ import time
 import ollama
 
 from docops.answer import (
+    MARKER_REMINDER,
     MARKER_RULES,
     NOT_FOUND,
     SYSTEM_PROMPT,
@@ -32,7 +33,7 @@ class OllamaAnswerer:
         self.client = client or ollama.Client(host=cfg.ollama_host)
 
     def answer(self, question: str, hits: list[Hit]) -> Answer:
-        user = f"Search results:\n\n{numbered_sources(hits)}\n\nQuestion: {question}"
+        user = f"Search results:\n\n{numbered_sources(hits)}\n\nQuestion: {question}{MARKER_REMINDER}"
         t0 = time.perf_counter()
         response = self.client.chat(
             model=self.cfg.ollama_model,
