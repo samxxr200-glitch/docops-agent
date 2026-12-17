@@ -2,7 +2,7 @@
 
 A support agent for developers using FastAPI. It answers questions from the official FastAPI docs, cites the section each claim comes from, and says so when the docs don't cover a question instead of guessing. An eval suite measures how often it gets this right, so every change to retrieval or prompting shows up as a number.
 
-> **Status: week 1 of 6.** Ingestion, retrieval, cited answers, HTTP API and the first eval baseline are done. See the [roadmap](#roadmap).
+> **Status: week 1 of 6.** Ingestion, retrieval, cited answers, a web UI, two swappable backends (free local + hosted) and both eval baselines are done. See the [roadmap](#roadmap).
 
 ## How it works
 
@@ -17,13 +17,18 @@ bge-small-en-v1.5 embeddings (fastembed, ONNX, runs on CPU)
         ▼
 Qdrant (embedded local mode)
         ▼
-POST /ask ──► top-k chunks ──► Claude (search_result blocks, citations on)
+POST /ask ──► top-k chunks ──► answer backend (swappable)
+                                   ├─ Claude: search_result blocks, native citations
+                                   └─ Ollama (local, free): numbered sources, [n] markers
                                    └─► answer + citations, or "I couldn't find this in the FastAPI docs."
 ```
 
+A small web UI at `/` sits on top of the same `/ask` endpoint.
+
 Design choices:
 
-- **Citations come from the API, not the prompt.** Retrieved chunks are sent as `search_result` content blocks with citations enabled, so each part of the answer comes back linked to the exact chunk and URL it used. No parsing of `[1]`-style markers.
+- **Two swappable backends behind one `Answer` shape.** `DOCOPS_BACKEND=claude` uses a hosted model; `ollama` runs a model locally for free. The eval and UI don't care which is active.
+- **Citations, two ways.** Claude returns them natively via `search_result` blocks (no marker parsing). Local models have no such feature, so sources are numbered in the prompt and the model's `[n]` markers are mapped back to chunks.
 - **Refusing is part of the job.** The system prompt requires a fixed "not found" sentence when the sources don't cover the question. The eval counts both wrong refusals and missed refusals.
 - **Reproducible corpus.** The docs are pinned to a release tag, so eval scores are comparable across runs.
 - **Chunks follow the doc structure.** Chunks split on headings (never inside code fences), very short sections merge forward, long ones split by paragraph, and `{* include *}` directives are removed.
@@ -49,16 +54,34 @@ The 4 misses, which week 2 targets:
 
 These point at two fixes: hybrid keyword + vector search for exact terms like `lifespan` and `Depends`, and removing duplicate pages from the results.
 
-### End-to-end (Claude answers)
+### End-to-end answers
 
-`uv run python evals/run_eval.py --mode e2e` reports the following. The baseline is filled in once it has been run.
+Full answers over all 70 questions, scored by `evals/run_eval.py --mode e2e`. The
+first baseline uses the **free local backend** (`llama3.2` via Ollama), so the whole
+run costs nothing. The columns are backend-agnostic, so a hosted model (Claude)
+drops straight into the empty column.
 
-| Metric | Value |
-|---|---|
-| Answered with a citation to the right page | _pending_ |
-| False refusal rate (answerable questions) | _pending_ |
-| Correct refusal rate (10 out-of-scope questions) | _pending_ |
-| Cost per answer / p50 latency | _pending_ |
+| Metric | llama3.2 (local, free) | Claude (hosted) |
+|---|---|---|
+| Answered with a citation to the right page (of 60) | **0.77** (46/60) | _needs API credit_ |
+| False refusal rate — answerable questions wrongly refused | **0.00** | _needs API credit_ |
+| Correct refusal rate — out-of-scope questions refused (of 10) | **0.60** (6/10) | _needs API credit_ |
+| Cost per answer | **$0.00** | _needs API credit_ |
+| p50 latency (CPU, no GPU) | **48 s** | _needs API credit_ |
+
+What this says about the local model:
+
+- **It stays grounded and never bluffs a refusal.** Every answerable question got an
+  answer, and 77% cited the exact page the docs put it on. It never refused a question
+  it should have answered (0% false refusals).
+- **It over-answers out-of-scope questions.** It correctly refused 6 of 10 questions the
+  docs don't cover, but answered the other 4 (e.g. a CSS-grid and a Celery question) from
+  the retrieved chunks instead of saying "not in the docs." This is the known weakness of
+  a 3B local model and the clearest reason to (a) add a retrieval-score threshold that
+  refuses when the top hit is weak, and (b) compare against a stronger hosted model — both
+  on the roadmap. Measuring this gap is the point of the eval.
+
+Run it yourself (free, no key, needs Ollama): `DOCOPS_BACKEND=ollama uv run python evals/run_eval.py --mode e2e`.
 
 ## Run it
 
@@ -69,10 +92,21 @@ uv sync
 uv run python -m docops.ingest          # fetch docs + build the index (~5 min on CPU)
 uv run python evals/run_eval.py         # retrieval eval: free, no API key
 
-# Claude answers need credentials:
-ant auth login                          # or: cp .env.example .env and set ANTHROPIC_API_KEY
-uv run uvicorn docops.api:app --reload
+# Answers, free and local (no key): install Ollama, then `ollama pull llama3.2`
+echo "DOCOPS_BACKEND=ollama" >> .env
+uv run uvicorn docops.api:app --reload  # open http://localhost:8000 for the web UI
+
+# Or use a hosted model (Claude):
+# set DOCOPS_BACKEND=claude, then `ant auth login` or set ANTHROPIC_API_KEY in .env
 ```
+
+The web UI is a command-bar interface at `http://localhost:8000`: ask a question,
+get the answer with clickable citations to the exact doc section, and expand the
+retrieved sources with their scores. `Cmd/Ctrl+K` or `/` focuses the field.
+
+> Note: the index runs in embedded (single-process) mode, so run either the eval or
+> the server at a time, not both at once. Week 4 moves Qdrant into a container to
+> remove that limit.
 
 ```bash
 curl -X POST localhost:8000/ask -H "content-type: application/json" \
@@ -91,21 +125,24 @@ Tests and lint: `uv run pytest` and `uv run ruff check src tests evals` (also ru
 
 ```
 src/docops/
-  chunking.py    markdown → chunks with breadcrumbs and deep links
-  ingest.py      fetch → chunk → embed → index
-  retrieval.py   vector search
-  answer.py      Claude call with search_result citations
-  api.py         FastAPI app
+  chunking.py        markdown → chunks with breadcrumbs and deep links
+  ingest.py          fetch → chunk → embed → index
+  retrieval.py       vector search
+  answer.py          shared Answer shape, Claude backend, citation helpers, factory
+  ollama_backend.py  free local backend with marker-based citations
+  api.py             FastAPI app + web UI routes
+  static/            the web UI (index.html, styles.css, app.js)
 evals/
   questions.jsonl   60 answerable + 10 out-of-scope questions
-  run_eval.py       retrieval and end-to-end metrics
+  run_eval.py       retrieval and end-to-end metrics (--resume safe)
   results/          saved runs (JSON)
 tests/              unit and API tests (no network, no API key)
 ```
 
 ## Roadmap
 
-- [x] **Week 1:** ingestion, dense retrieval, cited answers, API, eval set and retrieval baseline
+- [x] **Week 1:** ingestion, dense retrieval, cited answers, API, a web UI, two swappable backends (free local + hosted), eval set and both baselines
+- [ ] **Week 1.5:** retrieval-score threshold so weak hits refuse (lifts the 0.60 refusal rate); run the Claude column of the e2e table
 - [ ] **Week 2:** hybrid search (BM25 + vectors), reranking, result de-duplication; before/after table
 - [ ] **Week 3:** agent tools (search docs, search GitHub issues, draft an issue, hand off to a human) with guardrails
 - [ ] **Week 4:** tracing, a cost and latency dashboard, Docker, deployment, evals required to pass in CI
