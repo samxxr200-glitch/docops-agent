@@ -13,7 +13,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from fastembed import TextEmbedding
+from fastembed import SparseTextEmbedding, TextEmbedding
 from qdrant_client import QdrantClient, models
 
 from docops.chunking import Chunk, chunk_markdown
@@ -79,25 +79,35 @@ def load_chunks(docs_dir: Path) -> list[Chunk]:
 
 
 def build_index(cfg: Settings, chunks: list[Chunk]) -> None:
-    embedder = TextEmbedding(cfg.embedding_model, cache_dir=str(cfg.model_cache))
+    # Each chunk gets a dense embedding (semantic) and a BM25 sparse vector
+    # (keyword), stored as named vectors so retrieval can fuse them.
+    dense = TextEmbedding(cfg.embedding_model, cache_dir=str(cfg.model_cache))
+    sparse = SparseTextEmbedding(cfg.sparse_model, cache_dir=str(cfg.model_cache))
     client = QdrantClient(path=str(cfg.qdrant_path))
     try:
-        dim = len(next(iter(embedder.embed(["probe"]))))
+        dim = len(next(iter(dense.embed(["probe"]))))
         if client.collection_exists(cfg.collection):
             client.delete_collection(cfg.collection)
         client.create_collection(
             cfg.collection,
-            vectors_config=models.VectorParams(size=dim, distance=models.Distance.COSINE),
+            vectors_config={"dense": models.VectorParams(size=dim, distance=models.Distance.COSINE)},
+            # IDF modifier lets Qdrant weight BM25 terms by inverse document frequency.
+            sparse_vectors_config={"bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)},
         )
         for start in range(0, len(chunks), BATCH):
             batch = chunks[start : start + BATCH]
-            vectors = embedder.embed([c.embedding_text() for c in batch])
+            texts = [c.embedding_text() for c in batch]
+            dense_vecs = list(dense.embed(texts))
+            sparse_vecs = list(sparse.embed(texts))
             client.upsert(
                 cfg.collection,
                 points=[
                     models.PointStruct(
                         id=c.id,
-                        vector=v.tolist(),
+                        vector={
+                            "dense": dv.tolist(),
+                            "bm25": models.SparseVector(indices=sv.indices.tolist(), values=sv.values.tolist()),
+                        },
                         payload={
                             "doc_path": c.doc_path,
                             "title": c.title,
@@ -106,7 +116,7 @@ def build_index(cfg: Settings, chunks: list[Chunk]) -> None:
                             "text": c.text,
                         },
                     )
-                    for c, v in zip(batch, vectors, strict=True)
+                    for c, dv, sv in zip(batch, dense_vecs, sparse_vecs, strict=True)
                 ],
             )
             print(f"  indexed {min(start + BATCH, len(chunks))}/{len(chunks)}")
