@@ -78,10 +78,10 @@ def run_retrieval(questions: list[dict], k: int) -> dict:
 
 
 def run_e2e(questions: list[dict], k: int) -> dict:
-    from docops.answer import Answerer  # imported lazily: retrieval mode needs no API client
+    from docops.answer import build_answerer  # imported lazily: retrieval mode needs no backend
 
     retriever = Retriever()
-    answerer = Answerer()
+    answerer = build_answerer()
     rows = []
     try:
         for q in questions:
@@ -111,7 +111,8 @@ def run_e2e(questions: list[dict], k: int) -> dict:
 
     answerable = [r for r in rows if r["answerable"]]
     unanswerable = [r for r in rows if not r["answerable"]]
-    in_price, out_price = PRICES.get(settings.claude_model, (0.0, 0.0))
+    model_used = rows[0]["model"] if rows else ""
+    in_price, out_price = PRICES.get(model_used, (0.0, 0.0))  # 0 for local models
     cost = sum(r["input_tokens"] * in_price + r["output_tokens"] * out_price for r in rows) / 1e6
 
     def rate(items: list[dict], pred) -> float | None:
@@ -119,8 +120,8 @@ def run_e2e(questions: list[dict], k: int) -> dict:
 
     metrics = {
         "n": len(rows),
-        "model": settings.claude_model,
-        "effort": settings.claude_effort,
+        "backend": answerer.backend,
+        "model": model_used,
         "answered_with_correct_citation": rate(answerable, lambda r: not r["refused"] and r["cited_expected"]),
         "false_refusal_rate": rate(answerable, lambda r: r["refused"]),
         "correct_refusal_rate": rate(unanswerable, lambda r: r["refused"]),
