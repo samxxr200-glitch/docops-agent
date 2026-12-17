@@ -58,7 +58,12 @@ def ask(req: AskRequest) -> dict:
     try:
         return state["answerer"].answer(req.question, hits).to_dict()
     except anthropic.AuthenticationError as e:
-        raise HTTPException(500, "Anthropic credentials missing or invalid") from e
+        raise HTTPException(500, "Anthropic credentials are invalid") from e
+    except TypeError as e:
+        # The SDK raises TypeError at request time when no credentials resolve at all.
+        if "authentication" not in str(e).lower():
+            raise
+        raise HTTPException(500, "No Anthropic credentials: set ANTHROPIC_API_KEY or run `ant auth login`") from e
     except anthropic.RateLimitError as e:
         raise HTTPException(429, "Rate limited by the model provider, retry shortly") from e
     except anthropic.APIStatusError as e:

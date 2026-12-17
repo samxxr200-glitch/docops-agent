@@ -1,0 +1,73 @@
+"""API tests with fake retriever/answerer: no index, model download or API key needed."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from docops import api
+from docops.answer import Answer, Citation
+from docops.retrieval import Hit
+
+HIT = Hit(
+    score=0.9,
+    doc_path="tutorial/cors.md",
+    title="CORS",
+    breadcrumb="CORS > Use CORSMiddleware",
+    url="https://fastapi.tiangolo.com/tutorial/cors/#use-corsmiddleware",
+    text="Import CORSMiddleware and add it with app.add_middleware(...).",
+)
+
+
+class FakeRetriever:
+    def search(self, query, k=None):
+        return [HIT][: k or 5]
+
+    def close(self):
+        pass
+
+
+class FakeAnswerer:
+    def __init__(self, exc=None):
+        self.exc = exc
+
+    def answer(self, question, hits):
+        if self.exc:
+            raise self.exc
+        return Answer(
+            question=question,
+            text="Add CORSMiddleware.",
+            citations=[Citation(url=hits[0].url, title=hits[0].breadcrumb, cited_text=hits[0].text)],
+        )
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setattr(api, "Retriever", FakeRetriever)
+    monkeypatch.setattr(api, "Answerer", FakeAnswerer)
+    with TestClient(api.app) as c:
+        yield c
+
+
+def test_health(client):
+    assert client.get("/health").json()["status"] == "ok"
+
+
+def test_search_returns_hits(client):
+    body = client.post("/search", json={"question": "cors?"}).json()
+    assert body["hits"][0]["url"].endswith("#use-corsmiddleware")
+
+
+def test_ask_returns_answer_with_citations(client):
+    body = client.post("/ask", json={"question": "How do I enable CORS?"}).json()
+    assert body["text"] == "Add CORSMiddleware."
+    assert body["citations"][0]["url"] == HIT.url
+
+
+def test_ask_validates_input(client):
+    assert client.post("/ask", json={"question": "x"}).status_code == 422
+
+
+def test_ask_without_credentials_returns_clear_error(client):
+    api.state["answerer"] = FakeAnswerer(TypeError("Could not resolve authentication method."))
+    r = client.post("/ask", json={"question": "How do I enable CORS?"})
+    assert r.status_code == 500
+    assert "ANTHROPIC_API_KEY" in r.json()["detail"]
