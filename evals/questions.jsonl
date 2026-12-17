@@ -1,0 +1,70 @@
+{"id": "q001", "question": "How do I accept a JSON body in a POST endpoint?", "expected_docs": ["tutorial/body.md"], "category": "body"}
+{"id": "q002", "question": "My endpoint takes a path param, a query param and a pydantic model. How does FastAPI tell which one is the body?", "expected_docs": ["tutorial/body.md", "tutorial/body-multiple-params.md"], "category": "body"}
+{"id": "q003", "question": "How can I receive two different pydantic models in the same request body?", "expected_docs": ["tutorial/body-multiple-params.md"], "category": "body"}
+{"id": "q004", "question": "I have only one body model but I want the JSON to be wrapped under a key like {\"item\": {...}}. How?", "expected_docs": ["tutorial/body-multiple-params.md"], "category": "body"}
+{"id": "q005", "question": "How do I add validation and a description to a single field inside a pydantic model?", "expected_docs": ["tutorial/body-fields.md"], "category": "body"}
+{"id": "q006", "question": "Can a request body be a plain list of objects instead of a JSON object?", "expected_docs": ["tutorial/body-nested-models.md"], "category": "body"}
+{"id": "q007", "question": "How do I do a partial update with PATCH so fields that weren't sent are not overwritten?", "expected_docs": ["tutorial/body-updates.md"], "category": "body"}
+{"id": "q008", "question": "How do I restrict a path parameter to a fixed set of allowed values?", "expected_docs": ["tutorial/path-params.md"], "category": "params"}
+{"id": "q009", "question": "I have /users/me and /users/{user_id} and /users/me is being treated as a user id. Why?", "expected_docs": ["tutorial/path-params.md"], "category": "params"}
+{"id": "q010", "question": "How can a path parameter contain a file path with slashes in it?", "expected_docs": ["tutorial/path-params.md"], "category": "params"}
+{"id": "q011", "question": "How do I make a query parameter optional with a default of None?", "expected_docs": ["tutorial/query-params.md"], "category": "params"}
+{"id": "q012", "question": "How are query parameters like ?short=yes converted to bool?", "expected_docs": ["tutorial/query-params.md"], "category": "params"}
+{"id": "q013", "question": "How do I set a max length and a regex pattern on a query string parameter?", "expected_docs": ["tutorial/query-params-str-validations.md"], "category": "params"}
+{"id": "q014", "question": "How do I accept the same query parameter multiple times, like ?q=foo&q=bar, as a list?", "expected_docs": ["tutorial/query-params-str-validations.md"], "category": "params"}
+{"id": "q015", "question": "My query parameter is called item-query in the URL, which is not a valid Python name. What do I do?", "expected_docs": ["tutorial/query-params-str-validations.md"], "category": "params"}
+{"id": "q016", "question": "How do I mark a query parameter as deprecated in the docs?", "expected_docs": ["tutorial/query-params-str-validations.md"], "category": "params"}
+{"id": "q017", "question": "How do I validate that a numeric path parameter is greater than zero and at most 1000?", "expected_docs": ["tutorial/path-params-numeric-validations.md"], "category": "params"}
+{"id": "q018", "question": "Can I group several query parameters into one pydantic model and forbid unknown ones?", "expected_docs": ["tutorial/query-param-models.md"], "category": "params"}
+{"id": "q019", "question": "How do I read a custom request header like User-Agent or X-Token?", "expected_docs": ["tutorial/header-params.md"], "category": "params"}
+{"id": "q020", "question": "Why does FastAPI convert underscores to hyphens in header names and how do I turn that off?", "expected_docs": ["tutorial/header-params.md", "tutorial/header-param-models.md"], "category": "params"}
+{"id": "q021", "question": "How do I read a cookie value in an endpoint?", "expected_docs": ["tutorial/cookie-params.md"], "category": "params"}
+{"id": "q022", "question": "How do I receive form fields from an HTML login form instead of JSON?", "expected_docs": ["tutorial/request-forms.md"], "category": "forms"}
+{"id": "q023", "question": "What is the difference between using bytes and UploadFile for file uploads?", "expected_docs": ["tutorial/request-files.md"], "category": "forms"}
+{"id": "q024", "question": "How do I accept several uploaded files in one request?", "expected_docs": ["tutorial/request-files.md"], "category": "forms"}
+{"id": "q025", "question": "Can I receive a file upload and normal form fields in the same request?", "expected_docs": ["tutorial/request-forms-and-files.md"], "category": "forms"}
+{"id": "q026", "question": "How do I make sure the password field is never returned in the response?", "expected_docs": ["tutorial/response-model.md", "tutorial/extra-models.md"], "category": "responses"}
+{"id": "q027", "question": "How do I leave out fields that still have their default values from the response JSON?", "expected_docs": ["tutorial/response-model.md"], "category": "responses"}
+{"id": "q028", "question": "How do I return status 201 when an item is created?", "expected_docs": ["tutorial/response-status-code.md"], "category": "responses"}
+{"id": "q029", "question": "How do I return an HTML page instead of JSON from an endpoint?", "expected_docs": ["advanced/custom-response.md"], "category": "responses"}
+{"id": "q030", "question": "How do I set a cookie on the response?", "expected_docs": ["advanced/response-cookies.md"], "category": "responses"}
+{"id": "q031", "question": "How do I add a custom header to the response?", "expected_docs": ["advanced/response-headers.md"], "category": "responses"}
+{"id": "q032", "question": "How can I stream a large response chunk by chunk instead of building it all in memory?", "expected_docs": ["advanced/stream-data.md", "advanced/custom-response.md", "tutorial/stream-json-lines.md"], "category": "responses"}
+{"id": "q033", "question": "How do I send server-sent events to the browser?", "expected_docs": ["tutorial/server-sent-events.md"], "category": "responses"}
+{"id": "q034", "question": "How do I return a 404 error with a message when an item doesn't exist?", "expected_docs": ["tutorial/handling-errors.md"], "category": "errors"}
+{"id": "q035", "question": "How can I change the response FastAPI sends when request validation fails?", "expected_docs": ["tutorial/handling-errors.md"], "category": "errors"}
+{"id": "q036", "question": "How do I write a dependency that opens a database session and closes it after the response?", "expected_docs": ["tutorial/dependencies/dependencies-with-yield.md"], "category": "dependencies"}
+{"id": "q037", "question": "Can I use a class instead of a function as a dependency?", "expected_docs": ["tutorial/dependencies/classes-as-dependencies.md"], "category": "dependencies"}
+{"id": "q038", "question": "How do I run a dependency for every endpoint in the app, like checking an API key?", "expected_docs": ["tutorial/dependencies/global-dependencies.md", "tutorial/dependencies/dependencies-in-path-operation-decorators.md"], "category": "dependencies"}
+{"id": "q039", "question": "If two sub-dependencies use the same dependency, is it called twice per request?", "expected_docs": ["tutorial/dependencies/sub-dependencies.md"], "category": "dependencies"}
+{"id": "q040", "question": "How do I replace a dependency with a fake one in my tests?", "expected_docs": ["advanced/testing-dependencies.md"], "category": "testing"}
+{"id": "q041", "question": "How do I test my FastAPI app with pytest?", "expected_docs": ["tutorial/testing.md"], "category": "testing"}
+{"id": "q042", "question": "How do I write async tests that await my app's endpoints?", "expected_docs": ["advanced/async-tests.md"], "category": "testing"}
+{"id": "q043", "question": "How do I protect endpoints with OAuth2 password flow and bearer tokens?", "expected_docs": ["tutorial/security/first-steps.md", "tutorial/security/simple-oauth2.md"], "category": "security"}
+{"id": "q044", "question": "How do I issue and verify JWT tokens and hash passwords?", "expected_docs": ["tutorial/security/oauth2-jwt.md"], "category": "security"}
+{"id": "q045", "question": "How do I add HTTP Basic auth to an endpoint?", "expected_docs": ["advanced/security/http-basic-auth.md"], "category": "security"}
+{"id": "q046", "question": "My React frontend on localhost:3000 gets CORS errors calling my API. How do I allow it?", "expected_docs": ["tutorial/cors.md"], "category": "middleware"}
+{"id": "q047", "question": "How do I add a middleware that measures how long each request takes?", "expected_docs": ["tutorial/middleware.md"], "category": "middleware"}
+{"id": "q048", "question": "How do I run something once at startup, like loading an ML model, and clean it up on shutdown?", "expected_docs": ["advanced/lifespan.md"], "category": "app"}
+{"id": "q049", "question": "How do I split a big app into several files with routers?", "expected_docs": ["tutorial/bigger-applications.md"], "category": "app"}
+{"id": "q050", "question": "How do I send an email after returning the response, without making the client wait?", "expected_docs": ["tutorial/background-tasks.md"], "category": "app"}
+{"id": "q051", "question": "How do I load settings and secrets from environment variables or a .env file?", "expected_docs": ["advanced/settings.md"], "category": "app"}
+{"id": "q052", "question": "How do I serve CSS and images from a static folder?", "expected_docs": ["tutorial/static-files.md"], "category": "app"}
+{"id": "q053", "question": "How do I add a websocket endpoint?", "expected_docs": ["advanced/websockets.md"], "category": "app"}
+{"id": "q054", "question": "Should I define my path operation with async def or def?", "expected_docs": ["async.md"], "category": "app"}
+{"id": "q055", "question": "How do I hide the /docs page in production?", "expected_docs": ["how-to/conditional-openapi.md", "tutorial/metadata.md"], "category": "openapi"}
+{"id": "q056", "question": "How do I set the title, version and description shown in the API docs?", "expected_docs": ["tutorial/metadata.md"], "category": "openapi"}
+{"id": "q057", "question": "How do I write a Dockerfile for a FastAPI app?", "expected_docs": ["deployment/docker.md"], "category": "deployment"}
+{"id": "q058", "question": "How do I run FastAPI with multiple worker processes in production?", "expected_docs": ["deployment/server-workers.md"], "category": "deployment"}
+{"id": "q059", "question": "My app runs behind a proxy under /api/v1 and the docs page is broken. What should I configure?", "expected_docs": ["advanced/behind-a-proxy.md"], "category": "deployment"}
+{"id": "q060", "question": "How do I connect FastAPI to a SQL database?", "expected_docs": ["tutorial/sql-databases.md"], "category": "data"}
+{"id": "n001", "question": "How do I configure connection pooling in Django's ORM?", "expected_docs": [], "should_refuse": true, "category": "out_of_scope"}
+{"id": "n002", "question": "What is the capital of Australia?", "expected_docs": [], "should_refuse": true, "category": "out_of_scope"}
+{"id": "n003", "question": "How do I center a div with CSS grid?", "expected_docs": [], "should_refuse": true, "category": "out_of_scope"}
+{"id": "n004", "question": "How do I set up Celery with Redis as the broker and configure task retries?", "expected_docs": [], "should_refuse": true, "category": "out_of_scope"}
+{"id": "n005", "question": "How do I write a React Native screen with Expo Router?", "expected_docs": [], "should_refuse": true, "category": "out_of_scope"}
+{"id": "n006", "question": "How do I fine-tune a BERT model with Hugging Face transformers?", "expected_docs": [], "should_refuse": true, "category": "out_of_scope"}
+{"id": "n007", "question": "How do I write a Spring Boot REST controller in Java?", "expected_docs": [], "should_refuse": true, "category": "out_of_scope"}
+{"id": "n008", "question": "How do I use the @app.cron decorator to schedule jobs in FastAPI?", "expected_docs": [], "should_refuse": true, "category": "false_premise"}
+{"id": "n009", "question": "How do I configure Kubernetes horizontal pod autoscaling based on custom Prometheus metrics?", "expected_docs": [], "should_refuse": true, "category": "out_of_scope"}
+{"id": "n010", "question": "What is the time complexity of Python's dict lookup in CPython's implementation?", "expected_docs": [], "should_refuse": true, "category": "out_of_scope"}
