@@ -87,6 +87,27 @@ What this says about the local model:
 
 Run it yourself (free, no key, needs Ollama): `DOCOPS_BACKEND=ollama uv run python evals/run_eval.py --mode e2e`.
 
+### Agent
+
+The agent decides for itself when to search the docs, when to check the GitHub issue tracker, and when to hand a question to a human; code enforces the boundaries. `evals/run_agent.py` scores 12 cases: 6 answerable from the docs, 3 that need the issue tracker, 3 out-of-scope.
+
+| Metric | llama3.2 (local, free) |
+|---|---|
+| Grounded — searched the docs before answering | **1.00** |
+| Checked GitHub issues when the docs didn't cover it | **1.00** |
+| Escalation recall — out-of-scope questions handed off (of 3) | **1.00** |
+| False-escalation rate — answerable questions wrongly handed off | **0.00** |
+| p50 latency (CPU, no GPU) | 45–75 s |
+
+**Escalation is code-governed, and getting there took two measured fixes.** A 3B local model left to decide for itself escalated nothing: it answered every out-of-scope question from loosely related chunks, the same over-answering the end-to-end eval flagged. So escalation is no longer the model's call.
+
+- After each search, a cross-encoder scores how well the best chunk matches the question. The logits separate cleanly: in-scope questions score positive (roughly +1 to +8), out-of-scope ones below 0 (down to about −11). Below a 0 floor the docs don't cover the question and the agent escalates. This is the retrieval-score threshold the end-to-end section called for, built from the reranker that week 2 measured and left off ranking.
+- The first version measured only recall and hit 1.00, but adding a precision metric exposed the opposite failure: it also escalated answerable questions. Two causes, two fixes — skip escalation when the GitHub issue tracker already answered (the bug-report cases), and judge coverage against the user's actual question rather than the model's weaker search phrasing (an OAuth2 question). False escalation dropped from 0.11 to 0.00.
+
+**The real limit is latency, and it's the local model.** Answering a doc question runs 40–150 s on CPU, and a slow generation occasionally stalls past the 180 s timeout — 0 to 2 of the 12 cases, varying by run. The eval records a timeout as a failed case and keeps going instead of dying. A hosted backend removes this; the agent loop is backend-agnostic, like the answer step.
+
+Run it (free, needs Ollama): `uv run python evals/run_agent.py`.
+
 ## Run it
 
 Requires [uv](https://docs.astral.sh/uv/) and git.
@@ -153,6 +174,6 @@ tests/              unit and API tests (no network, no API key)
 - [x] **Week 1:** ingestion, dense retrieval, cited answers, API, a web UI, two swappable backends (free local + hosted), eval set and both baselines
 - [ ] **Week 1.5:** retrieval-score threshold so weak hits refuse (lifts the 0.60 refusal rate); run the Claude column of the e2e table
 - [x] **Week 2:** hybrid search (BM25 + vectors), reranking, result de-duplication; before/after table (reranker measured and left off)
-- [ ] **Week 3:** agent tools (search docs, search GitHub issues, draft an issue, hand off to a human) with guardrails
+- [x] **Week 3:** agent with tools (search docs, search GitHub issues, hand off to a human) and code-governed guardrails — grounding, a cross-encoder escalation gate, and an eval scoring recall and false-escalation
 - [ ] **Week 4:** tracing, a cost and latency dashboard, Docker, deployment, evals required to pass in CI
 - [ ] **Weeks 5–6:** Expo mobile client with streaming answers, feedback that turns into new eval cases, demo video
