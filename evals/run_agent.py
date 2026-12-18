@@ -1,9 +1,10 @@
 """Evaluate the tool-using agent on evals/agent_cases.jsonl.
 
 Metrics:
-  grounded_rate   — fraction of answers that searched the docs (guardrail check)
-  github_used     — of cases that should consult issues, how often it did
-  escalation_acc  — of out-of-scope cases, how often it escalated
+  grounded_rate         — fraction of answers that searched the docs (guardrail check)
+  github_used           — of cases that should consult issues, how often it did
+  escalation_recall     — of out-of-scope cases, how often it escalated
+  false_escalation_rate — of answerable cases, how often it escalated by mistake
   avg_steps, p50 latency
 
 Runs on the local Ollama backend (free). Checkpoints to results/agent-checkpoint.jsonl.
@@ -108,12 +109,14 @@ def main() -> None:
     ok = [r for r in rows if "error" not in r]
     gh_cases = [r for r in ok if r["expect"].get("tool") == "search_github_issues"]
     esc_cases = [r for r in ok if r["expect"].get("escalate")]
+    keep_cases = [r for r in ok if not r["expect"].get("escalate")]  # should NOT escalate
     metrics = {
         "n": len(rows),
         "errors": len(rows) - len(ok),
         "grounded_rate": rate(ok, lambda r: r["grounded"]),
         "github_used_when_expected": rate(gh_cases, lambda r: "search_github_issues" in r["tools"]),
-        "escalation_accuracy": rate(esc_cases, lambda r: r["escalated"]),
+        "escalation_recall": rate(esc_cases, lambda r: r["escalated"]),
+        "false_escalation_rate": rate(keep_cases, lambda r: r["escalated"]),
         "avg_steps": round(statistics.mean(r["steps"] for r in ok), 2) if ok else None,
         "latency_p50_s": round(statistics.median(r["latency_s"] for r in ok), 1) if ok else None,
         "seconds": round(time.perf_counter() - t0, 1),
