@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -204,7 +205,14 @@ def main() -> None:
     parser.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.jsonl")
     parser.add_argument("--resume", action="store_true", help="e2e: continue from the checkpoint")
     parser.add_argument("--variant", help="retrieval: score one variant instead of comparing all")
+    parser.add_argument(
+        "--min-hit",
+        type=float,
+        help="retrieval: exit non-zero if hit@k for --variant is below this (CI gate)",
+    )
     args = parser.parse_args()
+    if args.min_hit is not None and not args.variant:
+        parser.error("--min-hit requires --variant (pick the one variant to gate on)")
 
     questions = load_questions(args.questions)
     if args.limit:
@@ -231,6 +239,13 @@ def main() -> None:
             for r in misses:
                 print(f"  {r['id']} -> got {r['retrieved'][:3]}")
     print(f"\nSaved {out.relative_to(EVAL_DIR.parent)}")
+
+    if args.min_hit is not None:
+        hit = result["metrics"][f"hit@{args.k}"]
+        ok = hit >= args.min_hit
+        print(f"\nGate: hit@{args.k}={hit} vs min {args.min_hit} -> {'PASS' if ok else 'FAIL'}")
+        if not ok:
+            sys.exit(1)
 
 
 if __name__ == "__main__":
