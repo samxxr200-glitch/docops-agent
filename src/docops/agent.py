@@ -6,7 +6,10 @@ issues, and when to escalate. Code enforces the boundaries:
   - a hard step cap (no infinite tool loops),
   - answers must be grounded: the agent has to call search_docs before it may
     give a final answer; if it tries to answer first, it gets one nudge,
-  - citations are taken from the doc chunks the tools surfaced, via [n] markers.
+  - citations are taken from the doc chunks the tools surfaced, via [n] markers,
+  - escalation is code-governed, not left to the model: the agent escalates when
+    the best retrieved chunk scores below a relevance floor and GitHub issues
+    turned up nothing; a small model otherwise both under- and over-escalates.
 
 The same loop shape works for Claude's tool use; this ships the free local path.
 """
@@ -43,6 +46,12 @@ Rules:
 FORCED_GROUNDING_NOTE = (
     "You answered before searching the docs. Here are documentation excerpts for "
     "the question; use them, cite them with [n], and answer again."
+)
+
+# Shown to the model when it escalates a question the docs or issues actually cover.
+UNWARRANTED_ESCALATION_NOTE = (
+    "Do not escalate: the documentation and issues above are relevant to this "
+    "question. Answer from them and cite with [n]."
 )
 
 
@@ -92,12 +101,16 @@ class Agent:
         trace: list[AgentStep] = []
         escalated = False
         forced = False
+        escalation_rejected = False
         answer_text = ""
         t0 = time.perf_counter()
 
-        def off_topic() -> bool:
-            # The docs were searched but the best chunk is below the relevance floor.
-            return tools.doc_hits and tools.best_relevance < self.cfg.escalate_threshold
+        def should_escalate() -> bool:
+            # The docs were searched, the best chunk is below the relevance floor,
+            # and GitHub issues didn't surface anything either: nothing covers it.
+            return (
+                bool(tools.doc_hits) and tools.best_relevance < self.cfg.escalate_threshold and not tools.github_helped
+            )
 
         def escalate() -> str:
             result = tools.run(
@@ -134,8 +147,8 @@ class Agent:
                             result_preview="(forced) " + result.content[:140],
                         )
                     )
-                    # Gate: if the forced search shows the docs don't cover it, escalate.
-                    if off_topic():
+                    # Gate: if the forced search shows nothing covers it, escalate.
+                    if should_escalate():
                         escalated = True
                         answer_text = escalate()
                         break
@@ -148,14 +161,25 @@ class Agent:
             for call in msg.tool_calls:
                 name = call.function.name
                 args = dict(call.function.arguments or {})
+                # Escalation is code-governed: accept it only when nothing covers the
+                # question. If the docs or issues do, reject it once and make the model
+                # answer — the small model otherwise escalates documented questions.
+                if name == "escalate_to_human" and not should_escalate() and not escalation_rejected:
+                    escalation_rejected = True
+                    trace.append(AgentStep(tool=name, args=args, result_preview="(rejected: covered by docs/issues)"))
+                    messages.append({"role": "tool", "name": name, "content": UNWARRANTED_ESCALATION_NOTE})
+                    continue
                 result = tools.run(name, args)
                 escalated = escalated or result.data.get("escalated", False)
                 trace.append(AgentStep(tool=name, args=args, result_preview=result.content[:160]))
                 messages.append({"role": "tool", "name": name, "content": result.content})
+            if escalated:
+                answer_text = answer_text or "I've escalated this to a human maintainer."
+                break
 
-            # Guardrail: once the docs have been searched and the best match is below
-            # the relevance floor, escalate instead of answering from weak chunks.
-            if not escalated and off_topic():
+            # Guardrail: once the docs have been searched and nothing covers the
+            # question, escalate instead of answering from weak chunks.
+            if should_escalate():
                 escalated = True
                 answer_text = escalate()
                 break
