@@ -78,17 +78,21 @@ def test_model_driven_tool_call_then_answer():
     assert len(ans.citations) == 1
 
 
-def test_escalation_is_recorded():
+def test_unwarranted_model_escalation_is_rejected():
+    # In-scope question (relevance above the floor); the model tries to escalate
+    # anyway. Code rejects it once and the model answers from the docs instead.
     client = FakeClient(
         [
-            msg(tool_calls=[tool_call("search_docs", {"query": "db"})]),
-            msg(tool_calls=[tool_call("escalate_to_human", {"summary": "s", "reason": "needs human"})]),
-            msg(content="Escalated."),
+            msg(tool_calls=[tool_call("search_docs", {"query": "cors"})]),
+            msg(tool_calls=[tool_call("escalate_to_human", {"summary": "s", "reason": "unsure"})]),
+            msg(content="Use CORSMiddleware [1]."),
         ]
     )
-    agent = Agent(FakeRetriever(), client=client)
-    ans = agent.run("Which database should my startup use?")
-    assert ans.escalated is True
+    agent = Agent(FakeRetriever(relevance=7.0), client=client)
+    ans = agent.run("How do I enable CORS?")
+    assert ans.escalated is False
+    assert client.calls == 3  # search -> rejected escalation -> answer
+    assert len(ans.citations) == 1
 
 
 def test_off_topic_search_escalates_deterministically():
