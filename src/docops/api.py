@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from docops.answer import build_answerer
 from docops.config import settings
 from docops.retrieval import Retriever
+from docops.tracing import Trace, TraceStore, cost_usd
 
 STATIC_DIR = Path(__file__).parent / "static"
 state: dict = {}
@@ -29,6 +30,7 @@ state: dict = {}
 async def lifespan(app: FastAPI):
     state["retriever"] = Retriever()
     state["answerer"] = build_answerer()
+    state["traces"] = TraceStore(settings.trace_path, settings.trace_buffer)
     yield
     state["retriever"].close()
 
@@ -40,6 +42,11 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 @app.get("/", include_in_schema=False)
 def ui() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/dashboard", include_in_schema=False)
+def dashboard() -> FileResponse:
+    return FileResponse(STATIC_DIR / "dashboard.html")
 
 
 class AskRequest(BaseModel):
@@ -57,6 +64,12 @@ def health() -> dict:
     return {"status": "ok", "collection": settings.collection, "backend": settings.backend, "model": model}
 
 
+@app.get("/metrics")
+def metrics() -> dict:
+    """Aggregates over recent traced requests: feeds the /dashboard page."""
+    return state["traces"].metrics()
+
+
 @app.post("/search")
 def search(req: SearchRequest) -> dict:
     """Retrieval only: no LLM call, free to run."""
@@ -64,27 +77,53 @@ def search(req: SearchRequest) -> dict:
     return {"question": req.question, "hits": [h.__dict__ for h in hits]}
 
 
+def _map_answer_error(e: Exception) -> HTTPException | None:
+    """Translate backend errors to HTTP status codes; None means 'not ours, re-raise'."""
+    if isinstance(e, anthropic.AuthenticationError):
+        return HTTPException(500, "Anthropic credentials are invalid")
+    if isinstance(e, TypeError):
+        # The SDK raises TypeError at request time when no credentials resolve at all.
+        if "authentication" not in str(e).lower():
+            return None
+        return HTTPException(500, "No Anthropic credentials: set ANTHROPIC_API_KEY or run `ant auth login`")
+    if isinstance(e, anthropic.RateLimitError):
+        return HTTPException(429, "Rate limited by the model provider, retry shortly")
+    if isinstance(e, anthropic.APIStatusError):
+        return HTTPException(502, f"Model provider error ({e.status_code})")
+    if isinstance(e, anthropic.APIConnectionError):
+        return HTTPException(503, "Could not reach the model provider")
+    if isinstance(e, httpx.ConnectError):
+        return HTTPException(503, "Could not reach Ollama: is `ollama serve` running?")
+    return None
+
+
 @app.post("/ask")
 def ask(req: AskRequest) -> dict:
     hits = state["retriever"].search(req.question, k=req.top_k)
     try:
-        return state["answerer"].answer(req.question, hits).to_dict()
-    except anthropic.AuthenticationError as e:
-        raise HTTPException(500, "Anthropic credentials are invalid") from e
-    except TypeError as e:
-        # The SDK raises TypeError at request time when no credentials resolve at all.
-        if "authentication" not in str(e).lower():
-            raise
-        raise HTTPException(500, "No Anthropic credentials: set ANTHROPIC_API_KEY or run `ant auth login`") from e
-    except anthropic.RateLimitError as e:
-        raise HTTPException(429, "Rate limited by the model provider, retry shortly") from e
-    except anthropic.APIStatusError as e:
-        raise HTTPException(502, f"Model provider error ({e.status_code})") from e
-    except anthropic.APIConnectionError as e:
-        raise HTTPException(503, "Could not reach the model provider") from e
-    except httpx.ConnectError as e:
-        # Ollama backend selected but the local server isn't running.
-        raise HTTPException(503, "Could not reach Ollama: is `ollama serve` running?") from e
+        ans = state["answerer"].answer(req.question, hits)
+    except Exception as e:
+        state["traces"].record(
+            Trace(endpoint="ask", question=req.question, backend=settings.backend, error=f"{type(e).__name__}: {e}")
+        )
+        http = _map_answer_error(e)
+        raise (http or e) from e
+
+    state["traces"].record(
+        Trace(
+            endpoint="ask",
+            question=req.question,
+            backend=ans.backend,
+            model=ans.model,
+            latency_s=ans.latency_s,
+            input_tokens=ans.input_tokens,
+            output_tokens=ans.output_tokens,
+            cost_usd=cost_usd(ans.model, ans.input_tokens, ans.output_tokens),
+            n_citations=len(ans.citations),
+            refused=ans.refused,
+        )
+    )
+    return ans.to_dict()
 
 
 @app.post("/agent")
@@ -96,6 +135,25 @@ def agent(req: AskRequest) -> dict:
     from docops.agent import Agent
 
     try:
-        return Agent(state["retriever"]).run(req.question).to_dict()
-    except httpx.ConnectError as e:
-        raise HTTPException(503, "Could not reach Ollama: is `ollama serve` running?") from e
+        ans = Agent(state["retriever"]).run(req.question)
+    except Exception as e:
+        state["traces"].record(
+            Trace(endpoint="agent", question=req.question, backend="ollama", error=f"{type(e).__name__}: {e}")
+        )
+        if isinstance(e, httpx.ConnectError):
+            raise HTTPException(503, "Could not reach Ollama: is `ollama serve` running?") from e
+        raise
+
+    state["traces"].record(
+        Trace(
+            endpoint="agent",
+            question=req.question,
+            backend="ollama",
+            model=ans.model,
+            latency_s=ans.latency_s,
+            n_citations=len(ans.citations),
+            escalated=ans.escalated,
+            steps=ans.steps,
+        )
+    )
+    return ans.to_dict()
