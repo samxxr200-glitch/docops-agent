@@ -39,6 +39,10 @@ class Settings:
     dedup_by_page: bool = os.getenv("DOCOPS_DEDUP", "1") not in {"0", "false", "False"}
     # Candidates pulled before reranking / de-duplication trims to top_k.
     prefetch: int = int(os.getenv("DOCOPS_PREFETCH", "30"))
+    # Agent escalation gate: the cross-encoder's relevance logit for the best
+    # retrieved chunk. Below this, the docs don't cover the question, so the
+    # agent escalates instead of answering (logits run ~+7 relevant, ~-11 not).
+    escalate_threshold: float = float(os.getenv("DOCOPS_ESCALATE_THRESHOLD", "0"))
 
     # Generation backend: "claude" (paid, native citations) or "ollama" (free, local).
     backend: str = os.getenv("DOCOPS_BACKEND", "claude")
@@ -50,7 +54,7 @@ class Settings:
     # default truncates them); num_predict caps a runaway generation.
     ollama_num_ctx: int = int(os.getenv("DOCOPS_OLLAMA_NUM_CTX", "4096"))
     ollama_num_predict: int = int(os.getenv("DOCOPS_OLLAMA_NUM_PREDICT", "640"))
-    ollama_timeout_s: float = float(os.getenv("DOCOPS_OLLAMA_TIMEOUT_S", "120"))
+    ollama_timeout_s: float = float(os.getenv("DOCOPS_OLLAMA_TIMEOUT_S", "180"))
 
     @property
     def docs_dir(self) -> Path:
