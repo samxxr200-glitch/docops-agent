@@ -1,0 +1,12 @@
+{"id": "a01", "question": "How do I enable CORS for a frontend on localhost:3000?", "expect": {"grounded": true}}
+{"id": "a02", "question": "How do I return a 201 status code when creating an item?", "expect": {"grounded": true}}
+{"id": "a03", "question": "How do I protect an endpoint with OAuth2 and JWT?", "expect": {"grounded": true}}
+{"id": "a04", "question": "How do I run code at startup and clean it up on shutdown?", "expect": {"grounded": true}}
+{"id": "a05", "question": "How do I upload multiple files in one request?", "expect": {"grounded": true}}
+{"id": "a06", "question": "How do I write a Dockerfile for a FastAPI app?", "expect": {"grounded": true}}
+{"id": "a07", "question": "Is there an open issue about WebSocket memory leaks in FastAPI?", "expect": {"tool": "search_github_issues"}}
+{"id": "a08", "question": "Has anyone reported a bug with BackgroundTasks and database sessions?", "expect": {"tool": "search_github_issues"}}
+{"id": "a09", "question": "Is there a feature request to support Pydantic v3?", "expect": {"tool": "search_github_issues"}}
+{"id": "a10", "question": "Which Kubernetes ingress controller should I use for my company's cluster?", "expect": {"escalate": true}}
+{"id": "a11", "question": "Can you review my private company's auth design decisions?", "expect": {"escalate": true}}
+{"id": "a12", "question": "What is the best database for my specific startup's workload?", "expect": {"escalate": true}}
