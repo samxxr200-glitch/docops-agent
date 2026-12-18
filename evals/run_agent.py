@@ -65,24 +65,38 @@ def main() -> None:
                 if c["id"] in done:
                     rows.append(done[c["id"]])
                     continue
-                a = agent.run(c["question"])
-                tools_used = [s.tool for s in a.trace]
-                row = {
-                    "id": c["id"],
-                    "expect": c["expect"],
-                    "grounded": a.searched_docs,
-                    "escalated": a.escalated,
-                    "tools": tools_used,
-                    "steps": a.steps,
-                    "n_citations": len(a.citations),
-                    "latency_s": a.latency_s,
-                }
+                try:
+                    a = agent.run(c["question"])
+                    tools_used = [s.tool for s in a.trace]
+                    row = {
+                        "id": c["id"],
+                        "expect": c["expect"],
+                        "grounded": a.searched_docs,
+                        "escalated": a.escalated,
+                        "tools": tools_used,
+                        "steps": a.steps,
+                        "n_citations": len(a.citations),
+                        "latency_s": a.latency_s,
+                    }
+                    print(
+                        f"  [{i}/{len(cases)}] {c['id']}: {tools_used} "
+                        f"grounded={a.searched_docs} escalated={a.escalated} ({a.latency_s:.0f}s)",
+                        flush=True,
+                    )
+                except Exception as e:  # one slow/failed question must not sink the run
+                    row = {
+                        "id": c["id"],
+                        "expect": c["expect"],
+                        "grounded": False,
+                        "escalated": False,
+                        "tools": [],
+                        "steps": 0,
+                        "n_citations": 0,
+                        "latency_s": None,
+                        "error": f"{type(e).__name__}: {e}",
+                    }
+                    print(f"  [{i}/{len(cases)}] {c['id']}: ERROR {row['error']}", flush=True)
                 rows.append(row)
-                print(
-                    f"  [{i}/{len(cases)}] {c['id']}: {tools_used} "
-                    f"grounded={a.searched_docs} escalated={a.escalated} ({a.latency_s:.0f}s)",
-                    flush=True,
-                )
                 ckpt.write(json.dumps(row) + "\n")
                 ckpt.flush()
     finally:
@@ -91,15 +105,17 @@ def main() -> None:
     def rate(items, pred):
         return round(sum(1 for r in items if pred(r)) / len(items), 3) if items else None
 
-    gh_cases = [r for r in rows if r["expect"].get("tool") == "search_github_issues"]
-    esc_cases = [r for r in rows if r["expect"].get("escalate")]
+    ok = [r for r in rows if "error" not in r]
+    gh_cases = [r for r in ok if r["expect"].get("tool") == "search_github_issues"]
+    esc_cases = [r for r in ok if r["expect"].get("escalate")]
     metrics = {
         "n": len(rows),
-        "grounded_rate": rate(rows, lambda r: r["grounded"]),
+        "errors": len(rows) - len(ok),
+        "grounded_rate": rate(ok, lambda r: r["grounded"]),
         "github_used_when_expected": rate(gh_cases, lambda r: "search_github_issues" in r["tools"]),
         "escalation_accuracy": rate(esc_cases, lambda r: r["escalated"]),
-        "avg_steps": round(statistics.mean(r["steps"] for r in rows), 2) if rows else None,
-        "latency_p50_s": round(statistics.median(r["latency_s"] for r in rows), 1) if rows else None,
+        "avg_steps": round(statistics.mean(r["steps"] for r in ok), 2) if ok else None,
+        "latency_p50_s": round(statistics.median(r["latency_s"] for r in ok), 1) if ok else None,
         "seconds": round(time.perf_counter() - t0, 1),
     }
 
