@@ -121,5 +121,11 @@ class Retriever:
 
         return hits[:k]
 
+    def relevance(self, query: str, texts: list[str]) -> list[float]:
+        """Cross-encoder relevance logits for query vs each text (higher = more relevant)."""
+        if not texts:
+            return []
+        return [float(s) for s in self.reranker.rerank(query, texts)]
+
     def close(self) -> None:
         self.client.close()
