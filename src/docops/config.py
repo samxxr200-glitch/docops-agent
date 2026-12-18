@@ -21,8 +21,11 @@ class Settings:
     docs_subdir: str = "docs/en/docs"
     raw_dir: Path = ROOT / "data" / "raw"
 
-    # Vector store (Qdrant in embedded/local mode: no server needed in week 1).
+    # Vector store. Embedded/local mode by default (no server, single-process).
+    # Set DOCOPS_QDRANT_URL to point at a Qdrant server (Docker/production), which
+    # also lets the eval and the API run at the same time.
     qdrant_path: Path = Path(os.getenv("DOCOPS_QDRANT_PATH", str(ROOT / "data" / "qdrant")))
+    qdrant_url: str = os.getenv("DOCOPS_QDRANT_URL", "")
     collection: str = os.getenv("DOCOPS_COLLECTION", "fastapi_docs")
     embedding_model: str = os.getenv("DOCOPS_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
     sparse_model: str = os.getenv("DOCOPS_SPARSE_MODEL", "Qdrant/bm25")
@@ -55,6 +58,11 @@ class Settings:
     ollama_num_ctx: int = int(os.getenv("DOCOPS_OLLAMA_NUM_CTX", "4096"))
     ollama_num_predict: int = int(os.getenv("DOCOPS_OLLAMA_NUM_PREDICT", "640"))
     ollama_timeout_s: float = float(os.getenv("DOCOPS_OLLAMA_TIMEOUT_S", "180"))
+
+    # Observability: every /ask and /agent call is appended here as one JSON line,
+    # and the last `trace_buffer` are kept in memory for the /metrics dashboard.
+    trace_path: Path = Path(os.getenv("DOCOPS_TRACE_PATH", str(ROOT / "data" / "traces.jsonl")))
+    trace_buffer: int = int(os.getenv("DOCOPS_TRACE_BUFFER", "500"))
 
     @property
     def docs_dir(self) -> Path:

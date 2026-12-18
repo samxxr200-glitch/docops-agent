@@ -15,9 +15,10 @@ from dataclasses import dataclass
 
 from fastembed import SparseTextEmbedding, TextEmbedding
 from fastembed.rerank.cross_encoder import TextCrossEncoder
-from qdrant_client import QdrantClient, models
+from qdrant_client import models
 
 from docops.config import Settings, settings
+from docops.vectorstore import make_client
 
 
 @dataclass
@@ -34,7 +35,7 @@ class Retriever:
     def __init__(self, cfg: Settings = settings) -> None:
         self.cfg = cfg
         self.dense = TextEmbedding(cfg.embedding_model, cache_dir=str(cfg.model_cache))
-        self.client = QdrantClient(path=str(cfg.qdrant_path))
+        self.client = make_client(cfg)
         if not self.client.collection_exists(cfg.collection):
             raise RuntimeError(f"Collection '{cfg.collection}' not found. Run: uv run python -m docops.ingest")
         # Sparse + reranker are loaded lazily so a dense-only run stays light.

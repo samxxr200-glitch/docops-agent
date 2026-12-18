@@ -14,10 +14,11 @@ import time
 from pathlib import Path
 
 from fastembed import SparseTextEmbedding, TextEmbedding
-from qdrant_client import QdrantClient, models
+from qdrant_client import models
 
 from docops.chunking import Chunk, chunk_markdown
 from docops.config import Settings, settings
+from docops.vectorstore import make_client
 
 BATCH = 64
 
@@ -83,7 +84,7 @@ def build_index(cfg: Settings, chunks: list[Chunk]) -> None:
     # (keyword), stored as named vectors so retrieval can fuse them.
     dense = TextEmbedding(cfg.embedding_model, cache_dir=str(cfg.model_cache))
     sparse = SparseTextEmbedding(cfg.sparse_model, cache_dir=str(cfg.model_cache))
-    client = QdrantClient(path=str(cfg.qdrant_path))
+    client = make_client(cfg)
     try:
         dim = len(next(iter(dense.embed(["probe"]))))
         if client.collection_exists(cfg.collection):
