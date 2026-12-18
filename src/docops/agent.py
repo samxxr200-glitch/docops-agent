@@ -95,6 +95,18 @@ class Agent:
         answer_text = ""
         t0 = time.perf_counter()
 
+        def off_topic() -> bool:
+            # The docs were searched but the best chunk is below the relevance floor.
+            return tools.doc_hits and tools.best_relevance < self.cfg.escalate_threshold
+
+        def escalate() -> str:
+            result = tools.run(
+                "escalate_to_human",
+                {"summary": question, "reason": "The FastAPI docs do not cover this question."},
+            )
+            trace.append(AgentStep(tool="escalate_to_human", args={"auto": True}, result_preview=result.content[:160]))
+            return "This isn't covered by the FastAPI documentation, so I've escalated it to a human maintainer."
+
         for _step in range(self.max_steps):
             resp = self.client.chat(
                 model=self.cfg.ollama_model,
@@ -122,6 +134,11 @@ class Agent:
                             result_preview="(forced) " + result.content[:140],
                         )
                     )
+                    # Gate: if the forced search shows the docs don't cover it, escalate.
+                    if off_topic():
+                        escalated = True
+                        answer_text = escalate()
+                        break
                     messages.append({"role": "tool", "name": "search_docs", "content": result.content})
                     messages.append({"role": "system", "content": FORCED_GROUNDING_NOTE})
                     continue
@@ -135,6 +152,13 @@ class Agent:
                 escalated = escalated or result.data.get("escalated", False)
                 trace.append(AgentStep(tool=name, args=args, result_preview=result.content[:160]))
                 messages.append({"role": "tool", "name": name, "content": result.content})
+
+            # Guardrail: once the docs have been searched and the best match is below
+            # the relevance floor, escalate instead of answering from weak chunks.
+            if not escalated and off_topic():
+                escalated = True
+                answer_text = escalate()
+                break
         else:
             answer_text = answer_text or "I couldn't resolve this within the step limit."
 
