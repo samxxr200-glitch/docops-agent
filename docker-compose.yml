@@ -1,0 +1,48 @@
+# Bring the stack up:
+#   docker compose run --rm ingest   # one-off: fetch docs, embed, fill Qdrant
+#   docker compose up app            # serve the API + UI at http://localhost:8000
+#
+# Answers use the free local Ollama backend by default and reach it on the host
+# (run `ollama serve` + `ollama pull llama3.2`). Set DOCOPS_BACKEND=claude and
+# ANTHROPIC_API_KEY to use the hosted backend instead.
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes:
+      - qdrant-data:/qdrant/storage
+    ports:
+      - "6333:6333"
+
+  app:
+    build: .
+    depends_on:
+      - qdrant
+    environment:
+      DOCOPS_QDRANT_URL: http://qdrant:6333
+      DOCOPS_BACKEND: ${DOCOPS_BACKEND:-ollama}
+      DOCOPS_OLLAMA_HOST: ${DOCOPS_OLLAMA_HOST:-http://host.docker.internal:11434}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # reach the host's Ollama on Linux too
+    volumes:
+      - model-cache:/app/data/models
+    ports:
+      - "8000:8000"
+
+  # One-off: builds the index into the Qdrant service. `--profile setup` keeps it
+  # from starting with `up`. Run it once before `up app`, and again to re-index.
+  ingest:
+    build: .
+    profiles: ["setup"]
+    depends_on:
+      - qdrant
+    environment:
+      DOCOPS_QDRANT_URL: http://qdrant:6333
+    volumes:
+      - model-cache:/app/data/models
+    command: ["python", "-m", "docops.ingest"]
+
+volumes:
+  qdrant-data:
+  model-cache:
