@@ -7,6 +7,9 @@ from docops.retrieval import Hit
 
 
 class FakeRetriever:
+    def __init__(self, relevance=7.0):
+        self._relevance = relevance  # >0 means in-scope, <0 off-topic
+
     def search(self, query, k=5, **kw):
         return [
             Hit(
@@ -18,6 +21,9 @@ class FakeRetriever:
                 "Add CORSMiddleware.",
             ),
         ]
+
+    def relevance(self, query, texts):
+        return [self._relevance] * len(texts)
 
 
 def tool_call(name, args):
@@ -83,6 +89,34 @@ def test_escalation_is_recorded():
     agent = Agent(FakeRetriever(), client=client)
     ans = agent.run("Which database should my startup use?")
     assert ans.escalated is True
+
+
+def test_off_topic_search_escalates_deterministically():
+    # Model searches the docs but the best chunk scores below the relevance floor;
+    # the agent must escalate itself, without the model calling escalate_to_human.
+    client = FakeClient(
+        [
+            msg(tool_calls=[tool_call("search_docs", {"query": "kubernetes ingress"})]),
+            msg(content="Use an nginx ingress controller."),  # would answer off-topic — must not run
+        ]
+    )
+    agent = Agent(FakeRetriever(relevance=-6.0), client=client)
+    ans = agent.run("Which Kubernetes ingress controller should I use?")
+    assert ans.escalated is True
+    assert client.calls == 1  # short-circuited before the model answered
+    assert any(s.tool == "escalate_to_human" for s in ans.trace)
+
+
+def test_in_scope_search_does_not_escalate():
+    client = FakeClient(
+        [
+            msg(tool_calls=[tool_call("search_docs", {"query": "cors"})]),
+            msg(content="Use CORSMiddleware [1]."),
+        ]
+    )
+    ans = Agent(FakeRetriever(relevance=7.0), client=client).run("How do I enable CORS?")
+    assert ans.escalated is False
+    assert len(ans.citations) == 1
 
 
 def test_step_cap_is_enforced():

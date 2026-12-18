@@ -7,6 +7,9 @@ from docops.tools import ToolBox
 
 
 class FakeRetriever:
+    def __init__(self, relevance=7.0):
+        self._relevance = relevance
+
     def search(self, query, k=5, **kw):
         return [
             Hit(
@@ -18,6 +21,9 @@ class FakeRetriever:
                 "Add CORSMiddleware.",
             ),
         ]
+
+    def relevance(self, query, texts):
+        return [self._relevance] * len(texts)
 
 
 def box(handler):
@@ -38,6 +44,13 @@ def test_search_docs_numbering_continues_across_calls():
     r2 = tb.run("search_docs", {"query": "b"})
     assert "[2]" in r2.content  # second call starts at 2
     assert len(tb.doc_hits) == 2
+
+
+def test_search_docs_tracks_best_relevance():
+    tb = ToolBox(FakeRetriever(relevance=6.5))
+    r = tb.run("search_docs", {"query": "cors"})
+    assert r.data["best_relevance"] == 6.5
+    assert tb.best_relevance == 6.5
 
 
 def test_github_issues_formats_items():
