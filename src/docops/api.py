@@ -85,3 +85,17 @@ def ask(req: AskRequest) -> dict:
     except httpx.ConnectError as e:
         # Ollama backend selected but the local server isn't running.
         raise HTTPException(503, "Could not reach Ollama: is `ollama serve` running?") from e
+
+
+@app.post("/agent")
+def agent(req: AskRequest) -> dict:
+    """Agentic answer: the model chooses tools (docs, GitHub issues, escalate).
+
+    Runs on the local Ollama backend; needs `ollama serve` and a tool-capable model.
+    """
+    from docops.agent import Agent
+
+    try:
+        return Agent(state["retriever"]).run(req.question).to_dict()
+    except httpx.ConnectError as e:
+        raise HTTPException(503, "Could not reach Ollama: is `ollama serve` running?") from e
