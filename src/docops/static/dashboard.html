@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DocOps — metrics</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: var(--s6) var(--s4); }
+    .top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+    .top h1 { font-size: 1.25rem; margin: 0; font-weight: 600; }
+    .top a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin: var(--s2) 0 var(--s5); }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); }
+    .tile { border: 1px solid var(--hair); border-radius: var(--radius); padding: var(--s4); background: var(--surface); }
+    .tile .n { font-family: var(--mono); font-size: 1.5rem; color: var(--ink); }
+    .tile .l { color: var(--muted); font-size: 0.8rem; margin-top: var(--s1); }
+    h2 { font-size: 0.95rem; font-weight: 600; margin: var(--s7) 0 var(--s3); }
+    .bars { display: grid; gap: var(--s2); }
+    .bar-row { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: var(--s3); font-size: 0.85rem; }
+    .bar { height: 8px; border-radius: 4px; background: var(--accent); min-width: 2px; }
+    .bar-track { background: var(--faint); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--faint); }
+    th { color: var(--muted); font-weight: 500; }
+    td.q { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mono { font-family: var(--mono); }
+    .tag { font-size: 0.72rem; padding: 1px 6px; border-radius: 6px; background: var(--accent-weak); color: var(--accent); }
+    .tag.err { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+    .empty { color: var(--muted); padding: var(--s5) 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>Metrics</h1>
+      <a href="/">← back to search</a>
+    </div>
+    <p class="sub" id="sub">Loading…</p>
+
+    <div class="tiles" id="tiles"></div>
+
+    <h2>Latency by endpoint (p50)</h2>
+    <div class="bars" id="bars"></div>
+
+    <h2>Recent requests</h2>
+    <div id="recent"></div>
+  </div>
+
+  <script>
+    const saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.setAttribute("data-theme", saved);
+
+    const fmtS = (v) => (v == null ? "—" : v.toFixed(v < 10 ? 2 : 0) + "s");
+    const fmtUsd = (v) => (v == null ? "—" : "$" + v.toFixed(v < 0.01 ? 5 : 2));
+    const fmtPct = (v) => (v == null ? "—" : Math.round(v * 100) + "%");
+    const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+    function tile(n, l) {
+      return `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+    }
+
+    async function load() {
+      let m;
+      try {
+        m = await (await fetch("/metrics")).json();
+      } catch {
+        document.getElementById("sub").textContent = "Could not reach /metrics.";
+        return;
+      }
+      document.getElementById("sub").textContent =
+        `${m.requests} request${m.requests === 1 ? "" : "s"} traced · ask ${m.by_endpoint.ask} · agent ${m.by_endpoint.agent}`;
+
+      document.getElementById("tiles").innerHTML = [
+        tile(m.requests, "requests"),
+        tile(fmtS(m.latency_p50_s), "p50 latency"),
+        tile(fmtS(m.latency_p95_s), "p95 latency"),
+        tile(fmtUsd(m.total_cost_usd), "total cost"),
+        tile(fmtPct(m.refusal_rate), "refusal rate (ask)"),
+        tile(fmtPct(m.escalation_rate), "escalation rate (agent)"),
+        tile(m.errors, "errors"),
+      ].join("");
+
+      // Per-endpoint p50 bars, scaled to the slower endpoint.
+      const rows = m.recent;
+      const byEp = {};
+      for (const r of rows) {
+        if (r.error) continue;
+        (byEp[r.endpoint] ??= []).push(r.latency_s);
+      }
+      const p50 = (xs) => (xs.length ? xs.slice().sort((a, b) => a - b)[Math.floor(xs.length / 2)] : 0);
+      const eps = Object.entries(byEp).map(([k, xs]) => [k, p50(xs)]);
+      const max = Math.max(1, ...eps.map(([, v]) => v));
+      document.getElementById("bars").innerHTML = eps.length
+        ? eps.map(([k, v]) => `<div class="bar-row"><span>${k}</span>`
+            + `<span class="bar-track"><span class="bar" style="width:${(v / max) * 100}%"></span></span>`
+            + `<span class="mono">${fmtS(v)}</span></div>`).join("")
+        : `<p class="empty">No requests yet.</p>`;
+
+      document.getElementById("recent").innerHTML = rows.length
+        ? `<table><thead><tr><th>time</th><th>endpoint</th><th>latency</th><th>cost</th><th>model</th><th>flags</th><th>question</th></tr></thead><tbody>`
+          + rows.map((r) => {
+              const flags = [];
+              if (r.error) flags.push(`<span class="tag err">error</span>`);
+              if (r.refused) flags.push(`<span class="tag">refused</span>`);
+              if (r.escalated) flags.push(`<span class="tag">escalated</span>`);
+              const t = (r.ts || "").slice(11, 19) || "—";
+              return `<tr><td class="mono">${t}</td><td>${r.endpoint}</td>`
+                + `<td class="mono">${fmtS(r.latency_s)}</td><td class="mono">${fmtUsd(r.cost_usd)}</td>`
+                + `<td>${esc(r.model) || "—"}</td><td>${flags.join(" ") || "—"}</td>`
+                + `<td class="q" title="${esc(r.question)}">${esc(r.question)}</td></tr>`;
+            }).join("")
+          + `</tbody></table>`
+        : `<p class="empty">No requests yet. Ask something on the <a href="/">search page</a>.</p>`;
+    }
+
+    load();
+    setInterval(load, 5000);
+  </script>
+</body>
+</html>
