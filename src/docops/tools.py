@@ -92,6 +92,7 @@ class ToolBox:
         self.k = k
         self.http = http or httpx.Client(timeout=10.0, headers={"Accept": "application/vnd.github+json"})
         self.doc_hits: list[Hit] = []  # accumulates doc chunks cited across the run
+        self.best_relevance: float = float("-inf")  # top cross-encoder logit seen
 
     @property
     def names(self) -> set[str]:
@@ -110,9 +111,13 @@ class ToolBox:
         hits = self.retriever.search(query, k=self.k)
         start = len(self.doc_hits)
         self.doc_hits.extend(hits)
+        # Judge how well the best chunk actually matches: feeds the escalation gate.
+        rel = self.retriever.relevance(query, [h.text for h in hits])
+        if rel:
+            self.best_relevance = max(self.best_relevance, max(rel))
         lines = [f"[{start + i + 1}] {h.breadcrumb}\n{h.text}\n(source: {h.url})" for i, h in enumerate(hits)]
         body = "\n\n".join(lines) if lines else "No matching documentation found."
-        return ToolResult(content=body, data={"hits": len(hits)})
+        return ToolResult(content=body, data={"hits": len(hits), "best_relevance": self.best_relevance})
 
     def _search_issues(self, query: str) -> ToolResult:
         try:
