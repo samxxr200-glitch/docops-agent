@@ -100,7 +100,11 @@ class Agent:
                 model=self.cfg.ollama_model,
                 messages=messages,
                 tools=SCHEMAS,
-                options={"temperature": 0, "num_ctx": self.cfg.ollama_num_ctx},
+                options={
+                    "temperature": 0,
+                    "num_ctx": self.cfg.ollama_num_ctx,
+                    "num_predict": self.cfg.ollama_num_predict,
+                },
             )
             msg = resp.message
             messages.append({"role": "assistant", "content": msg.content or "", "tool_calls": msg.tool_calls or []})
