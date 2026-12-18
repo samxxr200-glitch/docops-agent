@@ -129,9 +129,23 @@ The web UI is a command-bar interface at `http://localhost:8000`: ask a question
 get the answer with clickable citations to the exact doc section, and expand the
 retrieved sources with their scores. `Cmd/Ctrl+K` or `/` focuses the field.
 
-> Note: the index runs in embedded (single-process) mode, so run either the eval or
-> the server at a time, not both at once. Week 4 moves Qdrant into a container to
-> remove that limit.
+> Note: by default the index runs in embedded (single-process) mode, so run either
+> the eval or the server at a time, not both. Set `DOCOPS_QDRANT_URL` (or use Docker
+> below) to run against a Qdrant server and lift that limit.
+
+### With Docker
+
+Qdrant runs as its own service, so the API and the eval can run at the same time
+and the index survives restarts.
+
+```bash
+docker compose run --rm ingest   # one-off: fetch docs, embed, fill Qdrant
+docker compose up app            # serve the API + UI at http://localhost:8000
+```
+
+Answers default to the local Ollama backend reached on the host (run `ollama serve`
++ `ollama pull llama3.2`); set `DOCOPS_BACKEND=claude` and `ANTHROPIC_API_KEY` for
+the hosted backend.
 
 ```bash
 curl -X POST localhost:8000/ask -H "content-type: application/json" \
@@ -144,8 +158,15 @@ curl -X POST localhost:8000/ask -H "content-type: application/json" \
 | `POST /search` | Retrieval only, no LLM call |
 | `POST /ask` | Answer with citations, token usage and latency |
 | `POST /agent` | Agent loop: searches docs, checks GitHub issues, escalates when unsure |
+| `GET /metrics` | Aggregated latency, cost and refusal/escalation rates over recent requests |
+| `GET /dashboard` | A page rendering `/metrics`: stat tiles, latency bars, recent requests |
 
-Tests and lint: `uv run pytest` and `uv run ruff check src tests evals` (also run in CI).
+Every `/ask` and `/agent` call is traced — latency, tokens and cost — to a JSONL
+file and an in-memory ring buffer that `/dashboard` reads.
+
+Tests and lint: `uv run pytest` and `uv run ruff check src tests evals`. CI runs
+both on every push, builds the Docker image, and **gates on retrieval quality**:
+the build fails if the default retriever's hit@5 drops below 0.90.
 
 ## Project layout
 
@@ -158,8 +179,10 @@ src/docops/
   ollama_backend.py  free local backend with marker-based citations
   tools.py           agent tools: doc search, GitHub issues, human escalation
   agent.py           agent loop with a deterministic grounding guardrail
+  tracing.py         per-request latency/token/cost traces for the dashboard
+  vectorstore.py     Qdrant client: embedded by default, server via DOCOPS_QDRANT_URL
   api.py             FastAPI app + web UI routes
-  static/            the web UI (index.html, styles.css, app.js)
+  static/            the web UI + metrics dashboard
 evals/
   questions.jsonl   60 answerable + 10 out-of-scope questions
   run_eval.py       retrieval and end-to-end metrics (--resume safe)
@@ -175,5 +198,5 @@ tests/              unit and API tests (no network, no API key)
 - [ ] **Week 1.5:** retrieval-score threshold so weak hits refuse (lifts the 0.60 refusal rate); run the Claude column of the e2e table
 - [x] **Week 2:** hybrid search (BM25 + vectors), reranking, result de-duplication; before/after table (reranker measured and left off)
 - [x] **Week 3:** agent with tools (search docs, search GitHub issues, hand off to a human) and code-governed guardrails — grounding, a cross-encoder escalation gate, and an eval scoring recall and false-escalation
-- [ ] **Week 4:** tracing, a cost and latency dashboard, Docker, deployment, evals required to pass in CI
+- [x] **Week 4:** per-request tracing, a cost/latency dashboard, a Qdrant-server option, Docker + compose, and CI that gates on retrieval quality and builds the image
 - [ ] **Weeks 5–6:** Expo mobile client with streaming answers, feedback that turns into new eval cases, demo video
