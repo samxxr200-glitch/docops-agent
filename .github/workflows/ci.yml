@@ -24,17 +24,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The runner blocks a raw `git clone` of github.com, so lay the pinned docs
+      # down with checkout (which uses the Actions git transport) at the path
+      # ingest expects; fetch_docs then finds them and skips its own clone.
+      - uses: actions/checkout@v4
+        with:
+          repository: fastapi/fastapi
+          ref: 0.168.1
+          sparse-checkout: docs/en/docs
+          path: data/raw/fastapi
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
       - run: uv sync --locked
-      - name: Cache index and embedding models
+      - name: Cache embedding models
         uses: actions/cache@v4
         with:
-          path: data
-          key: docops-index-${{ hashFiles('src/docops/ingest.py', 'src/docops/chunking.py', 'src/docops/config.py') }}
-      - name: Build the index if not cached
-        run: test -d data/qdrant || uv run python -m docops.ingest
+          path: data/models
+          key: docops-models-${{ hashFiles('src/docops/config.py') }}
+      - name: Build the index
+        run: uv run python -m docops.ingest
       - name: Retrieval gate (hit@5 >= 0.90)
         run: uv run python evals/run_eval.py --mode retrieval --variant "hybrid + dedup" --min-hit 0.90
 
