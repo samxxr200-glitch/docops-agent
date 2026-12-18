@@ -122,6 +122,7 @@ curl -X POST localhost:8000/ask -H "content-type: application/json" \
 | `GET /health` | Liveness and config |
 | `POST /search` | Retrieval only, no LLM call |
 | `POST /ask` | Answer with citations, token usage and latency |
+| `POST /agent` | Agent loop: searches docs, checks GitHub issues, escalates when unsure |
 
 Tests and lint: `uv run pytest` and `uv run ruff check src tests evals` (also run in CI).
 
@@ -134,11 +135,15 @@ src/docops/
   retrieval.py       vector search
   answer.py          shared Answer shape, Claude backend, citation helpers, factory
   ollama_backend.py  free local backend with marker-based citations
+  tools.py           agent tools: doc search, GitHub issues, human escalation
+  agent.py           agent loop with a deterministic grounding guardrail
   api.py             FastAPI app + web UI routes
   static/            the web UI (index.html, styles.css, app.js)
 evals/
   questions.jsonl   60 answerable + 10 out-of-scope questions
   run_eval.py       retrieval and end-to-end metrics (--resume safe)
+  agent_cases.jsonl 12 agent cases (docs, known bugs, out-of-scope)
+  run_agent.py      agent metrics: grounding, tool use, escalation (--resume safe)
   results/          saved runs (JSON)
 tests/              unit and API tests (no network, no API key)
 ```
