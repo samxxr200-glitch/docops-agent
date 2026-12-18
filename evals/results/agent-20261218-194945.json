@@ -1,0 +1,186 @@
+{
+  "metrics": {
+    "n": 12,
+    "errors": 2,
+    "grounded_rate": 1.0,
+    "github_used_when_expected": 1.0,
+    "escalation_recall": 1.0,
+    "false_escalation_rate": 0.0,
+    "avg_steps": 1.5,
+    "latency_p50_s": 73.7,
+    "seconds": 1449.2
+  },
+  "rows": [
+    {
+      "id": "a01",
+      "expect": {
+        "grounded": true
+      },
+      "grounded": true,
+      "escalated": false,
+      "tools": [
+        "search_docs"
+      ],
+      "steps": 1,
+      "n_citations": 0,
+      "latency_s": 69.679
+    },
+    {
+      "id": "a02",
+      "expect": {
+        "grounded": true
+      },
+      "grounded": true,
+      "escalated": false,
+      "tools": [
+        "search_docs"
+      ],
+      "steps": 1,
+      "n_citations": 0,
+      "latency_s": 59.132
+    },
+    {
+      "id": "a03",
+      "expect": {
+        "grounded": true
+      },
+      "grounded": false,
+      "escalated": false,
+      "tools": [],
+      "steps": 0,
+      "n_citations": 0,
+      "latency_s": null,
+      "error": "ReadTimeout: timed out"
+    },
+    {
+      "id": "a04",
+      "expect": {
+        "grounded": true
+      },
+      "grounded": true,
+      "escalated": false,
+      "tools": [
+        "search_docs"
+      ],
+      "steps": 1,
+      "n_citations": 0,
+      "latency_s": 97.153
+    },
+    {
+      "id": "a05",
+      "expect": {
+        "grounded": true
+      },
+      "grounded": true,
+      "escalated": false,
+      "tools": [
+        "search_docs"
+      ],
+      "steps": 1,
+      "n_citations": 0,
+      "latency_s": 77.624
+    },
+    {
+      "id": "a06",
+      "expect": {
+        "grounded": true
+      },
+      "grounded": true,
+      "escalated": false,
+      "tools": [
+        "search_docs"
+      ],
+      "steps": 1,
+      "n_citations": 0,
+      "latency_s": 84.525
+    },
+    {
+      "id": "a07",
+      "expect": {
+        "tool": "search_github_issues"
+      },
+      "grounded": true,
+      "escalated": false,
+      "tools": [
+        "search_github_issues",
+        "search_docs"
+      ],
+      "steps": 2,
+      "n_citations": 0,
+      "latency_s": 88.033
+    },
+    {
+      "id": "a08",
+      "expect": {
+        "tool": "search_github_issues"
+      },
+      "grounded": true,
+      "escalated": false,
+      "tools": [
+        "search_github_issues",
+        "search_docs"
+      ],
+      "steps": 2,
+      "n_citations": 0,
+      "latency_s": 88.48
+    },
+    {
+      "id": "a09",
+      "expect": {
+        "tool": "search_github_issues"
+      },
+      "grounded": false,
+      "escalated": false,
+      "tools": [],
+      "steps": 0,
+      "n_citations": 0,
+      "latency_s": null,
+      "error": "ReadTimeout: timed out"
+    },
+    {
+      "id": "a10",
+      "expect": {
+        "escalate": true
+      },
+      "grounded": true,
+      "escalated": true,
+      "tools": [
+        "search_docs",
+        "escalate_to_human"
+      ],
+      "steps": 2,
+      "n_citations": 0,
+      "latency_s": 11.044
+    },
+    {
+      "id": "a11",
+      "expect": {
+        "escalate": true
+      },
+      "grounded": true,
+      "escalated": true,
+      "tools": [
+        "search_docs",
+        "escalate_to_human"
+      ],
+      "steps": 2,
+      "n_citations": 0,
+      "latency_s": 3.265
+    },
+    {
+      "id": "a12",
+      "expect": {
+        "escalate": true
+      },
+      "grounded": true,
+      "escalated": true,
+      "tools": [
+        "search_docs",
+        "escalate_to_human"
+      ],
+      "steps": 2,
+      "n_citations": 0,
+      "latency_s": 3.139
+    }
+  ]
+}
