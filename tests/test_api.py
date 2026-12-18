@@ -40,9 +40,13 @@ class FakeAnswerer:
 
 
 @pytest.fixture
-def client(monkeypatch):
+def client(monkeypatch, tmp_path):
+    from docops.tracing import TraceStore
+
     monkeypatch.setattr(api, "Retriever", FakeRetriever)
     monkeypatch.setattr(api, "build_answerer", lambda: FakeAnswerer())
+    # Keep traces out of the real data/ dir during tests.
+    monkeypatch.setattr(api, "TraceStore", lambda path, buffer: TraceStore(tmp_path / "traces.jsonl", buffer))
     with TestClient(api.app) as c:
         yield c
 
@@ -80,3 +84,17 @@ def test_ask_without_credentials_returns_clear_error(client):
     r = client.post("/ask", json={"question": "How do I enable CORS?"})
     assert r.status_code == 500
     assert "ANTHROPIC_API_KEY" in r.json()["detail"]
+
+
+def test_metrics_counts_traced_requests(client):
+    client.post("/ask", json={"question": "How do I enable CORS?"})
+    m = client.get("/metrics").json()
+    assert m["requests"] >= 1
+    assert m["by_endpoint"]["ask"] >= 1
+    assert "recent" in m
+
+
+def test_dashboard_is_served(client):
+    r = client.get("/dashboard")
+    assert r.status_code == 200
+    assert "<!doctype html>" in r.text.lower()
