@@ -17,3 +17,36 @@ jobs:
       - run: uv run ruff check src tests evals
       - run: uv run ruff format --check src tests evals
       - run: uv run pytest -q
+
+  retrieval-eval:
+    # Gate: the default retriever must still find the right page in the top 5
+    # at least 90% of the time. Builds the index from the pinned docs, no API key.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Cache index and embedding models
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: docops-index-${{ hashFiles('src/docops/ingest.py', 'src/docops/chunking.py', 'src/docops/config.py') }}
+      - name: Build the index if not cached
+        run: test -d data/qdrant || uv run python -m docops.ingest
+      - name: Retrieval gate (hit@5 >= 0.90)
+        run: uv run python evals/run_eval.py --mode retrieval --variant "hybrid + dedup" --min-hit 0.90
+
+  docker:
+    # Verify the production image builds.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
