@@ -93,6 +93,11 @@ class ToolBox:
         self.http = http or httpx.Client(timeout=10.0, headers={"Accept": "application/vnd.github+json"})
         self.doc_hits: list[Hit] = []  # accumulates doc chunks cited across the run
         self.best_relevance: float = float("-inf")  # top cross-encoder logit seen
+        self.github_issue_count: int = 0  # issues surfaced across the run
+
+    @property
+    def github_helped(self) -> bool:
+        return self.github_issue_count > 0
 
     @property
     def names(self) -> set[str]:
@@ -134,6 +139,7 @@ class ToolBox:
 
         if not items:
             return ToolResult(content=f"No FastAPI issues found for '{query}'.")
+        self.github_issue_count += len(items)
         lines = [f"#{it['number']} [{it['state']}] {it['title']} ({it['html_url']})" for it in items]
         return ToolResult(content="\n".join(lines), data={"issues": len(items)})
 
