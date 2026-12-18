@@ -105,11 +105,20 @@ class Agent:
         answer_text = ""
         t0 = time.perf_counter()
 
+        def question_coverage() -> float:
+            # How well the retrieved chunks cover the user's ACTUAL question, not the
+            # model's paraphrase of it — a weak search query shouldn't trigger a
+            # handoff when the docs do in fact cover what was asked.
+            if not tools.doc_hits:
+                return float("-inf")
+            rels = self.retriever.relevance(question, [h.text for h in tools.doc_hits])
+            return max(rels) if rels else float("-inf")
+
         def should_escalate() -> bool:
-            # The docs were searched, the best chunk is below the relevance floor,
-            # and GitHub issues didn't surface anything either: nothing covers it.
+            # The docs were searched, nothing covers the question above the relevance
+            # floor, and GitHub issues didn't surface anything either.
             return (
-                bool(tools.doc_hits) and tools.best_relevance < self.cfg.escalate_threshold and not tools.github_helped
+                bool(tools.doc_hits) and question_coverage() < self.cfg.escalate_threshold and not tools.github_helped
             )
 
         def escalate() -> str:
