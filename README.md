@@ -1,8 +1,10 @@
 # docops-agent
 
+**An eval-driven support agent over the FastAPI docs, and what the numbers taught me:** hybrid search beat dense on recall (hit@5 0.942 → 0.975 on 121 questions, confirmed on a held-out 61), a cross-encoder reranker made top-1 worse (0.80 → 0.68) so I left it off, and the three real retrieval misses all trace to a developer's wording differing from the docs'. See the [error analysis](docs/error-analysis.md).
+
 A support agent for developers using FastAPI. It answers questions from the official FastAPI docs, cites the section each claim comes from, and says so when the docs don't cover a question instead of guessing. An eval suite measures how often it gets this right, so every change to retrieval or prompting shows up as a number.
 
-> **Status: week 6 of 6.** Retrieval, cited answers, an agent with guardrails, tracing, Docker + CI, and now a mobile client with streaming answers and a feedback loop into the eval suite. See the [demo video](docs/demo.mp4). See the [roadmap](#roadmap).
+> **Status: week 6 of 6.** Retrieval, cited answers, an agent with guardrails, tracing, Docker + CI, and now a mobile client with streaming answers and a feedback loop into the eval suite. See the [demo video](docs/demo.mp4) and the [roadmap](#roadmap).
 
 ![The web UI answering a question, with a code example and a citation to the exact doc section](docs/screenshot.png)
 
