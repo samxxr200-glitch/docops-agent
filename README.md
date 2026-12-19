@@ -2,7 +2,7 @@
 
 A support agent for developers using FastAPI. It answers questions from the official FastAPI docs, cites the section each claim comes from, and says so when the docs don't cover a question instead of guessing. An eval suite measures how often it gets this right, so every change to retrieval or prompting shows up as a number.
 
-> **Status: week 1 of 6.** Ingestion, retrieval, cited answers, a web UI, two swappable backends (free local + hosted) and both eval baselines are done. See the [roadmap](#roadmap).
+> **Status: week 6 of 6.** Retrieval, cited answers, an agent with guardrails, tracing, Docker + CI, and now a mobile client with streaming answers and a feedback loop into the eval suite. The demo video is the one open item. See the [roadmap](#roadmap).
 
 ![The web UI answering a question, with a code example and a citation to the exact doc section](docs/screenshot.png)
 
@@ -168,6 +168,49 @@ Tests and lint: `uv run pytest` and `uv run ruff check src tests evals`. CI runs
 both on every push, builds the Docker image, and **gates on retrieval quality**:
 the build fails if the default retriever's hit@5 drops below 0.90.
 
+## Mobile app
+
+`mobile/` is an Expo (SDK 58) client: ask a question, watch the answer stream in token by
+token, tap a source to open the exact doc section, and rate the answer.
+
+```bash
+# 1. Serve the API so the phone can reach it (not just localhost)
+uv run uvicorn docops.api:app --host 0.0.0.0
+
+# 2. Run the app (Expo Go works: no native modules beyond the SDK's own)
+cd mobile && npm install
+EXPO_PUBLIC_API_URL=http://<your-computer-LAN-IP>:8000 npx expo start
+```
+
+The Android emulator reaches the host at `http://10.0.2.2:8000` (the default there). The
+server URL can also be edited in the app under **Server**.
+
+**Streaming.** `POST /ask/stream` returns server-sent events: `sources` (the retrieved
+sections, sent immediately), many `delta` tokens, then `done` with the full answer and its
+citations. Failures after the stream starts arrive as an `error` event, because the 200
+status is already out. Both backends stream (Claude via the SDK's stream helper, Ollama
+via `stream=True`); citations resolve at the end, when the whole answer is known. The app
+reads the stream with `expo/fetch` and a small incremental SSE parser (`mobile/src/sse.ts`,
+unit-tested for events split mid-line).
+
+**Feedback becomes eval cases.** The app's Yes/No buttons call `POST /feedback`, which
+appends to `data/feedback.jsonl`. Then:
+
+```bash
+uv run python evals/feedback_to_cases.py          # preview
+uv run python evals/feedback_to_cases.py --apply   # append confident cases to questions.jsonl
+```
+
+| Feedback | Becomes |
+|---|---|
+| 👍 on a cited answer | answerable case, `expected_docs` = the pages it cited |
+| 👍 on a "not in the docs" refusal | out-of-scope case (`should_refuse`) |
+| 👎 (with the user's reason) | a review queue, `evals/results/feedback-review.jsonl`: we know the answer was wrong, not which page is right, so a human fills in `expected_docs` before it joins the suite |
+
+Questions already in the suite are skipped, and the latest rating per question wins. This
+is deliberately not automatic for thumbs-down: auto-adding a guess as ground truth would
+quietly corrupt the eval.
+
 ## Project layout
 
 ```
@@ -179,6 +222,7 @@ src/docops/
   ollama_backend.py  free local backend with marker-based citations
   tools.py           agent tools: doc search, GitHub issues, human escalation
   agent.py           agent loop with a deterministic grounding guardrail
+  feedback.py        thumbs up/down store + URL-to-doc mapping
   tracing.py         per-request latency/token/cost traces for the dashboard
   vectorstore.py     Qdrant client: embedded by default, server via DOCOPS_QDRANT_URL
   api.py             FastAPI app + web UI routes
@@ -188,8 +232,10 @@ evals/
   run_eval.py       retrieval and end-to-end metrics (--resume safe)
   agent_cases.jsonl 12 agent cases (docs, known bugs, out-of-scope)
   run_agent.py      agent metrics: grounding, tool use, escalation (--resume safe)
+  feedback_to_cases.py  user feedback → new eval cases / review queue
   results/          saved runs (JSON)
 tests/              unit and API tests (no network, no API key)
+mobile/             Expo app: streaming answers, sources, feedback (node tests + tsc in CI)
 ```
 
 ## Roadmap
@@ -199,4 +245,5 @@ tests/              unit and API tests (no network, no API key)
 - [x] **Week 2:** hybrid search (BM25 + vectors), reranking, result de-duplication; before/after table (reranker measured and left off)
 - [x] **Week 3:** agent with tools (search docs, search GitHub issues, hand off to a human) and code-governed guardrails — grounding, a cross-encoder escalation gate, and an eval scoring recall and false-escalation
 - [x] **Week 4:** per-request tracing, a cost/latency dashboard, a Qdrant-server option, Docker + compose, and CI that gates on retrieval quality and builds the image
-- [ ] **Weeks 5–6:** Expo mobile client with streaming answers, feedback that turns into new eval cases, demo video
+- [x] **Weeks 5–6:** Expo mobile client with streaming answers (`/ask/stream`), feedback that turns into new eval cases, CI for the app
+- [ ] Demo video (screen-record the app on a phone: stream an answer, open a source, rate it, run `feedback_to_cases.py`)
