@@ -11,7 +11,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { ApiError, FinalAnswer, streamAnswer } from './src/api.ts';
 import { AnswerCard } from './src/components/AnswerCard.tsx';
@@ -25,6 +25,14 @@ const DEFAULT_URL =
 const EXAMPLES = ['How do I enable CORS for localhost:3000?', 'How do I return a 201 status code?', 'What is a dependency?'];
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <Screen />
+    </SafeAreaProvider>
+  );
+}
+
+function Screen() {
   const t = useTheme();
   const [baseUrl, setBaseUrl] = useState(DEFAULT_URL);
   const [showServer, setShowServer] = useState(false);
