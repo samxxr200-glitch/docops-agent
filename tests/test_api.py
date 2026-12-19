@@ -149,3 +149,10 @@ def test_feedback_is_recorded(client):
 def test_feedback_rejects_unknown_rating(client):
     r = client.post("/feedback", json={"question": "How do I enable CORS?", "rating": "meh"})
     assert r.status_code == 422
+
+
+def test_cors_is_off_unless_configured(client):
+    r = client.options(
+        "/ask/stream", headers={"Origin": "http://localhost:8081", "Access-Control-Request-Method": "POST"}
+    )
+    assert "access-control-allow-origin" not in r.headers

@@ -64,6 +64,10 @@ class Settings:
     trace_path: Path = Path(os.getenv("DOCOPS_TRACE_PATH", str(ROOT / "data" / "traces.jsonl")))
     trace_buffer: int = int(os.getenv("DOCOPS_TRACE_BUFFER", "500"))
 
+    # Browsers (the Expo web build) need CORS to call the API from another origin. Comma-separated
+    # origins; empty (default) means no CORS headers, which native apps don't need.
+    cors_origins: str = os.getenv("DOCOPS_CORS_ORIGINS", "")
+
     # User thumbs up/down, one JSON line each; turned into eval cases by evals/feedback_to_cases.py.
     feedback_path: Path = Path(os.getenv("DOCOPS_FEEDBACK_PATH", str(ROOT / "data" / "feedback.jsonl")))
 

@@ -15,6 +15,7 @@ from typing import Literal
 import anthropic
 import httpx
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -40,6 +41,13 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="DocOps Agent", version="0.1.0", lifespan=lifespan)
+if settings.cors_origins:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
+        allow_methods=["GET", "POST"],
+        allow_headers=["content-type"],
+    )
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
