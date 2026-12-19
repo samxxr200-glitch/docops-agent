@@ -22,3 +22,6 @@ data/
 # Transient eval checkpoint (resume state, not a result)
 evals/results/e2e-checkpoint.jsonl
 evals/results/agent-checkpoint.jsonl
+
+# Generated review queue from feedback_to_cases.py
+evals/results/feedback-review.jsonl
