@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Literal
 
 import anthropic
 import httpx
@@ -20,6 +21,7 @@ from pydantic import BaseModel, Field
 
 from docops.answer import Answer, build_answerer, sources_payload
 from docops.config import settings
+from docops.feedback import Feedback, FeedbackStore
 from docops.retrieval import Retriever
 from docops.tracing import Trace, TraceStore, cost_usd
 
@@ -32,6 +34,7 @@ async def lifespan(app: FastAPI):
     state["retriever"] = Retriever()
     state["answerer"] = build_answerer()
     state["traces"] = TraceStore(settings.trace_path, settings.trace_buffer)
+    state["feedback"] = FeedbackStore(settings.feedback_path)
     yield
     state["retriever"].close()
 
@@ -59,6 +62,15 @@ class SearchRequest(AskRequest):
     pass
 
 
+class FeedbackRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=2000)
+    rating: Literal["up", "down"]
+    answer: str = Field(default="", max_length=20000)
+    refused: bool = False
+    cited_urls: list[str] = Field(default_factory=list, max_length=20)
+    comment: str = Field(default="", max_length=1000)
+
+
 @app.get("/health")
 def health() -> dict:
     model = settings.claude_model if settings.backend == "claude" else settings.ollama_model
@@ -69,6 +81,13 @@ def health() -> dict:
 def metrics() -> dict:
     """Aggregates over recent traced requests: feeds the /dashboard page."""
     return state["traces"].metrics()
+
+
+@app.post("/feedback", status_code=201)
+def feedback(req: FeedbackRequest) -> dict:
+    """Record a thumbs up/down on an answer; feeds `evals/feedback_to_cases.py`."""
+    state["feedback"].record(Feedback(**req.model_dump(), backend=settings.backend))
+    return {"status": "recorded"}
 
 
 @app.post("/search")

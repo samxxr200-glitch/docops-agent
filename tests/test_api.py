@@ -57,6 +57,9 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(api, "build_answerer", lambda: FakeAnswerer())
     # Keep traces out of the real data/ dir during tests.
     monkeypatch.setattr(api, "TraceStore", lambda path, buffer: TraceStore(tmp_path / "traces.jsonl", buffer))
+    from docops.feedback import FeedbackStore
+
+    monkeypatch.setattr(api, "FeedbackStore", lambda path: FeedbackStore(tmp_path / "feedback.jsonl"))
     with TestClient(api.app) as c:
         yield c
 
@@ -133,3 +136,16 @@ def test_ask_stream_reports_midstream_error_as_event(client, monkeypatch):
     events = _events(client.post("/ask/stream", json={"question": "How do I enable CORS?"}).text)
     assert events[-1][0] == "error"
     assert "Ollama" in events[-1][1]["message"]
+
+
+def test_feedback_is_recorded(client):
+    body = {"question": "How do I enable CORS?", "rating": "up", "cited_urls": [HIT.url]}
+    assert client.post("/feedback", json=body).status_code == 201
+    rows = api.state["feedback"].all()
+    assert rows[0]["rating"] == "up"
+    assert rows[0]["cited_urls"] == [HIT.url]
+
+
+def test_feedback_rejects_unknown_rating(client):
+    r = client.post("/feedback", json={"question": "How do I enable CORS?", "rating": "meh"})
+    assert r.status_code == 422
