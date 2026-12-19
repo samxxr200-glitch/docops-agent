@@ -211,9 +211,10 @@ Questions already in the suite are skipped, and the latest rating per question w
 is deliberately not automatic for thumbs-down: auto-adding a guess as ground truth would
 quietly corrupt the eval.
 
-The demo is [docs/demo.mp4](docs/demo.mp4). It is the Expo web build in a phone-sized browser, with
-the local `llama3.2` backend. The answer's code example is wrong (it imports a `CORS` class that
-doesn't exist), which is why the demo ends on a thumbs-down: that rating lands in the review queue.
+The demo is [docs/demo.mp4](docs/demo.mp4): the Expo web build in a phone-sized browser, with the
+local `llama3.2` backend. A 3B local model is unreliable at code examples (it sometimes invents
+APIs), so the demo uses a conceptual question it answers correctly; the hosted Claude backend is
+the better choice when code quality matters.
 For a browser client, set `DOCOPS_CORS_ORIGINS=http://localhost:8090` (comma-separated origins; off by default).
 
 ## Project layout
@@ -251,4 +252,4 @@ mobile/             Expo app: streaming answers, sources, feedback (node tests +
 - [x] **Week 3:** agent with tools (search docs, search GitHub issues, hand off to a human) and code-governed guardrails — grounding, a cross-encoder escalation gate, and an eval scoring recall and false-escalation
 - [x] **Week 4:** per-request tracing, a cost/latency dashboard, a Qdrant-server option, Docker + compose, and CI that gates on retrieval quality and builds the image
 - [x] **Weeks 5–6:** Expo mobile client with streaming answers (`/ask/stream`), feedback that turns into new eval cases, CI for the app
-- [x] [Demo video](docs/demo.mp4): a question streaming in, its cited source, and a thumbs-down with a reason (recorded from the Expo web build in a phone-sized browser against the local llama3.2 backend; a real-device recording is still worth adding)
+- [x] [Demo video](docs/demo.mp4): a question streaming in, two cited sources, and a thumbs-up (recorded from the Expo web build in a phone-sized browser against the local llama3.2 backend; a real-device recording is still worth adding)
