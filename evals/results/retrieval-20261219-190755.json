@@ -4,49 +4,49 @@
     "best": "dense (week-1 baseline)",
     "table": {
       "dense (week-1 baseline)": {
-        "n": 122,
+        "n": 121,
         "k": 5,
-        "hit@1": 0.836,
-        "hit@3": 0.91,
-        "hit@5": 0.943,
-        "mrr": 0.879
+        "hit@1": 0.843,
+        "hit@3": 0.909,
+        "hit@5": 0.942,
+        "mrr": 0.882
       },
       "hybrid (BM25 + dense)": {
-        "n": 122,
+        "n": 121,
         "k": 5,
-        "hit@1": 0.795,
+        "hit@1": 0.802,
         "hit@3": 0.934,
         "hit@5": 0.967,
-        "mrr": 0.867
+        "mrr": 0.871
       },
       "hybrid + dedup": {
-        "n": 122,
+        "n": 121,
         "k": 5,
-        "hit@1": 0.795,
-        "hit@3": 0.951,
+        "hit@1": 0.802,
+        "hit@3": 0.95,
         "hit@5": 0.975,
-        "mrr": 0.872
+        "mrr": 0.876
       },
       "hybrid + rerank + dedup": {
-        "n": 122,
+        "n": 121,
         "k": 5,
-        "hit@1": 0.672,
-        "hit@3": 0.893,
+        "hit@1": 0.678,
+        "hit@3": 0.901,
         "hit@5": 0.959,
-        "mrr": 0.792
+        "mrr": 0.796
       }
     },
-    "seconds": 530.8
+    "seconds": 590.9
   },
   "variants": {
     "dense (week-1 baseline)": {
       "metrics": {
-        "n": 122,
+        "n": 121,
         "k": 5,
-        "hit@1": 0.836,
-        "hit@3": 0.91,
-        "hit@5": 0.943,
-        "mrr": 0.879
+        "hit@1": 0.843,
+        "hit@3": 0.909,
+        "hit@5": 0.942,
+        "mrr": 0.882
       },
       "rows": [
         {
@@ -1348,17 +1348,6 @@
           ]
         },
         {
-          "id": "q119",
-          "rank": 2,
-          "retrieved": [
-            "tutorial/path-params-numeric-validations.md",
-            "tutorial/path-params.md",
-            "tutorial/path-params-numeric-validations.md",
-            "tutorial/path-params-numeric-validations.md",
-            "tutorial/path-params-numeric-validations.md"
-          ]
-        },
-        {
           "id": "q120",
           "rank": 5,
           "retrieved": [
@@ -1395,12 +1384,12 @@
     },
     "hybrid (BM25 + dense)": {
       "metrics": {
-        "n": 122,
+        "n": 121,
         "k": 5,
-        "hit@1": 0.795,
+        "hit@1": 0.802,
         "hit@3": 0.934,
         "hit@5": 0.967,
-        "mrr": 0.867
+        "mrr": 0.871
       },
       "rows": [
         {
@@ -2702,17 +2691,6 @@
           ]
         },
         {
-          "id": "q119",
-          "rank": 3,
-          "retrieved": [
-            "tutorial/query-params.md",
-            "tutorial/path-params-numeric-validations.md",
-            "tutorial/path-params.md",
-            "tutorial/path-params.md",
-            "tutorial/path-params.md"
-          ]
-        },
-        {
           "id": "q120",
           "rank": 5,
           "retrieved": [
@@ -2749,12 +2727,12 @@
     },
     "hybrid + dedup": {
       "metrics": {
-        "n": 122,
+        "n": 121,
         "k": 5,
-        "hit@1": 0.795,
-        "hit@3": 0.951,
+        "hit@1": 0.802,
+        "hit@3": 0.95,
         "hit@5": 0.975,
-        "mrr": 0.872
+        "mrr": 0.876
       },
       "rows": [
         {
@@ -4056,17 +4034,6 @@
           ]
         },
         {
-          "id": "q119",
-          "rank": 3,
-          "retrieved": [
-            "tutorial/query-params.md",
-            "tutorial/path-params-numeric-validations.md",
-            "tutorial/path-params.md",
-            "tutorial/response-model.md",
-            "advanced/advanced-dependencies.md"
-          ]
-        },
-        {
           "id": "q120",
           "rank": 5,
           "retrieved": [
@@ -4103,12 +4070,12 @@
     },
     "hybrid + rerank + dedup": {
       "metrics": {
-        "n": 122,
+        "n": 121,
         "k": 5,
-        "hit@1": 0.672,
-        "hit@3": 0.893,
+        "hit@1": 0.678,
+        "hit@3": 0.901,
         "hit@5": 0.959,
-        "mrr": 0.792
+        "mrr": 0.796
       },
       "rows": [
         {
@@ -5407,17 +5374,6 @@
             "advanced/response-cookies.md",
             "advanced/response-change-status-code.md",
             "tutorial/request-files.md"
-          ]
-        },
-        {
-          "id": "q119",
-          "rank": 4,
-          "retrieved": [
-            "tutorial/query-params.md",
-            "tutorial/response-model.md",
-            "tutorial/path-params-numeric-validations.md",
-            "tutorial/path-params.md",
-            "advanced/response-change-status-code.md"
           ]
         },
         {
