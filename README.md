@@ -40,16 +40,20 @@ Design choices:
 
 ### Retrieval
 
-60 answerable questions written by hand from the docs, phrased the way a developer would ask them (e.g. *"My React frontend on localhost:3000 gets CORS errors calling my API. How do I allow it?"*). A hit means the right doc page is in the top-k results. `run_eval.py --mode retrieval` scores every variant in one pass.
+121 answerable questions written by hand from the docs, phrased the way a developer would ask them (e.g. *"My React frontend on localhost:3000 gets CORS errors calling my API. How do I allow it?"*). A hit means the right doc page is in the top-k results. `run_eval.py --mode retrieval` scores every variant in one pass.
 
-| Retriever | hit@1 | hit@3 | hit@5 | MRR |
-|---|---|---|---|---|
-| Dense only (bge-small) — week-1 baseline | **0.867** | 0.900 | 0.933 | **0.891** |
-| Hybrid (BM25 + dense, RRF fusion) | 0.800 | 0.917 | 0.950 | 0.867 |
-| Hybrid + page de-duplication | 0.800 | **0.933** | **0.967** | 0.875 |
-| Hybrid + cross-encoder rerank + dedup | 0.683 | 0.883 | 0.950 | 0.794 |
+The set grew in two steps. The first 60 questions were used to choose the config. I then wrote 61 more, covering pages the first set never touched, *after* the config was fixed, so they act as a held-out check:
 
-**What the numbers say, and the decision they drove.** Hybrid search raises recall — the right page lands in the top 5 more often (0.933 → **0.967**) and in the top 3 more often (0.900 → 0.933) — because BM25 catches exact terms like `lifespan` and `Depends` that embeddings alone ranked lower. But it *lowers* top-1 (0.867 → 0.800): BM25 also pulls up pages that merely share keywords. Adding a cross-encoder reranker made top-1 clearly worse (0.683) on this corpus, so **I measured it and left it off** (it stays behind `DOCOPS_RERANK=1` to re-check on a bigger corpus).
+| Retriever | hit@1 | hit@3 | hit@5 | MRR | hit@5, first 60 | hit@5, held-out 61 |
+|---|---|---|---|---|---|---|
+| Dense only (bge-small), week-1 baseline | **0.843** | 0.909 | 0.942 | **0.882** | 0.933 | 0.951 |
+| Hybrid (BM25 + dense, RRF fusion) | 0.802 | 0.934 | 0.967 | 0.871 | 0.950 | 0.984 |
+| Hybrid + page de-duplication | 0.802 | **0.950** | **0.975** | 0.876 | **0.967** | 0.984 |
+| Hybrid + cross-encoder rerank + dedup | 0.678 | 0.901 | 0.959 | 0.796 | 0.950 | 0.967 |
+
+**What the numbers say, and the decision they drove.** Hybrid search raises recall: the right page lands in the top 5 more often (0.942 → **0.975**) and in the top 3 more often (0.909 → 0.950), because BM25 catches exact terms like `lifespan` and `Depends` that embeddings alone ranked lower. But it *lowers* top-1 (0.843 → 0.802): BM25 also pulls up pages that merely share keywords. Adding a cross-encoder reranker made top-1 clearly worse (0.678) on this corpus, so **I measured it and left it off** (it stays behind `DOCOPS_RERANK=1` to re-check on a bigger corpus). All of this replicated on the held-out 61, not just the questions the config was tuned on.
+
+How much to trust it: 121 questions is small. A 3-point gap in hit@5 is about 4 questions, so treat hit@5 differences under ~3 points as noise. The hit@1 drop from hybrid (0.843 → 0.802) and the rerank drop (→ 0.678) are bigger than that. Where the misses come from is in [docs/error-analysis.md](docs/error-analysis.md).
 
 The answer step reads the top 5 chunks, so recall@5 matters more than rank@1 for answer quality. **Default: hybrid + dedup.** This is a deliberate precision-for-recall trade, backed by the table, not a guess.
 
@@ -234,7 +238,7 @@ src/docops/
   api.py             FastAPI app + web UI routes
   static/            the web UI + metrics dashboard
 evals/
-  questions.jsonl   60 answerable + 10 out-of-scope questions
+  questions.jsonl   121 answerable + 30 out-of-scope questions
   run_eval.py       retrieval and end-to-end metrics (--resume safe)
   agent_cases.jsonl 12 agent cases (docs, known bugs, out-of-scope)
   run_agent.py      agent metrics: grounding, tool use, escalation (--resume safe)
