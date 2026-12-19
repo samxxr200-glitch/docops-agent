@@ -64,6 +64,9 @@ class Settings:
     trace_path: Path = Path(os.getenv("DOCOPS_TRACE_PATH", str(ROOT / "data" / "traces.jsonl")))
     trace_buffer: int = int(os.getenv("DOCOPS_TRACE_BUFFER", "500"))
 
+    # User thumbs up/down, one JSON line each; turned into eval cases by evals/feedback_to_cases.py.
+    feedback_path: Path = Path(os.getenv("DOCOPS_FEEDBACK_PATH", str(ROOT / "data" / "feedback.jsonl")))
+
     @property
     def docs_dir(self) -> Path:
         return self.raw_dir / "fastapi" / self.docs_subdir
