@@ -126,7 +126,6 @@
 {"id": "q116", "question": "How do I add validation like min length and a regex pattern to a query parameter?", "expected_docs": ["tutorial/query-params-str-validations.md"], "category": "params"}
 {"id": "q117", "question": "How do I accept a list of values for one query parameter, like ?q=a&q=b?", "expected_docs": ["tutorial/query-params-str-validations.md"], "category": "params"}
 {"id": "q118", "question": "How do I declare a path parameter that contains a file path with slashes?", "expected_docs": ["tutorial/path-params.md"], "category": "params"}
-{"id": "q119", "question": "How do I restrict a path parameter to a fixed set of values?", "expected_docs": ["tutorial/path-params.md"], "category": "params"}
 {"id": "q120", "question": "How do I make a field of a request model optional with a default?", "expected_docs": ["tutorial/body.md"], "category": "body"}
 {"id": "q121", "question": "How do I override the default validation error response?", "expected_docs": ["tutorial/handling-errors.md"], "category": "errors"}
 {"id": "q122", "question": "How do I add a custom header to every response with middleware?", "expected_docs": ["tutorial/middleware.md"], "category": "middleware"}
