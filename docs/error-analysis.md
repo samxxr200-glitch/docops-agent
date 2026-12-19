@@ -10,8 +10,8 @@ my judgment, not a metric. The case ids are real, so you can check any of them.
 | Group | Count | Cases |
 |---|---|---|
 | A. Another page is a fair answer too | 7 | q028, q036, q063, q072, q074, q085, q115 |
-| B. A short "hub" page wins on shared words | 6 | q001, q029, q048, q061, q066, q113 |
-| C. Sibling tutorial pages with overlapping vocabulary | 7 | q003, q008, q011, q052, q054, q073, q120 |
+| B. A short "hub" page wins on shared words | 5 | q001, q029, q061, q066, q113 |
+| C. Neighboring pages with overlapping vocabulary | 8 | q003, q008, q011, q048, q052, q054, q073, q120 |
 | D. The right page is not in the top 5 | 3 | q006, q038, q102 |
 | (rank 3 and unexplained by the groups above) | 1 | q100 |
 
@@ -25,7 +25,7 @@ a labeling problem: with one `expected_docs` entry, a correct alternative counts
 fix is more tolerant labels, not a better retriever. I have not relabeled them, because changing
 labels after seeing the results would flatter the score.
 
-## B. Short hub pages win on shared words (6)
+## B. Short hub pages win on shared words (5)
 
 Pages like `advanced/strict-content-type.md`, `tutorial/frontend.md`, `how-to/general.md`,
 `ai-development.md` and `advanced/index.md` are short and mention generic words ("JSON",
@@ -34,12 +34,12 @@ endpoint?"* ranks `strict-content-type.md` first and `body.md` second. The right
 in the top 5 in every case here, which is why recall@5 stays high while hit@1 is only 0.80.
 This is the cost of hybrid search I accepted (dense-only hit@1 is 0.843).
 
-## C. Sibling tutorial pages with overlapping vocabulary (7)
+## C. Neighboring pages with overlapping vocabulary (8)
 
 Neighboring pages that teach the same mechanism for different inputs: path vs query parameters
 (q008, q011), body models vs form models (q003, q120), HTTP basic auth vs "no credentials"
-(q073). The embedding sees "a pydantic model, fields, validation" and cannot tell them apart.
-All seven still land in the top 5.
+(q073), and startup/shutdown in `deployment/concepts.md` vs `advanced/lifespan.md` (q048). The embedding sees "a pydantic model, fields, validation" and cannot tell them apart.
+All eight still land in the top 5.
 
 ## D. The right page is not in the top 5 (3)
 
