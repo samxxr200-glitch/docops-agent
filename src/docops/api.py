@@ -7,17 +7,18 @@ Try:  curl -X POST localhost:8000/ask -H "content-type: application/json" \
 
 from __future__ import annotations
 
+import json
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import anthropic
 import httpx
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from docops.answer import build_answerer
+from docops.answer import Answer, build_answerer, sources_payload
 from docops.config import settings
 from docops.retrieval import Retriever
 from docops.tracing import Trace, TraceStore, cost_usd
@@ -124,6 +125,54 @@ def ask(req: AskRequest) -> dict:
         )
     )
     return ans.to_dict()
+
+
+def _sse(event: str, data) -> str:
+    return f"event: {event}\ndata: {json.dumps(data)}\n\n"
+
+
+def _trace_answer(endpoint: str, question: str, ans: Answer) -> None:
+    state["traces"].record(
+        Trace(
+            endpoint=endpoint,
+            question=question,
+            backend=ans.backend,
+            model=ans.model,
+            latency_s=ans.latency_s,
+            input_tokens=ans.input_tokens,
+            output_tokens=ans.output_tokens,
+            cost_usd=cost_usd(ans.model, ans.input_tokens, ans.output_tokens),
+            n_citations=len(ans.citations),
+            refused=ans.refused,
+        )
+    )
+
+
+@app.post("/ask/stream")
+def ask_stream(req: AskRequest) -> StreamingResponse:
+    """Server-sent events: `sources`, then many `delta` tokens, then `done` (full answer).
+
+    Mid-stream failures arrive as an `error` event, since the 200 status is already sent.
+    """
+    hits = state["retriever"].search(req.question, k=req.top_k)
+
+    def events():
+        yield _sse("sources", sources_payload(hits))
+        try:
+            for kind, payload in state["answerer"].stream(req.question, hits):
+                if kind == "delta":
+                    yield _sse("delta", {"text": payload})
+                else:
+                    _trace_answer("ask", req.question, payload)
+                    yield _sse("done", payload.to_dict())
+        except Exception as e:
+            state["traces"].record(
+                Trace(endpoint="ask", question=req.question, backend=settings.backend, error=f"{type(e).__name__}: {e}")
+            )
+            http = _map_answer_error(e)
+            yield _sse("error", {"message": http.detail if http else f"{type(e).__name__}: {e}"})
+
+    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
 
 @app.post("/agent")

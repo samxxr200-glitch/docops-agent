@@ -1,5 +1,8 @@
 """API tests with fake retriever/answerer: no index, model download or API key needed."""
 
+import json
+
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -28,6 +31,13 @@ class FakeRetriever:
 class FakeAnswerer:
     def __init__(self, exc=None):
         self.exc = exc
+
+    def stream(self, question, hits):
+        if self.exc:
+            raise self.exc
+        yield "delta", "Add "
+        yield "delta", "CORSMiddleware."
+        yield "done", self.answer(question, hits)
 
     def answer(self, question, hits):
         if self.exc:
@@ -98,3 +108,28 @@ def test_dashboard_is_served(client):
     r = client.get("/dashboard")
     assert r.status_code == 200
     assert "<!doctype html>" in r.text.lower()
+
+
+def _events(body: str) -> list[tuple[str, dict | list]]:
+    out = []
+    for block in body.strip().split("\n\n"):
+        event, data = block.split("\n", 1)
+        out.append((event.removeprefix("event: "), json.loads(data.removeprefix("data: "))))
+    return out
+
+
+def test_ask_stream_emits_sources_deltas_then_done(client):
+    r = client.post("/ask/stream", json={"question": "How do I enable CORS?"})
+    assert r.headers["content-type"].startswith("text/event-stream")
+    events = _events(r.text)
+    assert [e for e, _ in events] == ["sources", "delta", "delta", "done"]
+    assert events[0][1][0]["url"] == HIT.url
+    assert "".join(d["text"] for e, d in events if e == "delta") == "Add CORSMiddleware."
+    assert events[-1][1]["citations"][0]["url"] == HIT.url
+
+
+def test_ask_stream_reports_midstream_error_as_event(client, monkeypatch):
+    monkeypatch.setitem(api.state, "answerer", FakeAnswerer(exc=httpx.ConnectError("down")))
+    events = _events(client.post("/ask/stream", json={"question": "How do I enable CORS?"}).text)
+    assert events[-1][0] == "error"
+    assert "Ollama" in events[-1][1]["message"]
