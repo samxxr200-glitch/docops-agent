@@ -1,0 +1,5459 @@
+{
+  "metrics": {
+    "k": 5,
+    "best": "dense (week-1 baseline)",
+    "table": {
+      "dense (week-1 baseline)": {
+        "n": 122,
+        "k": 5,
+        "hit@1": 0.836,
+        "hit@3": 0.91,
+        "hit@5": 0.943,
+        "mrr": 0.879
+      },
+      "hybrid (BM25 + dense)": {
+        "n": 122,
+        "k": 5,
+        "hit@1": 0.795,
+        "hit@3": 0.934,
+        "hit@5": 0.967,
+        "mrr": 0.867
+      },
+      "hybrid + dedup": {
+        "n": 122,
+        "k": 5,
+        "hit@1": 0.795,
+        "hit@3": 0.951,
+        "hit@5": 0.975,
+        "mrr": 0.872
+      },
+      "hybrid + rerank + dedup": {
+        "n": 122,
+        "k": 5,
+        "hit@1": 0.672,
+        "hit@3": 0.893,
+        "hit@5": 0.959,
+        "mrr": 0.792
+      }
+    },
+    "seconds": 530.8
+  },
+  "variants": {
+    "dense (week-1 baseline)": {
+      "metrics": {
+        "n": 122,
+        "k": 5,
+        "hit@1": 0.836,
+        "hit@3": 0.91,
+        "hit@5": 0.943,
+        "mrr": 0.879
+      },
+      "rows": [
+        {
+          "id": "q001",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/handling-errors.md",
+            "advanced/additional-responses.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q002",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body.md",
+            "tutorial/body.md",
+            "tutorial/query-param-models.md",
+            "tutorial/body-fields.md",
+            "reference/parameters.md"
+          ]
+        },
+        {
+          "id": "q003",
+          "rank": null,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "advanced/dataclasses.md",
+            "tutorial/extra-models.md",
+            "tutorial/body.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md"
+          ]
+        },
+        {
+          "id": "q004",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-multiple-params.md",
+            "tutorial/body.md",
+            "tutorial/body-multiple-params.md",
+            "tutorial/body-multiple-params.md",
+            "advanced/additional-responses.md"
+          ]
+        },
+        {
+          "id": "q005",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-fields.md",
+            "tutorial/request-form-models.md",
+            "advanced/settings.md",
+            "tutorial/request-form-models.md",
+            "tutorial/body-nested-models.md"
+          ]
+        },
+        {
+          "id": "q006",
+          "rank": null,
+          "retrieved": [
+            "tutorial/body.md",
+            "tutorial/schema-extra-example.md",
+            "how-to/custom-request-and-route.md",
+            "tutorial/first-steps.md",
+            "tutorial/body-multiple-params.md"
+          ]
+        },
+        {
+          "id": "q007",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-updates.md",
+            "tutorial/body-updates.md",
+            "tutorial/body-updates.md",
+            "tutorial/body-updates.md",
+            "tutorial/request-form-models.md"
+          ]
+        },
+        {
+          "id": "q008",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params-numeric-validations.md"
+          ]
+        },
+        {
+          "id": "q009",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/security/get-current-user.md",
+            "advanced/security/http-basic-auth.md",
+            "tutorial/extra-models.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q010",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params.md"
+          ]
+        },
+        {
+          "id": "q011",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q012",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/query-params.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params.md"
+          ]
+        },
+        {
+          "id": "q013",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q014",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/query-params.md"
+          ]
+        },
+        {
+          "id": "q015",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/query-param-models.md"
+          ]
+        },
+        {
+          "id": "q016",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/query-param-models.md"
+          ]
+        },
+        {
+          "id": "q017",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params-numeric-validations.md"
+          ]
+        },
+        {
+          "id": "q018",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-param-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/cookie-param-models.md"
+          ]
+        },
+        {
+          "id": "q019",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/header-params.md",
+            "advanced/response-headers.md",
+            "tutorial/header-param-models.md",
+            "advanced/using-request-directly.md",
+            "tutorial/security/first-steps.md"
+          ]
+        },
+        {
+          "id": "q020",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/header-param-models.md",
+            "tutorial/header-params.md",
+            "tutorial/path-params.md",
+            "advanced/response-headers.md",
+            "tutorial/path-params.md"
+          ]
+        },
+        {
+          "id": "q021",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cookie-params.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "advanced/response-cookies.md"
+          ]
+        },
+        {
+          "id": "q022",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-forms.md",
+            "tutorial/request-forms.md",
+            "tutorial/request-forms.md",
+            "tutorial/request-files.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q023",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-files.md"
+          ]
+        },
+        {
+          "id": "q024",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-files.md"
+          ]
+        },
+        {
+          "id": "q025",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-form-models.md"
+          ]
+        },
+        {
+          "id": "q026",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/response-model.md",
+            "advanced/security/http-basic-auth.md",
+            "advanced/security/http-basic-auth.md",
+            "tutorial/security/first-steps.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q027",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/response-model.md",
+            "advanced/additional-responses.md",
+            "tutorial/response-model.md",
+            "how-to/separate-openapi-schemas.md",
+            "tutorial/response-model.md"
+          ]
+        },
+        {
+          "id": "q028",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/response-status-code.md",
+            "advanced/additional-status-codes.md",
+            "tutorial/response-status-code.md",
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q029",
+          "rank": 1,
+          "retrieved": [
+            "advanced/custom-response.md",
+            "advanced/custom-response.md",
+            "advanced/response-directly.md",
+            "tutorial/first-steps.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q030",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-cookies.md",
+            "advanced/response-cookies.md",
+            "advanced/response-cookies.md",
+            "reference/response.md",
+            "tutorial/cookie-param-models.md"
+          ]
+        },
+        {
+          "id": "q031",
+          "rank": 2,
+          "retrieved": [
+            "advanced/custom-response.md",
+            "advanced/response-headers.md",
+            "tutorial/handling-errors.md",
+            "advanced/response-headers.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q032",
+          "rank": 1,
+          "retrieved": [
+            "advanced/stream-data.md",
+            "advanced/stream-data.md",
+            "advanced/stream-data.md",
+            "advanced/stream-data.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q033",
+          "rank": 2,
+          "retrieved": [
+            "reference/sse.md",
+            "tutorial/server-sent-events.md",
+            "tutorial/server-sent-events.md",
+            "tutorial/server-sent-events.md",
+            "tutorial/server-sent-events.md"
+          ]
+        },
+        {
+          "id": "q034",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "tutorial/frontend.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q035",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "advanced/using-request-directly.md",
+            "advanced/using-request-directly.md",
+            "advanced/response-change-status-code.md"
+          ]
+        },
+        {
+          "id": "q036",
+          "rank": 4,
+          "retrieved": [
+            "advanced/advanced-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/dependencies-with-yield.md",
+            "advanced/advanced-dependencies.md"
+          ]
+        },
+        {
+          "id": "q037",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "advanced/advanced-dependencies.md"
+          ]
+        },
+        {
+          "id": "q038",
+          "rank": null,
+          "retrieved": [
+            "tutorial/frontend.md",
+            "advanced/lifespan.md",
+            "tutorial/bigger-applications.md",
+            "reference/security/index.md",
+            "advanced/opentelemetry.md"
+          ]
+        },
+        {
+          "id": "q039",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/dependencies/sub-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/sub-dependencies.md"
+          ]
+        },
+        {
+          "id": "q040",
+          "rank": 1,
+          "retrieved": [
+            "advanced/testing-dependencies.md",
+            "advanced/testing-dependencies.md",
+            "advanced/testing-dependencies.md",
+            "advanced/testing-lifespan.md",
+            "advanced/advanced-dependencies.md"
+          ]
+        },
+        {
+          "id": "q041",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/testing.md",
+            "tutorial/testing.md",
+            "advanced/async-tests.md",
+            "advanced/testing-lifespan.md",
+            "advanced/async-tests.md"
+          ]
+        },
+        {
+          "id": "q042",
+          "rank": 1,
+          "retrieved": [
+            "advanced/async-tests.md",
+            "advanced/async-tests.md",
+            "advanced/async-tests.md",
+            "tutorial/testing.md",
+            "async.md"
+          ]
+        },
+        {
+          "id": "q043",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/first-steps.md",
+            "tutorial/security/first-steps.md",
+            "tutorial/security/simple-oauth2.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q044",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/oauth2-jwt.md"
+          ]
+        },
+        {
+          "id": "q045",
+          "rank": 1,
+          "retrieved": [
+            "advanced/security/http-basic-auth.md",
+            "advanced/security/http-basic-auth.md",
+            "advanced/security/http-basic-auth.md",
+            "tutorial/security/simple-oauth2.md",
+            "tutorial/security/first-steps.md"
+          ]
+        },
+        {
+          "id": "q046",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cors.md",
+            "tutorial/cors.md",
+            "tutorial/frontend.md",
+            "tutorial/cors.md",
+            "tutorial/cors.md"
+          ]
+        },
+        {
+          "id": "q047",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/middleware.md",
+            "tutorial/middleware.md",
+            "tutorial/middleware.md",
+            "advanced/opentelemetry.md",
+            "tutorial/middleware.md"
+          ]
+        },
+        {
+          "id": "q048",
+          "rank": null,
+          "retrieved": [
+            "deployment/concepts.md",
+            "deployment/concepts.md",
+            "deployment/concepts.md",
+            "deployment/concepts.md",
+            "tutorial/sql-databases.md"
+          ]
+        },
+        {
+          "id": "q049",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/bigger-applications.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/bigger-applications.md"
+          ]
+        },
+        {
+          "id": "q050",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/background-tasks.md",
+            "reference/sse.md",
+            "tutorial/server-sent-events.md",
+            "advanced/custom-response.md",
+            "tutorial/middleware.md"
+          ]
+        },
+        {
+          "id": "q051",
+          "rank": 1,
+          "retrieved": [
+            "advanced/settings.md",
+            "advanced/settings.md",
+            "advanced/settings.md",
+            "advanced/settings.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q052",
+          "rank": 5,
+          "retrieved": [
+            "how-to/custom-docs-ui-assets.md",
+            "reference/staticfiles.md",
+            "how-to/custom-docs-ui-assets.md",
+            "advanced/templates.md",
+            "tutorial/static-files.md"
+          ]
+        },
+        {
+          "id": "q053",
+          "rank": 1,
+          "retrieved": [
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md"
+          ]
+        },
+        {
+          "id": "q054",
+          "rank": 1,
+          "retrieved": [
+            "async.md",
+            "tutorial/dependencies/index.md",
+            "async.md",
+            "tutorial/first-steps.md",
+            "async.md"
+          ]
+        },
+        {
+          "id": "q055",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/metadata.md",
+            "how-to/conditional-openapi.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/conditional-openapi.md",
+            "how-to/custom-docs-ui-assets.md"
+          ]
+        },
+        {
+          "id": "q056",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/metadata.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/metadata.md",
+            "how-to/conditional-openapi.md",
+            "tutorial/metadata.md"
+          ]
+        },
+        {
+          "id": "q057",
+          "rank": 1,
+          "retrieved": [
+            "deployment/docker.md",
+            "deployment/docker.md",
+            "deployment/docker.md",
+            "deployment/docker.md",
+            "deployment/docker.md"
+          ]
+        },
+        {
+          "id": "q058",
+          "rank": 1,
+          "retrieved": [
+            "deployment/server-workers.md",
+            "deployment/concepts.md",
+            "deployment/docker.md",
+            "deployment/docker.md",
+            "deployment/docker.md"
+          ]
+        },
+        {
+          "id": "q059",
+          "rank": 1,
+          "retrieved": [
+            "advanced/behind-a-proxy.md",
+            "advanced/behind-a-proxy.md",
+            "advanced/behind-a-proxy.md",
+            "advanced/behind-a-proxy.md",
+            "advanced/behind-a-proxy.md"
+          ]
+        },
+        {
+          "id": "q060",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/sql-databases.md",
+            "tutorial/sql-databases.md",
+            "tutorial/first-steps.md",
+            "tutorial/sql-databases.md",
+            "tutorial/sql-databases.md"
+          ]
+        },
+        {
+          "id": "q061",
+          "rank": null,
+          "retrieved": [
+            "ai-development.md",
+            "fastapi-cli.md",
+            "index.md",
+            "ai-development.md",
+            "fastapi-cli.md"
+          ]
+        },
+        {
+          "id": "q062",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/debugging.md",
+            "tutorial/debugging.md",
+            "tutorial/debugging.md",
+            "tutorial/testing.md",
+            "tutorial/testing.md"
+          ]
+        },
+        {
+          "id": "q063",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/encoder.md",
+            "tutorial/first-steps.md",
+            "tutorial/extra-data-types.md",
+            "tutorial/body.md",
+            "tutorial/body-updates.md"
+          ]
+        },
+        {
+          "id": "q064",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/extra-data-types.md",
+            "tutorial/extra-data-types.md",
+            "index.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/extra-data-types.md"
+          ]
+        },
+        {
+          "id": "q065",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/schema-extra-example.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/schema-extra-example.md"
+          ]
+        },
+        {
+          "id": "q066",
+          "rank": 2,
+          "retrieved": [
+            "how-to/general.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/metadata.md"
+          ]
+        },
+        {
+          "id": "q067",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-operation-configuration.md",
+            "how-to/general.md",
+            "tutorial/query-params-str-validations.md",
+            "how-to/conditional-openapi.md",
+            "advanced/behind-a-proxy.md"
+          ]
+        },
+        {
+          "id": "q068",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cookie-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/extra-models.md"
+          ]
+        },
+        {
+          "id": "q069",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "tutorial/request-form-models.md",
+            "tutorial/request-form-models.md",
+            "tutorial/request-form-models.md",
+            "tutorial/body-fields.md"
+          ]
+        },
+        {
+          "id": "q070",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/get-current-user.md",
+            "tutorial/security/get-current-user.md",
+            "tutorial/security/simple-oauth2.md",
+            "tutorial/security/get-current-user.md",
+            "tutorial/security/get-current-user.md"
+          ]
+        },
+        {
+          "id": "q071",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/index.md",
+            "tutorial/security/index.md",
+            "tutorial/security/index.md",
+            "reference/security/index.md",
+            "features.md"
+          ]
+        },
+        {
+          "id": "q072",
+          "rank": 1,
+          "retrieved": [
+            "advanced/security/oauth2-scopes.md",
+            "tutorial/security/oauth2-jwt.md",
+            "advanced/security/oauth2-scopes.md",
+            "advanced/security/oauth2-scopes.md",
+            "tutorial/security/first-steps.md"
+          ]
+        },
+        {
+          "id": "q073",
+          "rank": 3,
+          "retrieved": [
+            "advanced/security/http-basic-auth.md",
+            "tutorial/security/first-steps.md",
+            "how-to/authentication-error-status-code.md",
+            "advanced/security/http-basic-auth.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q074",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/dependencies/index.md",
+            "tutorial/dependencies/sub-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/index.md",
+            "features.md"
+          ]
+        },
+        {
+          "id": "q075",
+          "rank": 1,
+          "retrieved": [
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/index.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md"
+          ]
+        },
+        {
+          "id": "q076",
+          "rank": 1,
+          "retrieved": [
+            "advanced/additional-responses.md",
+            "advanced/additional-responses.md",
+            "advanced/additional-responses.md",
+            "advanced/additional-responses.md",
+            "advanced/response-directly.md"
+          ]
+        },
+        {
+          "id": "q077",
+          "rank": 1,
+          "retrieved": [
+            "advanced/additional-status-codes.md",
+            "tutorial/response-status-code.md",
+            "tutorial/response-status-code.md",
+            "advanced/response-change-status-code.md",
+            "advanced/additional-status-codes.md"
+          ]
+        },
+        {
+          "id": "q078",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/path-operation-configuration.md",
+            "advanced/response-change-status-code.md",
+            "tutorial/response-status-code.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "advanced/additional-status-codes.md"
+          ]
+        },
+        {
+          "id": "q079",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-directly.md",
+            "advanced/response-directly.md",
+            "advanced/response-directly.md",
+            "advanced/custom-response.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q080",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/first-steps.md",
+            "advanced/custom-response.md",
+            "advanced/custom-response.md",
+            "advanced/custom-response.md",
+            "advanced/response-directly.md"
+          ]
+        },
+        {
+          "id": "q081",
+          "rank": 1,
+          "retrieved": [
+            "advanced/json-base64-bytes.md",
+            "advanced/json-base64-bytes.md",
+            "advanced/json-base64-bytes.md",
+            "tutorial/handling-errors.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q082",
+          "rank": 1,
+          "retrieved": [
+            "advanced/templates.md",
+            "reference/templating.md",
+            "advanced/templates.md",
+            "advanced/templates.md",
+            "advanced/templates.md"
+          ]
+        },
+        {
+          "id": "q083",
+          "rank": 1,
+          "retrieved": [
+            "advanced/sub-applications.md",
+            "advanced/sub-applications.md",
+            "advanced/sub-applications.md",
+            "advanced/sub-applications.md",
+            "advanced/behind-a-proxy.md"
+          ]
+        },
+        {
+          "id": "q084",
+          "rank": 1,
+          "retrieved": [
+            "advanced/wsgi.md",
+            "advanced/wsgi.md",
+            "advanced/wsgi.md",
+            "fastapi-cli.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q085",
+          "rank": 2,
+          "retrieved": [
+            "reference/request.md",
+            "advanced/using-request-directly.md",
+            "reference/parameters.md",
+            "tutorial/first-steps.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q086",
+          "rank": 1,
+          "retrieved": [
+            "advanced/path-operation-advanced-configuration.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "how-to/extending-openapi.md",
+            "advanced/generate-clients.md"
+          ]
+        },
+        {
+          "id": "q087",
+          "rank": 1,
+          "retrieved": [
+            "advanced/dataclasses.md",
+            "advanced/dataclasses.md",
+            "advanced/dataclasses.md",
+            "tutorial/extra-models.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q088",
+          "rank": 1,
+          "retrieved": [
+            "advanced/request-body-limits.md",
+            "advanced/request-body-limits.md",
+            "advanced/request-body-limits.md",
+            "advanced/request-body-limits.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q089",
+          "rank": 1,
+          "retrieved": [
+            "advanced/strict-content-type.md",
+            "advanced/strict-content-type.md",
+            "advanced/strict-content-type.md",
+            "tutorial/body.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q090",
+          "rank": 1,
+          "retrieved": [
+            "advanced/openapi-webhooks.md",
+            "advanced/openapi-webhooks.md",
+            "advanced/openapi-webhooks.md",
+            "advanced/openapi-webhooks.md",
+            "advanced/openapi-webhooks.md"
+          ]
+        },
+        {
+          "id": "q091",
+          "rank": 1,
+          "retrieved": [
+            "advanced/openapi-callbacks.md",
+            "advanced/openapi-callbacks.md",
+            "advanced/openapi-callbacks.md",
+            "advanced/openapi-callbacks.md",
+            "advanced/openapi-callbacks.md"
+          ]
+        },
+        {
+          "id": "q092",
+          "rank": 1,
+          "retrieved": [
+            "advanced/generate-clients.md",
+            "advanced/generate-clients.md",
+            "advanced/generate-clients.md",
+            "advanced/generate-clients.md",
+            "advanced/generate-clients.md"
+          ]
+        },
+        {
+          "id": "q093",
+          "rank": 1,
+          "retrieved": [
+            "how-to/configure-swagger-ui.md",
+            "how-to/configure-swagger-ui.md",
+            "how-to/configure-swagger-ui.md",
+            "how-to/configure-swagger-ui.md",
+            "how-to/configure-swagger-ui.md"
+          ]
+        },
+        {
+          "id": "q094",
+          "rank": 1,
+          "retrieved": [
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/configure-swagger-ui.md"
+          ]
+        },
+        {
+          "id": "q095",
+          "rank": 1,
+          "retrieved": [
+            "how-to/extending-openapi.md",
+            "how-to/extending-openapi.md",
+            "how-to/extending-openapi.md",
+            "how-to/extending-openapi.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q096",
+          "rank": 1,
+          "retrieved": [
+            "how-to/separate-openapi-schemas.md",
+            "how-to/separate-openapi-schemas.md",
+            "how-to/separate-openapi-schemas.md",
+            "how-to/separate-openapi-schemas.md",
+            "how-to/separate-openapi-schemas.md"
+          ]
+        },
+        {
+          "id": "q097",
+          "rank": 1,
+          "retrieved": [
+            "how-to/custom-request-and-route.md",
+            "how-to/custom-request-and-route.md",
+            "how-to/custom-request-and-route.md",
+            "how-to/custom-request-and-route.md",
+            "how-to/custom-request-and-route.md"
+          ]
+        },
+        {
+          "id": "q098",
+          "rank": 1,
+          "retrieved": [
+            "how-to/graphql.md",
+            "how-to/graphql.md",
+            "how-to/graphql.md",
+            "tutorial/sql-databases.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q099",
+          "rank": 1,
+          "retrieved": [
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md"
+          ]
+        },
+        {
+          "id": "q100",
+          "rank": 5,
+          "retrieved": [
+            "tutorial/testing.md",
+            "deployment/concepts.md",
+            "tutorial/testing.md",
+            "tutorial/sql-databases.md",
+            "how-to/testing-database.md"
+          ]
+        },
+        {
+          "id": "q101",
+          "rank": 1,
+          "retrieved": [
+            "advanced/testing-websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md"
+          ]
+        },
+        {
+          "id": "q102",
+          "rank": null,
+          "retrieved": [
+            "advanced/async-tests.md",
+            "tutorial/testing.md",
+            "deployment/concepts.md",
+            "advanced/lifespan.md",
+            "deployment/concepts.md"
+          ]
+        },
+        {
+          "id": "q103",
+          "rank": 1,
+          "retrieved": [
+            "advanced/opentelemetry.md",
+            "advanced/opentelemetry.md",
+            "advanced/opentelemetry.md",
+            "advanced/opentelemetry.md",
+            "advanced/opentelemetry.md"
+          ]
+        },
+        {
+          "id": "q104",
+          "rank": 1,
+          "retrieved": [
+            "deployment/concepts.md",
+            "deployment/concepts.md",
+            "deployment/concepts.md",
+            "deployment/docker.md",
+            "deployment/concepts.md"
+          ]
+        },
+        {
+          "id": "q105",
+          "rank": 1,
+          "retrieved": [
+            "deployment/https.md",
+            "deployment/https.md",
+            "deployment/https.md",
+            "deployment/https.md",
+            "deployment/concepts.md"
+          ]
+        },
+        {
+          "id": "q106",
+          "rank": 1,
+          "retrieved": [
+            "deployment/manually.md",
+            "deployment/manually.md",
+            "deployment/concepts.md",
+            "tutorial/debugging.md",
+            "fastapi-cli.md"
+          ]
+        },
+        {
+          "id": "q107",
+          "rank": 1,
+          "retrieved": [
+            "deployment/versions.md",
+            "fastapi-cli.md",
+            "tutorial/index.md",
+            "deployment/versions.md",
+            "deployment/versions.md"
+          ]
+        },
+        {
+          "id": "q108",
+          "rank": 1,
+          "retrieved": [
+            "deployment/fastapicloud.md",
+            "tutorial/first-steps.md",
+            "tutorial/first-steps.md",
+            "ai-development.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q109",
+          "rank": 1,
+          "retrieved": [
+            "deployment/cloud.md",
+            "tutorial/first-steps.md",
+            "deployment/fastapicloud.md",
+            "index.md",
+            "ai-development.md"
+          ]
+        },
+        {
+          "id": "q110",
+          "rank": 1,
+          "retrieved": [
+            "async.md",
+            "async.md",
+            "tutorial/dependencies/index.md",
+            "async.md",
+            "async.md"
+          ]
+        },
+        {
+          "id": "q111",
+          "rank": 1,
+          "retrieved": [
+            "python-types.md",
+            "features.md",
+            "tutorial/testing.md",
+            "python-types.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q112",
+          "rank": 1,
+          "retrieved": [
+            "benchmarks.md",
+            "benchmarks.md",
+            "index.md",
+            "benchmarks.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q113",
+          "rank": 2,
+          "retrieved": [
+            "about/index.md",
+            "features.md",
+            "features.md",
+            "features.md",
+            "advanced/index.md"
+          ]
+        },
+        {
+          "id": "q114",
+          "rank": 1,
+          "retrieved": [
+            "fastapi-cli.md",
+            "ai-development.md",
+            "fastapi-cli.md",
+            "index.md",
+            "fastapi-cli.md"
+          ]
+        },
+        {
+          "id": "q115",
+          "rank": null,
+          "retrieved": [
+            "advanced/settings.md",
+            "advanced/settings.md",
+            "advanced/settings.md",
+            "advanced/settings.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q116",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q117",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/path-params-numeric-validations.md"
+          ]
+        },
+        {
+          "id": "q118",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md"
+          ]
+        },
+        {
+          "id": "q119",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params-numeric-validations.md"
+          ]
+        },
+        {
+          "id": "q120",
+          "rank": 5,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/header-param-models.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q121",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "advanced/additional-responses.md",
+            "advanced/additional-responses.md"
+          ]
+        },
+        {
+          "id": "q122",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/middleware.md",
+            "tutorial/middleware.md",
+            "advanced/response-headers.md",
+            "advanced/response-headers.md",
+            "advanced/response-headers.md"
+          ]
+        }
+      ]
+    },
+    "hybrid (BM25 + dense)": {
+      "metrics": {
+        "n": 122,
+        "k": 5,
+        "hit@1": 0.795,
+        "hit@3": 0.934,
+        "hit@5": 0.967,
+        "mrr": 0.867
+      },
+      "rows": [
+        {
+          "id": "q001",
+          "rank": 2,
+          "retrieved": [
+            "advanced/strict-content-type.md",
+            "tutorial/body.md",
+            "tutorial/schema-extra-example.md",
+            "features.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q002",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body.md",
+            "tutorial/body-fields.md",
+            "tutorial/body.md",
+            "tutorial/query-param-models.md",
+            "tutorial/query-param-models.md"
+          ]
+        },
+        {
+          "id": "q003",
+          "rank": 4,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "how-to/custom-request-and-route.md",
+            "advanced/dataclasses.md",
+            "tutorial/body-multiple-params.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q004",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-multiple-params.md",
+            "tutorial/body-multiple-params.md",
+            "tutorial/body-multiple-params.md",
+            "tutorial/body.md",
+            "tutorial/body-nested-models.md"
+          ]
+        },
+        {
+          "id": "q005",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-fields.md",
+            "advanced/json-base64-bytes.md",
+            "tutorial/request-form-models.md",
+            "tutorial/body-multiple-params.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q006",
+          "rank": null,
+          "retrieved": [
+            "tutorial/body.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "advanced/strict-content-type.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/stream-json-lines.md"
+          ]
+        },
+        {
+          "id": "q007",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-updates.md",
+            "tutorial/body-updates.md",
+            "tutorial/body-updates.md",
+            "tutorial/body-updates.md",
+            "tutorial/sql-databases.md"
+          ]
+        },
+        {
+          "id": "q008",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/path-params.md",
+            "tutorial/header-param-models.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/query-param-models.md"
+          ]
+        },
+        {
+          "id": "q009",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/security/get-current-user.md",
+            "features.md",
+            "advanced/security/http-basic-auth.md",
+            "tutorial/dependencies/index.md"
+          ]
+        },
+        {
+          "id": "q010",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/static-files.md"
+          ]
+        },
+        {
+          "id": "q011",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/query-param-models.md",
+            "tutorial/query-params.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/header-param-models.md"
+          ]
+        },
+        {
+          "id": "q012",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/query-params.md",
+            "tutorial/body.md",
+            "tutorial/query-params-str-validations.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q013",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q014",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/header-params.md",
+            "tutorial/query-params.md"
+          ]
+        },
+        {
+          "id": "q015",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q016",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q017",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params-numeric-validations.md"
+          ]
+        },
+        {
+          "id": "q018",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-param-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/cookie-param-models.md"
+          ]
+        },
+        {
+          "id": "q019",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/header-params.md",
+            "advanced/strict-content-type.md",
+            "advanced/response-headers.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/header-params.md"
+          ]
+        },
+        {
+          "id": "q020",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/header-param-models.md",
+            "tutorial/header-params.md",
+            "advanced/response-headers.md",
+            "tutorial/path-params.md",
+            "tutorial/header-params.md"
+          ]
+        },
+        {
+          "id": "q021",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cookie-params.md",
+            "advanced/websockets.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "advanced/response-cookies.md"
+          ]
+        },
+        {
+          "id": "q022",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-forms.md",
+            "tutorial/request-forms.md",
+            "tutorial/request-files.md",
+            "tutorial/request-forms.md",
+            "tutorial/request-forms-and-files.md"
+          ]
+        },
+        {
+          "id": "q023",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-files.md"
+          ]
+        },
+        {
+          "id": "q024",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-forms-and-files.md",
+            "advanced/request-body-limits.md",
+            "tutorial/request-files.md"
+          ]
+        },
+        {
+          "id": "q025",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-files.md",
+            "tutorial/request-files.md"
+          ]
+        },
+        {
+          "id": "q026",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/response-model.md",
+            "how-to/conditional-openapi.md",
+            "advanced/security/http-basic-auth.md",
+            "tutorial/sql-databases.md",
+            "advanced/security/http-basic-auth.md"
+          ]
+        },
+        {
+          "id": "q027",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/response-model.md",
+            "how-to/separate-openapi-schemas.md",
+            "tutorial/response-model.md",
+            "tutorial/response-model.md",
+            "advanced/additional-responses.md"
+          ]
+        },
+        {
+          "id": "q028",
+          "rank": 2,
+          "retrieved": [
+            "advanced/additional-status-codes.md",
+            "tutorial/response-status-code.md",
+            "tutorial/response-status-code.md",
+            "advanced/response-change-status-code.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q029",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/frontend.md",
+            "advanced/custom-response.md",
+            "tutorial/frontend.md",
+            "advanced/custom-response.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q030",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-cookies.md",
+            "advanced/response-cookies.md",
+            "advanced/response-cookies.md",
+            "advanced/response-headers.md",
+            "reference/response.md"
+          ]
+        },
+        {
+          "id": "q031",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-headers.md",
+            "advanced/custom-response.md",
+            "tutorial/handling-errors.md",
+            "advanced/response-headers.md",
+            "tutorial/middleware.md"
+          ]
+        },
+        {
+          "id": "q032",
+          "rank": 1,
+          "retrieved": [
+            "advanced/stream-data.md",
+            "advanced/stream-data.md",
+            "advanced/stream-data.md",
+            "advanced/stream-data.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q033",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/server-sent-events.md",
+            "tutorial/server-sent-events.md",
+            "reference/sse.md",
+            "tutorial/server-sent-events.md",
+            "tutorial/server-sent-events.md"
+          ]
+        },
+        {
+          "id": "q034",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "advanced/additional-responses.md"
+          ]
+        },
+        {
+          "id": "q035",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "tutorial/response-model.md",
+            "tutorial/handling-errors.md",
+            "tutorial/query-params-str-validations.md",
+            "advanced/using-request-directly.md"
+          ]
+        },
+        {
+          "id": "q036",
+          "rank": 4,
+          "retrieved": [
+            "advanced/advanced-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/dependencies-with-yield.md",
+            "advanced/advanced-dependencies.md"
+          ]
+        },
+        {
+          "id": "q037",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "advanced/security/oauth2-scopes.md"
+          ]
+        },
+        {
+          "id": "q038",
+          "rank": null,
+          "retrieved": [
+            "tutorial/frontend.md",
+            "tutorial/security/first-steps.md",
+            "advanced/lifespan.md",
+            "advanced/strict-content-type.md",
+            "tutorial/bigger-applications.md"
+          ]
+        },
+        {
+          "id": "q039",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/dependencies/sub-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/dependencies-with-yield.md",
+            "advanced/testing-dependencies.md"
+          ]
+        },
+        {
+          "id": "q040",
+          "rank": 1,
+          "retrieved": [
+            "advanced/testing-dependencies.md",
+            "advanced/testing-dependencies.md",
+            "tutorial/security/get-current-user.md",
+            "advanced/testing-dependencies.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q041",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/testing.md",
+            "advanced/async-tests.md",
+            "tutorial/testing.md",
+            "advanced/testing-lifespan.md",
+            "tutorial/testing.md"
+          ]
+        },
+        {
+          "id": "q042",
+          "rank": 1,
+          "retrieved": [
+            "advanced/async-tests.md",
+            "tutorial/testing.md",
+            "advanced/async-tests.md",
+            "async.md",
+            "advanced/async-tests.md"
+          ]
+        },
+        {
+          "id": "q043",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/first-steps.md",
+            "tutorial/security/first-steps.md",
+            "tutorial/security/simple-oauth2.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/oauth2-jwt.md"
+          ]
+        },
+        {
+          "id": "q044",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/oauth2-jwt.md"
+          ]
+        },
+        {
+          "id": "q045",
+          "rank": 1,
+          "retrieved": [
+            "advanced/security/http-basic-auth.md",
+            "advanced/security/http-basic-auth.md",
+            "advanced/security/http-basic-auth.md",
+            "advanced/security/http-basic-auth.md",
+            "advanced/security/http-basic-auth.md"
+          ]
+        },
+        {
+          "id": "q046",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cors.md",
+            "tutorial/frontend.md",
+            "advanced/strict-content-type.md",
+            "tutorial/cors.md",
+            "tutorial/frontend.md"
+          ]
+        },
+        {
+          "id": "q047",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/middleware.md",
+            "tutorial/middleware.md",
+            "tutorial/middleware.md",
+            "tutorial/middleware.md",
+            "advanced/middleware.md"
+          ]
+        },
+        {
+          "id": "q048",
+          "rank": 2,
+          "retrieved": [
+            "deployment/concepts.md",
+            "advanced/lifespan.md",
+            "advanced/lifespan.md",
+            "deployment/concepts.md",
+            "advanced/async-tests.md"
+          ]
+        },
+        {
+          "id": "q049",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/bigger-applications.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/bigger-applications.md"
+          ]
+        },
+        {
+          "id": "q050",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/background-tasks.md",
+            "reference/sse.md",
+            "tutorial/response-model.md",
+            "tutorial/server-sent-events.md",
+            "tutorial/stream-json-lines.md"
+          ]
+        },
+        {
+          "id": "q051",
+          "rank": 1,
+          "retrieved": [
+            "advanced/settings.md",
+            "environment-variables.md",
+            "advanced/settings.md",
+            "advanced/settings.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q052",
+          "rank": null,
+          "retrieved": [
+            "reference/staticfiles.md",
+            "how-to/custom-docs-ui-assets.md",
+            "advanced/templates.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md"
+          ]
+        },
+        {
+          "id": "q053",
+          "rank": 1,
+          "retrieved": [
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/opentelemetry.md"
+          ]
+        },
+        {
+          "id": "q054",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/dependencies/index.md",
+            "async.md",
+            "async.md",
+            "async.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q055",
+          "rank": 1,
+          "retrieved": [
+            "how-to/conditional-openapi.md",
+            "tutorial/metadata.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md"
+          ]
+        },
+        {
+          "id": "q056",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/metadata.md",
+            "tutorial/metadata.md",
+            "how-to/extending-openapi.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/metadata.md"
+          ]
+        },
+        {
+          "id": "q057",
+          "rank": 1,
+          "retrieved": [
+            "deployment/docker.md",
+            "deployment/docker.md",
+            "deployment/docker.md",
+            "deployment/docker.md",
+            "deployment/docker.md"
+          ]
+        },
+        {
+          "id": "q058",
+          "rank": 1,
+          "retrieved": [
+            "deployment/server-workers.md",
+            "deployment/server-workers.md",
+            "deployment/concepts.md",
+            "deployment/docker.md",
+            "deployment/concepts.md"
+          ]
+        },
+        {
+          "id": "q059",
+          "rank": 1,
+          "retrieved": [
+            "advanced/behind-a-proxy.md",
+            "advanced/behind-a-proxy.md",
+            "advanced/behind-a-proxy.md",
+            "advanced/behind-a-proxy.md",
+            "advanced/behind-a-proxy.md"
+          ]
+        },
+        {
+          "id": "q060",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/sql-databases.md",
+            "tutorial/sql-databases.md",
+            "advanced/lifespan.md",
+            "tutorial/sql-databases.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q061",
+          "rank": 3,
+          "retrieved": [
+            "ai-development.md",
+            "fastapi-cli.md",
+            "tutorial/first-steps.md",
+            "index.md",
+            "deployment/docker.md"
+          ]
+        },
+        {
+          "id": "q062",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/debugging.md",
+            "tutorial/debugging.md",
+            "tutorial/debugging.md",
+            "tutorial/testing.md",
+            "tutorial/testing.md"
+          ]
+        },
+        {
+          "id": "q063",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/body-updates.md",
+            "tutorial/encoder.md",
+            "tutorial/extra-data-types.md",
+            "tutorial/first-steps.md",
+            "tutorial/response-model.md"
+          ]
+        },
+        {
+          "id": "q064",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/extra-data-types.md",
+            "tutorial/extra-data-types.md",
+            "index.md",
+            "features.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q065",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/schema-extra-example.md",
+            "tutorial/body.md",
+            "how-to/custom-request-and-route.md",
+            "tutorial/schema-extra-example.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q066",
+          "rank": 2,
+          "retrieved": [
+            "how-to/general.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/metadata.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/bigger-applications.md"
+          ]
+        },
+        {
+          "id": "q067",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-operation-configuration.md",
+            "how-to/general.md",
+            "tutorial/query-params-str-validations.md",
+            "advanced/behind-a-proxy.md",
+            "how-to/conditional-openapi.md"
+          ]
+        },
+        {
+          "id": "q068",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cookie-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/cookie-param-models.md"
+          ]
+        },
+        {
+          "id": "q069",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "tutorial/request-form-models.md",
+            "tutorial/request-form-models.md",
+            "tutorial/request-form-models.md",
+            "tutorial/request-forms.md"
+          ]
+        },
+        {
+          "id": "q070",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/get-current-user.md",
+            "tutorial/security/get-current-user.md",
+            "tutorial/security/get-current-user.md",
+            "tutorial/security/get-current-user.md",
+            "tutorial/path-params.md"
+          ]
+        },
+        {
+          "id": "q071",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/index.md",
+            "tutorial/security/index.md",
+            "tutorial/security/index.md",
+            "features.md",
+            "tutorial/security/index.md"
+          ]
+        },
+        {
+          "id": "q072",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/security/oauth2-jwt.md",
+            "advanced/security/oauth2-scopes.md",
+            "advanced/security/oauth2-scopes.md",
+            "advanced/security/oauth2-scopes.md",
+            "advanced/security/oauth2-scopes.md"
+          ]
+        },
+        {
+          "id": "q073",
+          "rank": 2,
+          "retrieved": [
+            "advanced/security/http-basic-auth.md",
+            "how-to/authentication-error-status-code.md",
+            "tutorial/security/first-steps.md",
+            "tutorial/security/simple-oauth2.md",
+            "advanced/security/http-basic-auth.md"
+          ]
+        },
+        {
+          "id": "q074",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/dependencies/sub-dependencies.md",
+            "tutorial/dependencies/index.md",
+            "tutorial/dependencies/index.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/index.md"
+          ]
+        },
+        {
+          "id": "q075",
+          "rank": 1,
+          "retrieved": [
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/index.md",
+            "tutorial/dependencies/classes-as-dependencies.md"
+          ]
+        },
+        {
+          "id": "q076",
+          "rank": 1,
+          "retrieved": [
+            "advanced/additional-responses.md",
+            "tutorial/bigger-applications.md",
+            "advanced/additional-responses.md",
+            "advanced/additional-responses.md",
+            "advanced/additional-responses.md"
+          ]
+        },
+        {
+          "id": "q077",
+          "rank": 1,
+          "retrieved": [
+            "advanced/additional-status-codes.md",
+            "advanced/response-change-status-code.md",
+            "tutorial/response-status-code.md",
+            "tutorial/response-status-code.md",
+            "advanced/additional-status-codes.md"
+          ]
+        },
+        {
+          "id": "q078",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-change-status-code.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/response-status-code.md",
+            "advanced/additional-status-codes.md",
+            "advanced/response-change-status-code.md"
+          ]
+        },
+        {
+          "id": "q079",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-directly.md",
+            "advanced/response-directly.md",
+            "advanced/response-directly.md",
+            "advanced/response-directly.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q080",
+          "rank": 1,
+          "retrieved": [
+            "advanced/custom-response.md",
+            "tutorial/first-steps.md",
+            "advanced/custom-response.md",
+            "advanced/custom-response.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q081",
+          "rank": 1,
+          "retrieved": [
+            "advanced/json-base64-bytes.md",
+            "advanced/json-base64-bytes.md",
+            "advanced/json-base64-bytes.md",
+            "advanced/stream-data.md",
+            "advanced/path-operation-advanced-configuration.md"
+          ]
+        },
+        {
+          "id": "q082",
+          "rank": 1,
+          "retrieved": [
+            "advanced/templates.md",
+            "tutorial/frontend.md",
+            "reference/templating.md",
+            "advanced/templates.md",
+            "advanced/templates.md"
+          ]
+        },
+        {
+          "id": "q083",
+          "rank": 1,
+          "retrieved": [
+            "advanced/sub-applications.md",
+            "advanced/sub-applications.md",
+            "advanced/sub-applications.md",
+            "advanced/behind-a-proxy.md",
+            "advanced/sub-applications.md"
+          ]
+        },
+        {
+          "id": "q084",
+          "rank": 1,
+          "retrieved": [
+            "advanced/wsgi.md",
+            "advanced/wsgi.md",
+            "advanced/wsgi.md",
+            "fastapi-cli.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q085",
+          "rank": 2,
+          "retrieved": [
+            "reference/request.md",
+            "advanced/using-request-directly.md",
+            "tutorial/body.md",
+            "advanced/using-request-directly.md",
+            "reference/parameters.md"
+          ]
+        },
+        {
+          "id": "q086",
+          "rank": 1,
+          "retrieved": [
+            "advanced/path-operation-advanced-configuration.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/query-params-str-validations.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "how-to/extending-openapi.md"
+          ]
+        },
+        {
+          "id": "q087",
+          "rank": 1,
+          "retrieved": [
+            "advanced/dataclasses.md",
+            "advanced/dataclasses.md",
+            "advanced/dataclasses.md",
+            "advanced/dataclasses.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q088",
+          "rank": 1,
+          "retrieved": [
+            "advanced/request-body-limits.md",
+            "advanced/request-body-limits.md",
+            "advanced/request-body-limits.md",
+            "advanced/request-body-limits.md",
+            "tutorial/request-files.md"
+          ]
+        },
+        {
+          "id": "q089",
+          "rank": 1,
+          "retrieved": [
+            "advanced/strict-content-type.md",
+            "advanced/strict-content-type.md",
+            "advanced/strict-content-type.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "advanced/strict-content-type.md"
+          ]
+        },
+        {
+          "id": "q090",
+          "rank": 1,
+          "retrieved": [
+            "advanced/openapi-webhooks.md",
+            "advanced/openapi-webhooks.md",
+            "advanced/openapi-webhooks.md",
+            "advanced/openapi-webhooks.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q091",
+          "rank": 1,
+          "retrieved": [
+            "advanced/openapi-callbacks.md",
+            "advanced/openapi-callbacks.md",
+            "advanced/openapi-callbacks.md",
+            "advanced/openapi-callbacks.md",
+            "advanced/openapi-callbacks.md"
+          ]
+        },
+        {
+          "id": "q092",
+          "rank": 1,
+          "retrieved": [
+            "advanced/generate-clients.md",
+            "advanced/generate-clients.md",
+            "advanced/generate-clients.md",
+            "advanced/generate-clients.md",
+            "advanced/generate-clients.md"
+          ]
+        },
+        {
+          "id": "q093",
+          "rank": 1,
+          "retrieved": [
+            "how-to/configure-swagger-ui.md",
+            "how-to/configure-swagger-ui.md",
+            "how-to/configure-swagger-ui.md",
+            "how-to/configure-swagger-ui.md",
+            "how-to/custom-docs-ui-assets.md"
+          ]
+        },
+        {
+          "id": "q094",
+          "rank": 1,
+          "retrieved": [
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/custom-docs-ui-assets.md"
+          ]
+        },
+        {
+          "id": "q095",
+          "rank": 1,
+          "retrieved": [
+            "how-to/extending-openapi.md",
+            "how-to/extending-openapi.md",
+            "alternatives.md",
+            "how-to/extending-openapi.md",
+            "tutorial/schema-extra-example.md"
+          ]
+        },
+        {
+          "id": "q096",
+          "rank": 1,
+          "retrieved": [
+            "how-to/separate-openapi-schemas.md",
+            "how-to/separate-openapi-schemas.md",
+            "how-to/separate-openapi-schemas.md",
+            "how-to/separate-openapi-schemas.md",
+            "how-to/separate-openapi-schemas.md"
+          ]
+        },
+        {
+          "id": "q097",
+          "rank": 1,
+          "retrieved": [
+            "how-to/custom-request-and-route.md",
+            "how-to/custom-request-and-route.md",
+            "how-to/custom-request-and-route.md",
+            "how-to/custom-request-and-route.md",
+            "how-to/custom-request-and-route.md"
+          ]
+        },
+        {
+          "id": "q098",
+          "rank": 1,
+          "retrieved": [
+            "how-to/graphql.md",
+            "how-to/graphql.md",
+            "how-to/graphql.md",
+            "how-to/graphql.md",
+            "tutorial/sql-databases.md"
+          ]
+        },
+        {
+          "id": "q099",
+          "rank": 1,
+          "retrieved": [
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md"
+          ]
+        },
+        {
+          "id": "q100",
+          "rank": 4,
+          "retrieved": [
+            "tutorial/testing.md",
+            "tutorial/testing.md",
+            "deployment/concepts.md",
+            "how-to/testing-database.md",
+            "advanced/async-tests.md"
+          ]
+        },
+        {
+          "id": "q101",
+          "rank": 1,
+          "retrieved": [
+            "advanced/testing-websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md",
+            "advanced/websockets.md"
+          ]
+        },
+        {
+          "id": "q102",
+          "rank": null,
+          "retrieved": [
+            "advanced/async-tests.md",
+            "tutorial/testing.md",
+            "advanced/lifespan.md",
+            "deployment/concepts.md",
+            "advanced/lifespan.md"
+          ]
+        },
+        {
+          "id": "q103",
+          "rank": 1,
+          "retrieved": [
+            "advanced/opentelemetry.md",
+            "advanced/opentelemetry.md",
+            "advanced/opentelemetry.md",
+            "advanced/opentelemetry.md",
+            "advanced/opentelemetry.md"
+          ]
+        },
+        {
+          "id": "q104",
+          "rank": 1,
+          "retrieved": [
+            "deployment/concepts.md",
+            "deployment/manually.md",
+            "deployment/server-workers.md",
+            "deployment/docker.md",
+            "deployment/concepts.md"
+          ]
+        },
+        {
+          "id": "q105",
+          "rank": 1,
+          "retrieved": [
+            "deployment/https.md",
+            "deployment/https.md",
+            "deployment/concepts.md",
+            "deployment/https.md",
+            "deployment/https.md"
+          ]
+        },
+        {
+          "id": "q106",
+          "rank": 1,
+          "retrieved": [
+            "deployment/manually.md",
+            "deployment/manually.md",
+            "deployment/manually.md",
+            "deployment/concepts.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q107",
+          "rank": 1,
+          "retrieved": [
+            "deployment/versions.md",
+            "fastapi-cli.md",
+            "deployment/versions.md",
+            "deployment/versions.md",
+            "tutorial/index.md"
+          ]
+        },
+        {
+          "id": "q108",
+          "rank": 1,
+          "retrieved": [
+            "deployment/fastapicloud.md",
+            "deployment/cloud.md",
+            "tutorial/first-steps.md",
+            "deployment/fastapicloud.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q109",
+          "rank": 1,
+          "retrieved": [
+            "deployment/cloud.md",
+            "tutorial/first-steps.md",
+            "deployment/fastapicloud.md",
+            "index.md",
+            "ai-development.md"
+          ]
+        },
+        {
+          "id": "q110",
+          "rank": 1,
+          "retrieved": [
+            "async.md",
+            "tutorial/first-steps.md",
+            "async.md",
+            "tutorial/dependencies/index.md",
+            "async.md"
+          ]
+        },
+        {
+          "id": "q111",
+          "rank": 1,
+          "retrieved": [
+            "python-types.md",
+            "python-types.md",
+            "python-types.md",
+            "features.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q112",
+          "rank": 1,
+          "retrieved": [
+            "benchmarks.md",
+            "benchmarks.md",
+            "benchmarks.md",
+            "alternatives.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q113",
+          "rank": 3,
+          "retrieved": [
+            "advanced/index.md",
+            "about/index.md",
+            "features.md",
+            "advanced/index.md",
+            "features.md"
+          ]
+        },
+        {
+          "id": "q114",
+          "rank": 1,
+          "retrieved": [
+            "fastapi-cli.md",
+            "index.md",
+            "deployment/manually.md",
+            "fastapi-cli.md",
+            "ai-development.md"
+          ]
+        },
+        {
+          "id": "q115",
+          "rank": 3,
+          "retrieved": [
+            "advanced/settings.md",
+            "tutorial/frontend.md",
+            "environment-variables.md",
+            "advanced/settings.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q116",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "features.md"
+          ]
+        },
+        {
+          "id": "q117",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q118",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/path-params.md"
+          ]
+        },
+        {
+          "id": "q119",
+          "rank": 3,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params.md",
+            "tutorial/path-params.md"
+          ]
+        },
+        {
+          "id": "q120",
+          "rank": 5,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/header-param-models.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q121",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q122",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/middleware.md",
+            "tutorial/middleware.md",
+            "advanced/response-headers.md",
+            "tutorial/middleware.md",
+            "advanced/response-headers.md"
+          ]
+        }
+      ]
+    },
+    "hybrid + dedup": {
+      "metrics": {
+        "n": 122,
+        "k": 5,
+        "hit@1": 0.795,
+        "hit@3": 0.951,
+        "hit@5": 0.975,
+        "mrr": 0.872
+      },
+      "rows": [
+        {
+          "id": "q001",
+          "rank": 2,
+          "retrieved": [
+            "advanced/strict-content-type.md",
+            "tutorial/body.md",
+            "tutorial/schema-extra-example.md",
+            "features.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q002",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body.md",
+            "tutorial/body-fields.md",
+            "tutorial/query-param-models.md",
+            "tutorial/security/get-current-user.md",
+            "tutorial/response-model.md"
+          ]
+        },
+        {
+          "id": "q003",
+          "rank": 4,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "how-to/custom-request-and-route.md",
+            "advanced/dataclasses.md",
+            "tutorial/body-multiple-params.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q004",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-multiple-params.md",
+            "tutorial/body.md",
+            "tutorial/body-nested-models.md",
+            "tutorial/body-fields.md",
+            "tutorial/stream-json-lines.md"
+          ]
+        },
+        {
+          "id": "q005",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-fields.md",
+            "advanced/json-base64-bytes.md",
+            "tutorial/request-form-models.md",
+            "tutorial/body-multiple-params.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q006",
+          "rank": null,
+          "retrieved": [
+            "tutorial/body.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "advanced/strict-content-type.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/stream-json-lines.md"
+          ]
+        },
+        {
+          "id": "q007",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-updates.md",
+            "tutorial/sql-databases.md",
+            "tutorial/request-form-models.md",
+            "advanced/generate-clients.md",
+            "tutorial/server-sent-events.md"
+          ]
+        },
+        {
+          "id": "q008",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/path-params.md",
+            "tutorial/header-param-models.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/query-param-models.md"
+          ]
+        },
+        {
+          "id": "q009",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/security/get-current-user.md",
+            "features.md",
+            "advanced/security/http-basic-auth.md",
+            "tutorial/dependencies/index.md"
+          ]
+        },
+        {
+          "id": "q010",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/static-files.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/path-params-numeric-validations.md"
+          ]
+        },
+        {
+          "id": "q011",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/query-param-models.md",
+            "tutorial/query-params.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/header-param-models.md",
+            "tutorial/cookie-param-models.md"
+          ]
+        },
+        {
+          "id": "q012",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/body.md",
+            "tutorial/query-params-str-validations.md",
+            "index.md",
+            "tutorial/schema-extra-example.md"
+          ]
+        },
+        {
+          "id": "q013",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "features.md",
+            "tutorial/query-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q014",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/header-params.md",
+            "tutorial/query-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q015",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "index.md",
+            "tutorial/dependencies/classes-as-dependencies.md"
+          ]
+        },
+        {
+          "id": "q016",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/query-param-models.md",
+            "tutorial/cookie-params.md"
+          ]
+        },
+        {
+          "id": "q017",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/body-fields.md",
+            "advanced/opentelemetry.md"
+          ]
+        },
+        {
+          "id": "q018",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/header-param-models.md",
+            "tutorial/body.md",
+            "tutorial/extra-models.md"
+          ]
+        },
+        {
+          "id": "q019",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/header-params.md",
+            "advanced/strict-content-type.md",
+            "advanced/response-headers.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/header-param-models.md"
+          ]
+        },
+        {
+          "id": "q020",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/header-param-models.md",
+            "tutorial/header-params.md",
+            "advanced/response-headers.md",
+            "tutorial/path-params.md",
+            "advanced/stream-data.md"
+          ]
+        },
+        {
+          "id": "q021",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cookie-params.md",
+            "advanced/websockets.md",
+            "tutorial/cookie-param-models.md",
+            "advanced/response-cookies.md",
+            "advanced/strict-content-type.md"
+          ]
+        },
+        {
+          "id": "q022",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-forms.md",
+            "tutorial/request-files.md",
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-form-models.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q023",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-files.md",
+            "advanced/request-body-limits.md",
+            "tutorial/request-forms-and-files.md",
+            "reference/uploadfile.md",
+            "advanced/stream-data.md"
+          ]
+        },
+        {
+          "id": "q024",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-files.md",
+            "tutorial/request-forms-and-files.md",
+            "advanced/request-body-limits.md",
+            "tutorial/background-tasks.md",
+            "tutorial/bigger-applications.md"
+          ]
+        },
+        {
+          "id": "q025",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-files.md",
+            "advanced/request-body-limits.md",
+            "tutorial/request-forms.md",
+            "tutorial/request-form-models.md"
+          ]
+        },
+        {
+          "id": "q026",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/response-model.md",
+            "how-to/conditional-openapi.md",
+            "advanced/security/http-basic-auth.md",
+            "tutorial/sql-databases.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q027",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/response-model.md",
+            "how-to/separate-openapi-schemas.md",
+            "advanced/additional-responses.md",
+            "tutorial/sql-databases.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q028",
+          "rank": 2,
+          "retrieved": [
+            "advanced/additional-status-codes.md",
+            "tutorial/response-status-code.md",
+            "advanced/response-change-status-code.md",
+            "tutorial/handling-errors.md",
+            "reference/status.md"
+          ]
+        },
+        {
+          "id": "q029",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/frontend.md",
+            "advanced/custom-response.md",
+            "advanced/response-directly.md",
+            "advanced/strict-content-type.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q030",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-cookies.md",
+            "advanced/response-headers.md",
+            "reference/response.md",
+            "advanced/response-change-status-code.md",
+            "tutorial/cookie-param-models.md"
+          ]
+        },
+        {
+          "id": "q031",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-headers.md",
+            "advanced/custom-response.md",
+            "tutorial/handling-errors.md",
+            "tutorial/middleware.md",
+            "reference/responses.md"
+          ]
+        },
+        {
+          "id": "q032",
+          "rank": 1,
+          "retrieved": [
+            "advanced/stream-data.md",
+            "advanced/custom-response.md",
+            "advanced/request-body-limits.md",
+            "deployment/concepts.md",
+            "tutorial/request-files.md"
+          ]
+        },
+        {
+          "id": "q033",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/server-sent-events.md",
+            "reference/sse.md",
+            "tutorial/stream-json-lines.md",
+            "tutorial/cors.md",
+            "advanced/openapi-webhooks.md"
+          ]
+        },
+        {
+          "id": "q034",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "advanced/additional-responses.md",
+            "tutorial/frontend.md",
+            "tutorial/security/first-steps.md",
+            "advanced/additional-status-codes.md"
+          ]
+        },
+        {
+          "id": "q035",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "tutorial/response-model.md",
+            "tutorial/query-params-str-validations.md",
+            "advanced/using-request-directly.md",
+            "advanced/strict-content-type.md"
+          ]
+        },
+        {
+          "id": "q036",
+          "rank": 2,
+          "retrieved": [
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/dependencies-with-yield.md",
+            "advanced/lifespan.md",
+            "tutorial/sql-databases.md",
+            "advanced/websockets.md"
+          ]
+        },
+        {
+          "id": "q037",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "advanced/security/oauth2-scopes.md",
+            "reference/request.md",
+            "tutorial/dependencies/index.md"
+          ]
+        },
+        {
+          "id": "q038",
+          "rank": null,
+          "retrieved": [
+            "tutorial/frontend.md",
+            "tutorial/security/first-steps.md",
+            "advanced/lifespan.md",
+            "advanced/strict-content-type.md",
+            "tutorial/bigger-applications.md"
+          ]
+        },
+        {
+          "id": "q039",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/dependencies/sub-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/dependencies-with-yield.md",
+            "advanced/testing-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md"
+          ]
+        },
+        {
+          "id": "q040",
+          "rank": 1,
+          "retrieved": [
+            "advanced/testing-dependencies.md",
+            "tutorial/security/get-current-user.md",
+            "tutorial/security/simple-oauth2.md",
+            "advanced/testing-lifespan.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q041",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/testing.md",
+            "advanced/async-tests.md",
+            "advanced/testing-lifespan.md",
+            "deployment/versions.md",
+            "reference/testclient.md"
+          ]
+        },
+        {
+          "id": "q042",
+          "rank": 1,
+          "retrieved": [
+            "advanced/async-tests.md",
+            "tutorial/testing.md",
+            "async.md",
+            "tutorial/request-files.md",
+            "tutorial/background-tasks.md"
+          ]
+        },
+        {
+          "id": "q043",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/first-steps.md",
+            "tutorial/security/simple-oauth2.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/index.md",
+            "advanced/security/oauth2-scopes.md"
+          ]
+        },
+        {
+          "id": "q044",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/simple-oauth2.md",
+            "advanced/security/oauth2-scopes.md",
+            "tutorial/security/first-steps.md",
+            "advanced/security/http-basic-auth.md"
+          ]
+        },
+        {
+          "id": "q045",
+          "rank": 1,
+          "retrieved": [
+            "advanced/security/http-basic-auth.md",
+            "tutorial/security/simple-oauth2.md",
+            "index.md",
+            "tutorial/security/first-steps.md",
+            "tutorial/security/oauth2-jwt.md"
+          ]
+        },
+        {
+          "id": "q046",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cors.md",
+            "tutorial/frontend.md",
+            "advanced/strict-content-type.md",
+            "project-generation.md",
+            "advanced/websockets.md"
+          ]
+        },
+        {
+          "id": "q047",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/middleware.md",
+            "advanced/middleware.md",
+            "advanced/opentelemetry.md",
+            "tutorial/cors.md",
+            "tutorial/path-operation-configuration.md"
+          ]
+        },
+        {
+          "id": "q048",
+          "rank": 2,
+          "retrieved": [
+            "deployment/concepts.md",
+            "advanced/lifespan.md",
+            "advanced/async-tests.md",
+            "tutorial/dependencies/dependencies-with-yield.md",
+            "tutorial/sql-databases.md"
+          ]
+        },
+        {
+          "id": "q049",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/bigger-applications.md",
+            "tutorial/frontend.md",
+            "tutorial/testing.md",
+            "advanced/behind-a-proxy.md",
+            "advanced/request-body-limits.md"
+          ]
+        },
+        {
+          "id": "q050",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/background-tasks.md",
+            "reference/sse.md",
+            "tutorial/response-model.md",
+            "tutorial/server-sent-events.md",
+            "tutorial/stream-json-lines.md"
+          ]
+        },
+        {
+          "id": "q051",
+          "rank": 1,
+          "retrieved": [
+            "advanced/settings.md",
+            "environment-variables.md",
+            "how-to/conditional-openapi.md",
+            "tutorial/frontend.md",
+            "tutorial/security/oauth2-jwt.md"
+          ]
+        },
+        {
+          "id": "q052",
+          "rank": 4,
+          "retrieved": [
+            "reference/staticfiles.md",
+            "how-to/custom-docs-ui-assets.md",
+            "advanced/templates.md",
+            "tutorial/static-files.md",
+            "tutorial/frontend.md"
+          ]
+        },
+        {
+          "id": "q053",
+          "rank": 1,
+          "retrieved": [
+            "advanced/websockets.md",
+            "advanced/opentelemetry.md",
+            "reference/websockets.md",
+            "advanced/testing-websockets.md",
+            "reference/httpconnection.md"
+          ]
+        },
+        {
+          "id": "q054",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/dependencies/index.md",
+            "async.md",
+            "tutorial/first-steps.md",
+            "tutorial/background-tasks.md",
+            "tutorial/stream-json-lines.md"
+          ]
+        },
+        {
+          "id": "q055",
+          "rank": 1,
+          "retrieved": [
+            "how-to/conditional-openapi.md",
+            "tutorial/metadata.md",
+            "how-to/custom-docs-ui-assets.md",
+            "advanced/behind-a-proxy.md",
+            "tutorial/frontend.md"
+          ]
+        },
+        {
+          "id": "q056",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/metadata.md",
+            "how-to/extending-openapi.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/query-params-str-validations.md",
+            "how-to/conditional-openapi.md"
+          ]
+        },
+        {
+          "id": "q057",
+          "rank": 1,
+          "retrieved": [
+            "deployment/docker.md",
+            "tutorial/first-steps.md",
+            "advanced/openapi-callbacks.md",
+            "advanced/lifespan.md",
+            "advanced/websockets.md"
+          ]
+        },
+        {
+          "id": "q058",
+          "rank": 1,
+          "retrieved": [
+            "deployment/server-workers.md",
+            "deployment/concepts.md",
+            "deployment/docker.md",
+            "deployment/manually.md",
+            "tutorial/background-tasks.md"
+          ]
+        },
+        {
+          "id": "q059",
+          "rank": 1,
+          "retrieved": [
+            "advanced/behind-a-proxy.md",
+            "how-to/custom-docs-ui-assets.md",
+            "deployment/docker.md",
+            "how-to/conditional-openapi.md",
+            "tutorial/frontend.md"
+          ]
+        },
+        {
+          "id": "q060",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/sql-databases.md",
+            "advanced/lifespan.md",
+            "tutorial/first-steps.md",
+            "advanced/advanced-dependencies.md",
+            "project-generation.md"
+          ]
+        },
+        {
+          "id": "q061",
+          "rank": 3,
+          "retrieved": [
+            "ai-development.md",
+            "fastapi-cli.md",
+            "tutorial/first-steps.md",
+            "index.md",
+            "deployment/docker.md"
+          ]
+        },
+        {
+          "id": "q062",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/debugging.md",
+            "tutorial/testing.md",
+            "async.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/index.md"
+          ]
+        },
+        {
+          "id": "q063",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/body-updates.md",
+            "tutorial/encoder.md",
+            "tutorial/extra-data-types.md",
+            "tutorial/first-steps.md",
+            "tutorial/response-model.md"
+          ]
+        },
+        {
+          "id": "q064",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/extra-data-types.md",
+            "index.md",
+            "features.md",
+            "tutorial/body.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q065",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/schema-extra-example.md",
+            "tutorial/body.md",
+            "how-to/custom-request-and-route.md",
+            "index.md",
+            "advanced/openapi-callbacks.md"
+          ]
+        },
+        {
+          "id": "q066",
+          "rank": 2,
+          "retrieved": [
+            "how-to/general.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/metadata.md",
+            "tutorial/bigger-applications.md",
+            "how-to/extending-openapi.md"
+          ]
+        },
+        {
+          "id": "q067",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-operation-configuration.md",
+            "how-to/general.md",
+            "tutorial/query-params-str-validations.md",
+            "advanced/behind-a-proxy.md",
+            "how-to/conditional-openapi.md"
+          ]
+        },
+        {
+          "id": "q068",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cookie-param-models.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/query-param-models.md",
+            "tutorial/header-param-models.md",
+            "tutorial/extra-models.md"
+          ]
+        },
+        {
+          "id": "q069",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "tutorial/request-forms.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/body-fields.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q070",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/get-current-user.md",
+            "tutorial/path-params.md",
+            "tutorial/security/simple-oauth2.md",
+            "advanced/using-request-directly.md",
+            "advanced/security/oauth2-scopes.md"
+          ]
+        },
+        {
+          "id": "q071",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/index.md",
+            "features.md",
+            "advanced/security/oauth2-scopes.md",
+            "reference/security/index.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q072",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/security/oauth2-jwt.md",
+            "advanced/security/oauth2-scopes.md",
+            "tutorial/security/first-steps.md",
+            "tutorial/security/simple-oauth2.md",
+            "how-to/conditional-openapi.md"
+          ]
+        },
+        {
+          "id": "q073",
+          "rank": 2,
+          "retrieved": [
+            "advanced/security/http-basic-auth.md",
+            "how-to/authentication-error-status-code.md",
+            "tutorial/security/first-steps.md",
+            "tutorial/security/simple-oauth2.md",
+            "reference/status.md"
+          ]
+        },
+        {
+          "id": "q074",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/dependencies/sub-dependencies.md",
+            "tutorial/dependencies/index.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "alternatives.md",
+            "features.md"
+          ]
+        },
+        {
+          "id": "q075",
+          "rank": 1,
+          "retrieved": [
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/index.md",
+            "reference/dependencies.md",
+            "tutorial/security/first-steps.md"
+          ]
+        },
+        {
+          "id": "q076",
+          "rank": 1,
+          "retrieved": [
+            "advanced/additional-responses.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/path-operation-configuration.md",
+            "advanced/custom-response.md",
+            "advanced/response-directly.md"
+          ]
+        },
+        {
+          "id": "q077",
+          "rank": 1,
+          "retrieved": [
+            "advanced/additional-status-codes.md",
+            "advanced/response-change-status-code.md",
+            "tutorial/response-status-code.md",
+            "advanced/custom-response.md",
+            "tutorial/path-operation-configuration.md"
+          ]
+        },
+        {
+          "id": "q078",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-change-status-code.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/response-status-code.md",
+            "advanced/additional-status-codes.md",
+            "advanced/path-operation-advanced-configuration.md"
+          ]
+        },
+        {
+          "id": "q079",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-directly.md",
+            "advanced/custom-response.md",
+            "advanced/additional-status-codes.md",
+            "advanced/response-cookies.md",
+            "reference/responses.md"
+          ]
+        },
+        {
+          "id": "q080",
+          "rank": 1,
+          "retrieved": [
+            "advanced/custom-response.md",
+            "tutorial/first-steps.md",
+            "advanced/response-directly.md",
+            "tutorial/frontend.md",
+            "reference/responses.md"
+          ]
+        },
+        {
+          "id": "q081",
+          "rank": 1,
+          "retrieved": [
+            "advanced/json-base64-bytes.md",
+            "advanced/stream-data.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/handling-errors.md",
+            "reference/responses.md"
+          ]
+        },
+        {
+          "id": "q082",
+          "rank": 1,
+          "retrieved": [
+            "advanced/templates.md",
+            "tutorial/frontend.md",
+            "reference/templating.md",
+            "index.md",
+            "how-to/custom-docs-ui-assets.md"
+          ]
+        },
+        {
+          "id": "q083",
+          "rank": 1,
+          "retrieved": [
+            "advanced/sub-applications.md",
+            "advanced/behind-a-proxy.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/static-files.md",
+            "advanced/lifespan.md"
+          ]
+        },
+        {
+          "id": "q084",
+          "rank": 1,
+          "retrieved": [
+            "advanced/wsgi.md",
+            "fastapi-cli.md",
+            "alternatives.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q085",
+          "rank": 2,
+          "retrieved": [
+            "reference/request.md",
+            "advanced/using-request-directly.md",
+            "tutorial/body.md",
+            "reference/parameters.md",
+            "advanced/path-operation-advanced-configuration.md"
+          ]
+        },
+        {
+          "id": "q086",
+          "rank": 1,
+          "retrieved": [
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/query-params-str-validations.md",
+            "how-to/extending-openapi.md",
+            "advanced/generate-clients.md",
+            "tutorial/response-model.md"
+          ]
+        },
+        {
+          "id": "q087",
+          "rank": 1,
+          "retrieved": [
+            "advanced/dataclasses.md",
+            "tutorial/body.md",
+            "tutorial/extra-models.md",
+            "python-types.md",
+            "tutorial/testing.md"
+          ]
+        },
+        {
+          "id": "q088",
+          "rank": 1,
+          "retrieved": [
+            "advanced/request-body-limits.md",
+            "tutorial/request-files.md",
+            "tutorial/handling-errors.md",
+            "tutorial/query-params-str-validations.md",
+            "advanced/advanced-dependencies.md"
+          ]
+        },
+        {
+          "id": "q089",
+          "rank": 1,
+          "retrieved": [
+            "advanced/strict-content-type.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/body.md",
+            "index.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q090",
+          "rank": 1,
+          "retrieved": [
+            "advanced/openapi-webhooks.md",
+            "tutorial/body.md",
+            "advanced/openapi-callbacks.md",
+            "tutorial/security/first-steps.md",
+            "advanced/generate-clients.md"
+          ]
+        },
+        {
+          "id": "q091",
+          "rank": 1,
+          "retrieved": [
+            "advanced/openapi-callbacks.md",
+            "tutorial/schema-extra-example.md",
+            "how-to/separate-openapi-schemas.md",
+            "advanced/response-directly.md",
+            "advanced/additional-responses.md"
+          ]
+        },
+        {
+          "id": "q092",
+          "rank": 1,
+          "retrieved": [
+            "advanced/generate-clients.md",
+            "alternatives.md",
+            "project-generation.md",
+            "tutorial/testing.md",
+            "ai-development.md"
+          ]
+        },
+        {
+          "id": "q093",
+          "rank": 1,
+          "retrieved": [
+            "how-to/configure-swagger-ui.md",
+            "how-to/custom-docs-ui-assets.md",
+            "tutorial/first-steps.md",
+            "index.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q094",
+          "rank": 1,
+          "retrieved": [
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/configure-swagger-ui.md",
+            "tutorial/first-steps.md",
+            "deployment/docker.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q095",
+          "rank": 1,
+          "retrieved": [
+            "how-to/extending-openapi.md",
+            "alternatives.md",
+            "tutorial/schema-extra-example.md",
+            "advanced/generate-clients.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q096",
+          "rank": 1,
+          "retrieved": [
+            "how-to/separate-openapi-schemas.md",
+            "tutorial/schema-extra-example.md",
+            "how-to/extending-openapi.md",
+            "tutorial/response-model.md",
+            "advanced/additional-responses.md"
+          ]
+        },
+        {
+          "id": "q097",
+          "rank": 1,
+          "retrieved": [
+            "how-to/custom-request-and-route.md",
+            "reference/apirouter.md",
+            "tutorial/bigger-applications.md",
+            "advanced/custom-response.md",
+            "advanced/openapi-callbacks.md"
+          ]
+        },
+        {
+          "id": "q098",
+          "rank": 1,
+          "retrieved": [
+            "how-to/graphql.md",
+            "tutorial/sql-databases.md",
+            "index.md",
+            "tutorial/first-steps.md",
+            "advanced/dataclasses.md"
+          ]
+        },
+        {
+          "id": "q099",
+          "rank": 1,
+          "retrieved": [
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "advanced/settings.md",
+            "index.md",
+            "deployment/docker.md",
+            "tutorial/body-updates.md"
+          ]
+        },
+        {
+          "id": "q100",
+          "rank": 3,
+          "retrieved": [
+            "tutorial/testing.md",
+            "deployment/concepts.md",
+            "how-to/testing-database.md",
+            "advanced/async-tests.md",
+            "tutorial/sql-databases.md"
+          ]
+        },
+        {
+          "id": "q101",
+          "rank": 1,
+          "retrieved": [
+            "advanced/testing-websockets.md",
+            "advanced/websockets.md",
+            "advanced/opentelemetry.md",
+            "reference/websockets.md",
+            "features.md"
+          ]
+        },
+        {
+          "id": "q102",
+          "rank": null,
+          "retrieved": [
+            "advanced/async-tests.md",
+            "tutorial/testing.md",
+            "advanced/lifespan.md",
+            "deployment/concepts.md",
+            "tutorial/dependencies/dependencies-with-yield.md"
+          ]
+        },
+        {
+          "id": "q103",
+          "rank": 1,
+          "retrieved": [
+            "advanced/opentelemetry.md",
+            "deployment/docker.md",
+            "how-to/custom-docs-ui-assets.md",
+            "advanced/generate-clients.md",
+            "advanced/lifespan.md"
+          ]
+        },
+        {
+          "id": "q104",
+          "rank": 1,
+          "retrieved": [
+            "deployment/concepts.md",
+            "deployment/manually.md",
+            "deployment/server-workers.md",
+            "deployment/docker.md",
+            "deployment/index.md"
+          ]
+        },
+        {
+          "id": "q105",
+          "rank": 1,
+          "retrieved": [
+            "deployment/https.md",
+            "deployment/concepts.md",
+            "deployment/docker.md",
+            "advanced/behind-a-proxy.md",
+            "tutorial/security/first-steps.md"
+          ]
+        },
+        {
+          "id": "q106",
+          "rank": 1,
+          "retrieved": [
+            "deployment/manually.md",
+            "deployment/concepts.md",
+            "index.md",
+            "tutorial/debugging.md",
+            "fastapi-cli.md"
+          ]
+        },
+        {
+          "id": "q107",
+          "rank": 1,
+          "retrieved": [
+            "deployment/versions.md",
+            "fastapi-cli.md",
+            "tutorial/index.md",
+            "ai-development.md",
+            "async.md"
+          ]
+        },
+        {
+          "id": "q108",
+          "rank": 1,
+          "retrieved": [
+            "deployment/fastapicloud.md",
+            "deployment/cloud.md",
+            "tutorial/first-steps.md",
+            "ai-development.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q109",
+          "rank": 1,
+          "retrieved": [
+            "deployment/cloud.md",
+            "tutorial/first-steps.md",
+            "deployment/fastapicloud.md",
+            "index.md",
+            "ai-development.md"
+          ]
+        },
+        {
+          "id": "q110",
+          "rank": 1,
+          "retrieved": [
+            "async.md",
+            "tutorial/first-steps.md",
+            "tutorial/dependencies/index.md",
+            "tutorial/stream-json-lines.md",
+            "tutorial/server-sent-events.md"
+          ]
+        },
+        {
+          "id": "q111",
+          "rank": 1,
+          "retrieved": [
+            "python-types.md",
+            "features.md",
+            "alternatives.md",
+            "tutorial/testing.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q112",
+          "rank": 1,
+          "retrieved": [
+            "benchmarks.md",
+            "alternatives.md",
+            "index.md",
+            "tutorial/path-params.md",
+            "about/index.md"
+          ]
+        },
+        {
+          "id": "q113",
+          "rank": 3,
+          "retrieved": [
+            "advanced/index.md",
+            "about/index.md",
+            "features.md",
+            "alternatives.md",
+            "how-to/separate-openapi-schemas.md"
+          ]
+        },
+        {
+          "id": "q114",
+          "rank": 1,
+          "retrieved": [
+            "fastapi-cli.md",
+            "index.md",
+            "deployment/manually.md",
+            "ai-development.md",
+            "deployment/docker.md"
+          ]
+        },
+        {
+          "id": "q115",
+          "rank": 3,
+          "retrieved": [
+            "advanced/settings.md",
+            "tutorial/frontend.md",
+            "environment-variables.md",
+            "how-to/conditional-openapi.md",
+            "advanced/opentelemetry.md"
+          ]
+        },
+        {
+          "id": "q116",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "features.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/cookie-params.md",
+            "tutorial/body-multiple-params.md"
+          ]
+        },
+        {
+          "id": "q117",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/body.md",
+            "tutorial/query-params.md",
+            "tutorial/body-multiple-params.md"
+          ]
+        },
+        {
+          "id": "q118",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/request-forms-and-files.md"
+          ]
+        },
+        {
+          "id": "q119",
+          "rank": 3,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md",
+            "tutorial/response-model.md",
+            "advanced/advanced-dependencies.md"
+          ]
+        },
+        {
+          "id": "q120",
+          "rank": 5,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/header-param-models.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q121",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "advanced/additional-responses.md",
+            "advanced/custom-response.md",
+            "how-to/authentication-error-status-code.md",
+            "tutorial/response-model.md"
+          ]
+        },
+        {
+          "id": "q122",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/middleware.md",
+            "advanced/response-headers.md",
+            "tutorial/frontend.md",
+            "advanced/custom-response.md",
+            "tutorial/handling-errors.md"
+          ]
+        }
+      ]
+    },
+    "hybrid + rerank + dedup": {
+      "metrics": {
+        "n": 122,
+        "k": 5,
+        "hit@1": 0.672,
+        "hit@3": 0.893,
+        "hit@5": 0.959,
+        "mrr": 0.792
+      },
+      "rows": [
+        {
+          "id": "q001",
+          "rank": null,
+          "retrieved": [
+            "advanced/strict-content-type.md",
+            "tutorial/body-nested-models.md",
+            "advanced/request-body-limits.md",
+            "tutorial/request-forms.md",
+            "tutorial/request-forms-and-files.md"
+          ]
+        },
+        {
+          "id": "q002",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body.md",
+            "tutorial/body-fields.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "tutorial/header-param-models.md",
+            "tutorial/response-model.md"
+          ]
+        },
+        {
+          "id": "q003",
+          "rank": 4,
+          "retrieved": [
+            "tutorial/body.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/security/get-current-user.md",
+            "tutorial/body-multiple-params.md",
+            "tutorial/request-form-models.md"
+          ]
+        },
+        {
+          "id": "q004",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-multiple-params.md",
+            "tutorial/body-nested-models.md",
+            "tutorial/stream-json-lines.md",
+            "advanced/strict-content-type.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q005",
+          "rank": 3,
+          "retrieved": [
+            "advanced/json-base64-bytes.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/body-fields.md",
+            "advanced/settings.md",
+            "how-to/separate-openapi-schemas.md"
+          ]
+        },
+        {
+          "id": "q006",
+          "rank": null,
+          "retrieved": [
+            "advanced/strict-content-type.md",
+            "tutorial/stream-json-lines.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "how-to/custom-request-and-route.md",
+            "tutorial/server-sent-events.md"
+          ]
+        },
+        {
+          "id": "q007",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/body-updates.md",
+            "tutorial/sql-databases.md",
+            "tutorial/request-form-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/header-param-models.md"
+          ]
+        },
+        {
+          "id": "q008",
+          "rank": 4,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/response-model.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q009",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/security/simple-oauth2.md",
+            "tutorial/security/get-current-user.md",
+            "features.md",
+            "advanced/security/oauth2-scopes.md"
+          ]
+        },
+        {
+          "id": "q010",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "advanced/custom-response.md",
+            "tutorial/metadata.md",
+            "reference/parameters.md"
+          ]
+        },
+        {
+          "id": "q011",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/query-param-models.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/header-param-models.md"
+          ]
+        },
+        {
+          "id": "q012",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/body.md",
+            "index.md",
+            "tutorial/query-param-models.md"
+          ]
+        },
+        {
+          "id": "q013",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "index.md",
+            "tutorial/query-params.md",
+            "tutorial/query-param-models.md",
+            "tutorial/cookie-params.md"
+          ]
+        },
+        {
+          "id": "q014",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/header-params.md",
+            "tutorial/query-params.md",
+            "tutorial/query-param-models.md",
+            "tutorial/body-multiple-params.md"
+          ]
+        },
+        {
+          "id": "q015",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/body.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q016",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/query-param-models.md",
+            "how-to/general.md",
+            "tutorial/query-params.md"
+          ]
+        },
+        {
+          "id": "q017",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md",
+            "tutorial/query-params-str-validations.md",
+            "tutorial/query-params.md",
+            "tutorial/body-multiple-params.md"
+          ]
+        },
+        {
+          "id": "q018",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-param-models.md",
+            "tutorial/header-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q019",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/bigger-applications.md",
+            "tutorial/header-params.md",
+            "advanced/response-headers.md",
+            "tutorial/middleware.md",
+            "how-to/custom-request-and-route.md"
+          ]
+        },
+        {
+          "id": "q020",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/header-param-models.md",
+            "tutorial/header-params.md",
+            "advanced/custom-response.md",
+            "advanced/response-headers.md",
+            "advanced/response-change-status-code.md"
+          ]
+        },
+        {
+          "id": "q021",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cookie-params.md",
+            "tutorial/header-params.md",
+            "advanced/websockets.md",
+            "tutorial/schema-extra-example.md",
+            "advanced/response-cookies.md"
+          ]
+        },
+        {
+          "id": "q022",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/request-files.md",
+            "tutorial/request-forms.md",
+            "tutorial/request-forms-and-files.md",
+            "tutorial/request-form-models.md",
+            "tutorial/testing.md"
+          ]
+        },
+        {
+          "id": "q023",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-files.md",
+            "tutorial/request-forms-and-files.md",
+            "advanced/request-body-limits.md",
+            "advanced/json-base64-bytes.md",
+            "advanced/stream-data.md"
+          ]
+        },
+        {
+          "id": "q024",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-files.md",
+            "tutorial/request-forms-and-files.md",
+            "advanced/request-body-limits.md",
+            "reference/uploadfile.md",
+            "advanced/middleware.md"
+          ]
+        },
+        {
+          "id": "q025",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-forms-and-files.md",
+            "advanced/request-body-limits.md",
+            "tutorial/request-files.md",
+            "tutorial/request-form-models.md",
+            "reference/uploadfile.md"
+          ]
+        },
+        {
+          "id": "q026",
+          "rank": 4,
+          "retrieved": [
+            "advanced/response-cookies.md",
+            "how-to/separate-openapi-schemas.md",
+            "tutorial/sql-databases.md",
+            "tutorial/response-model.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q027",
+          "rank": 2,
+          "retrieved": [
+            "how-to/separate-openapi-schemas.md",
+            "tutorial/response-model.md",
+            "advanced/custom-response.md",
+            "tutorial/query-params.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q028",
+          "rank": 3,
+          "retrieved": [
+            "advanced/additional-status-codes.md",
+            "advanced/response-change-status-code.md",
+            "tutorial/response-status-code.md",
+            "tutorial/body.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q029",
+          "rank": 1,
+          "retrieved": [
+            "advanced/custom-response.md",
+            "tutorial/security/simple-oauth2.md",
+            "advanced/strict-content-type.md",
+            "tutorial/request-files.md",
+            "tutorial/server-sent-events.md"
+          ]
+        },
+        {
+          "id": "q030",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-cookies.md",
+            "advanced/response-headers.md",
+            "advanced/response-change-status-code.md",
+            "reference/response.md",
+            "reference/responses.md"
+          ]
+        },
+        {
+          "id": "q031",
+          "rank": 5,
+          "retrieved": [
+            "tutorial/middleware.md",
+            "tutorial/handling-errors.md",
+            "advanced/custom-response.md",
+            "reference/response.md",
+            "advanced/response-headers.md"
+          ]
+        },
+        {
+          "id": "q032",
+          "rank": 1,
+          "retrieved": [
+            "advanced/stream-data.md",
+            "advanced/request-body-limits.md",
+            "advanced/custom-response.md",
+            "reference/sse.md",
+            "tutorial/request-files.md"
+          ]
+        },
+        {
+          "id": "q033",
+          "rank": 2,
+          "retrieved": [
+            "reference/sse.md",
+            "tutorial/server-sent-events.md",
+            "tutorial/stream-json-lines.md",
+            "advanced/openapi-webhooks.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q034",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "tutorial/frontend.md",
+            "advanced/additional-status-codes.md",
+            "tutorial/security/simple-oauth2.md",
+            "tutorial/security/first-steps.md"
+          ]
+        },
+        {
+          "id": "q035",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "advanced/strict-content-type.md",
+            "tutorial/response-model.md",
+            "advanced/custom-response.md",
+            "advanced/response-cookies.md"
+          ]
+        },
+        {
+          "id": "q036",
+          "rank": 2,
+          "retrieved": [
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/dependencies-with-yield.md",
+            "advanced/lifespan.md",
+            "tutorial/sql-databases.md",
+            "advanced/testing-lifespan.md"
+          ]
+        },
+        {
+          "id": "q037",
+          "rank": 2,
+          "retrieved": [
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "advanced/security/oauth2-scopes.md",
+            "async.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q038",
+          "rank": null,
+          "retrieved": [
+            "tutorial/bigger-applications.md",
+            "advanced/lifespan.md",
+            "advanced/opentelemetry.md",
+            "advanced/testing-dependencies.md",
+            "tutorial/security/first-steps.md"
+          ]
+        },
+        {
+          "id": "q039",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/dependencies/sub-dependencies.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "tutorial/dependencies/index.md",
+            "async.md"
+          ]
+        },
+        {
+          "id": "q040",
+          "rank": 1,
+          "retrieved": [
+            "advanced/testing-dependencies.md",
+            "advanced/settings.md",
+            "tutorial/security/get-current-user.md",
+            "tutorial/security/simple-oauth2.md",
+            "advanced/testing-lifespan.md"
+          ]
+        },
+        {
+          "id": "q041",
+          "rank": 2,
+          "retrieved": [
+            "advanced/testing-lifespan.md",
+            "tutorial/testing.md",
+            "advanced/async-tests.md",
+            "deployment/versions.md",
+            "reference/testclient.md"
+          ]
+        },
+        {
+          "id": "q042",
+          "rank": 1,
+          "retrieved": [
+            "advanced/async-tests.md",
+            "async.md",
+            "tutorial/testing.md",
+            "index.md",
+            "advanced/custom-response.md"
+          ]
+        },
+        {
+          "id": "q043",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/first-steps.md",
+            "advanced/security/oauth2-scopes.md",
+            "tutorial/security/simple-oauth2.md",
+            "tutorial/security/oauth2-jwt.md",
+            "tutorial/security/index.md"
+          ]
+        },
+        {
+          "id": "q044",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/oauth2-jwt.md",
+            "advanced/security/oauth2-scopes.md",
+            "tutorial/security/simple-oauth2.md",
+            "index.md",
+            "project-generation.md"
+          ]
+        },
+        {
+          "id": "q045",
+          "rank": 1,
+          "retrieved": [
+            "advanced/security/http-basic-auth.md",
+            "advanced/opentelemetry.md",
+            "tutorial/security/simple-oauth2.md",
+            "features.md",
+            "tutorial/bigger-applications.md"
+          ]
+        },
+        {
+          "id": "q046",
+          "rank": 2,
+          "retrieved": [
+            "advanced/strict-content-type.md",
+            "tutorial/cors.md",
+            "tutorial/handling-errors.md",
+            "tutorial/frontend.md",
+            "tutorial/cookie-param-models.md"
+          ]
+        },
+        {
+          "id": "q047",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/middleware.md",
+            "advanced/middleware.md",
+            "tutorial/cors.md",
+            "how-to/custom-request-and-route.md",
+            "advanced/wsgi.md"
+          ]
+        },
+        {
+          "id": "q048",
+          "rank": 1,
+          "retrieved": [
+            "advanced/lifespan.md",
+            "tutorial/dependencies/dependencies-with-yield.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/sql-databases.md",
+            "deployment/concepts.md"
+          ]
+        },
+        {
+          "id": "q049",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/bigger-applications.md",
+            "advanced/request-body-limits.md",
+            "tutorial/frontend.md",
+            "advanced/behind-a-proxy.md",
+            "tutorial/testing.md"
+          ]
+        },
+        {
+          "id": "q050",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/background-tasks.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/handling-errors.md",
+            "advanced/response-cookies.md",
+            "tutorial/stream-json-lines.md"
+          ]
+        },
+        {
+          "id": "q051",
+          "rank": 1,
+          "retrieved": [
+            "advanced/settings.md",
+            "environment-variables.md",
+            "how-to/conditional-openapi.md",
+            "tutorial/frontend.md",
+            "fastapi-cli.md"
+          ]
+        },
+        {
+          "id": "q052",
+          "rank": 2,
+          "retrieved": [
+            "reference/staticfiles.md",
+            "tutorial/static-files.md",
+            "advanced/templates.md",
+            "how-to/custom-docs-ui-assets.md",
+            "tutorial/frontend.md"
+          ]
+        },
+        {
+          "id": "q053",
+          "rank": 1,
+          "retrieved": [
+            "advanced/websockets.md",
+            "advanced/opentelemetry.md",
+            "reference/websockets.md",
+            "reference/httpconnection.md",
+            "advanced/testing-websockets.md"
+          ]
+        },
+        {
+          "id": "q054",
+          "rank": 1,
+          "retrieved": [
+            "async.md",
+            "tutorial/dependencies/index.md",
+            "tutorial/first-steps.md",
+            "advanced/stream-data.md",
+            "tutorial/background-tasks.md"
+          ]
+        },
+        {
+          "id": "q055",
+          "rank": 1,
+          "retrieved": [
+            "how-to/conditional-openapi.md",
+            "advanced/behind-a-proxy.md",
+            "how-to/custom-docs-ui-assets.md",
+            "tutorial/metadata.md",
+            "tutorial/request-form-models.md"
+          ]
+        },
+        {
+          "id": "q056",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/metadata.md",
+            "how-to/extending-openapi.md",
+            "how-to/custom-docs-ui-assets.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/path-operation-configuration.md"
+          ]
+        },
+        {
+          "id": "q057",
+          "rank": 1,
+          "retrieved": [
+            "deployment/docker.md",
+            "tutorial/first-steps.md",
+            "advanced/lifespan.md",
+            "fastapi-cli.md",
+            "advanced/openapi-callbacks.md"
+          ]
+        },
+        {
+          "id": "q058",
+          "rank": 2,
+          "retrieved": [
+            "deployment/concepts.md",
+            "deployment/server-workers.md",
+            "advanced/lifespan.md",
+            "fastapi-cli.md",
+            "deployment/docker.md"
+          ]
+        },
+        {
+          "id": "q059",
+          "rank": 1,
+          "retrieved": [
+            "advanced/behind-a-proxy.md",
+            "deployment/docker.md",
+            "deployment/https.md",
+            "tutorial/security/first-steps.md",
+            "how-to/conditional-openapi.md"
+          ]
+        },
+        {
+          "id": "q060",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/sql-databases.md",
+            "advanced/lifespan.md",
+            "advanced/advanced-dependencies.md",
+            "project-generation.md",
+            "how-to/testing-database.md"
+          ]
+        },
+        {
+          "id": "q061",
+          "rank": 2,
+          "retrieved": [
+            "fastapi-cli.md",
+            "tutorial/first-steps.md",
+            "index.md",
+            "tutorial/index.md",
+            "ai-development.md"
+          ]
+        },
+        {
+          "id": "q062",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/debugging.md",
+            "tutorial/request-files.md",
+            "tutorial/index.md",
+            "tutorial/testing.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q063",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/extra-data-types.md",
+            "tutorial/encoder.md",
+            "tutorial/body-updates.md",
+            "index.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q064",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/extra-data-types.md",
+            "tutorial/body-nested-models.md",
+            "python-types.md",
+            "features.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q065",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/schema-extra-example.md",
+            "how-to/custom-request-and-route.md",
+            "tutorial/body.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/sql-databases.md"
+          ]
+        },
+        {
+          "id": "q066",
+          "rank": 2,
+          "retrieved": [
+            "how-to/general.md",
+            "tutorial/path-operation-configuration.md",
+            "tutorial/metadata.md",
+            "tutorial/bigger-applications.md",
+            "advanced/generate-clients.md"
+          ]
+        },
+        {
+          "id": "q067",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-operation-configuration.md",
+            "tutorial/query-params-str-validations.md",
+            "how-to/general.md",
+            "tutorial/schema-extra-example.md",
+            "how-to/separate-openapi-schemas.md"
+          ]
+        },
+        {
+          "id": "q068",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/cookie-param-models.md",
+            "tutorial/query-param-models.md",
+            "tutorial/schema-extra-example.md",
+            "tutorial/header-param-models.md",
+            "tutorial/extra-models.md"
+          ]
+        },
+        {
+          "id": "q069",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/request-form-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/request-forms.md",
+            "tutorial/header-param-models.md",
+            "advanced/json-base64-bytes.md"
+          ]
+        },
+        {
+          "id": "q070",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/security/get-current-user.md",
+            "tutorial/path-params.md",
+            "advanced/security/oauth2-scopes.md",
+            "advanced/using-request-directly.md",
+            "tutorial/security/simple-oauth2.md"
+          ]
+        },
+        {
+          "id": "q071",
+          "rank": 2,
+          "retrieved": [
+            "features.md",
+            "tutorial/security/index.md",
+            "advanced/security/oauth2-scopes.md",
+            "reference/security/index.md",
+            "tutorial/security/first-steps.md"
+          ]
+        },
+        {
+          "id": "q072",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/security/oauth2-jwt.md",
+            "advanced/security/oauth2-scopes.md",
+            "tutorial/security/simple-oauth2.md",
+            "tutorial/security/first-steps.md",
+            "reference/security/index.md"
+          ]
+        },
+        {
+          "id": "q073",
+          "rank": 2,
+          "retrieved": [
+            "advanced/security/http-basic-auth.md",
+            "how-to/authentication-error-status-code.md",
+            "tutorial/security/first-steps.md",
+            "tutorial/security/simple-oauth2.md",
+            "reference/status.md"
+          ]
+        },
+        {
+          "id": "q074",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/dependencies/sub-dependencies.md",
+            "tutorial/dependencies/index.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "alternatives.md",
+            "tutorial/security/get-current-user.md"
+          ]
+        },
+        {
+          "id": "q075",
+          "rank": 1,
+          "retrieved": [
+            "advanced/advanced-dependencies.md",
+            "tutorial/dependencies/classes-as-dependencies.md",
+            "tutorial/dependencies/sub-dependencies.md",
+            "tutorial/bigger-applications.md",
+            "reference/dependencies.md"
+          ]
+        },
+        {
+          "id": "q076",
+          "rank": 1,
+          "retrieved": [
+            "advanced/additional-responses.md",
+            "tutorial/path-operation-configuration.md",
+            "advanced/custom-response.md",
+            "advanced/additional-status-codes.md",
+            "advanced/response-directly.md"
+          ]
+        },
+        {
+          "id": "q077",
+          "rank": 2,
+          "retrieved": [
+            "advanced/response-change-status-code.md",
+            "advanced/additional-status-codes.md",
+            "advanced/custom-response.md",
+            "tutorial/response-status-code.md",
+            "tutorial/frontend.md"
+          ]
+        },
+        {
+          "id": "q078",
+          "rank": 1,
+          "retrieved": [
+            "advanced/response-change-status-code.md",
+            "tutorial/response-status-code.md",
+            "advanced/response-cookies.md",
+            "advanced/custom-response.md",
+            "advanced/response-headers.md"
+          ]
+        },
+        {
+          "id": "q079",
+          "rank": 3,
+          "retrieved": [
+            "advanced/response-cookies.md",
+            "advanced/custom-response.md",
+            "advanced/response-directly.md",
+            "advanced/response-headers.md",
+            "advanced/additional-status-codes.md"
+          ]
+        },
+        {
+          "id": "q080",
+          "rank": 1,
+          "retrieved": [
+            "advanced/custom-response.md",
+            "tutorial/request-files.md",
+            "tutorial/stream-json-lines.md",
+            "advanced/response-cookies.md",
+            "tutorial/server-sent-events.md"
+          ]
+        },
+        {
+          "id": "q081",
+          "rank": 1,
+          "retrieved": [
+            "advanced/json-base64-bytes.md",
+            "advanced/request-body-limits.md",
+            "advanced/stream-data.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/request-forms-and-files.md"
+          ]
+        },
+        {
+          "id": "q082",
+          "rank": 1,
+          "retrieved": [
+            "advanced/templates.md",
+            "reference/templating.md",
+            "index.md",
+            "how-to/custom-docs-ui-assets.md",
+            "tutorial/frontend.md"
+          ]
+        },
+        {
+          "id": "q083",
+          "rank": 1,
+          "retrieved": [
+            "advanced/sub-applications.md",
+            "advanced/behind-a-proxy.md",
+            "tutorial/bigger-applications.md",
+            "tutorial/static-files.md",
+            "advanced/lifespan.md"
+          ]
+        },
+        {
+          "id": "q084",
+          "rank": 1,
+          "retrieved": [
+            "advanced/wsgi.md",
+            "alternatives.md",
+            "tutorial/security/oauth2-jwt.md",
+            "benchmarks.md",
+            "tutorial/bigger-applications.md"
+          ]
+        },
+        {
+          "id": "q085",
+          "rank": 2,
+          "retrieved": [
+            "reference/request.md",
+            "advanced/using-request-directly.md",
+            "tutorial/body.md",
+            "reference/parameters.md",
+            "advanced/path-operation-advanced-configuration.md"
+          ]
+        },
+        {
+          "id": "q086",
+          "rank": 1,
+          "retrieved": [
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/query-params-str-validations.md",
+            "how-to/custom-docs-ui-assets.md",
+            "how-to/extending-openapi.md",
+            "tutorial/response-model.md"
+          ]
+        },
+        {
+          "id": "q087",
+          "rank": 3,
+          "retrieved": [
+            "tutorial/extra-models.md",
+            "tutorial/body.md",
+            "advanced/dataclasses.md",
+            "advanced/response-directly.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q088",
+          "rank": 1,
+          "retrieved": [
+            "advanced/request-body-limits.md",
+            "tutorial/handling-errors.md",
+            "advanced/advanced-dependencies.md",
+            "tutorial/body-multiple-params.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q089",
+          "rank": 1,
+          "retrieved": [
+            "advanced/strict-content-type.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "index.md",
+            "tutorial/handling-errors.md",
+            "tutorial/stream-json-lines.md"
+          ]
+        },
+        {
+          "id": "q090",
+          "rank": 2,
+          "retrieved": [
+            "tutorial/body.md",
+            "advanced/openapi-webhooks.md",
+            "tutorial/server-sent-events.md",
+            "advanced/openapi-callbacks.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q091",
+          "rank": 1,
+          "retrieved": [
+            "advanced/openapi-callbacks.md",
+            "tutorial/metadata.md",
+            "how-to/extending-openapi.md",
+            "how-to/separate-openapi-schemas.md",
+            "tutorial/schema-extra-example.md"
+          ]
+        },
+        {
+          "id": "q092",
+          "rank": 1,
+          "retrieved": [
+            "advanced/generate-clients.md",
+            "tutorial/sql-databases.md",
+            "advanced/behind-a-proxy.md",
+            "python-types.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q093",
+          "rank": 1,
+          "retrieved": [
+            "how-to/configure-swagger-ui.md",
+            "tutorial/metadata.md",
+            "how-to/custom-docs-ui-assets.md",
+            "index.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q094",
+          "rank": 1,
+          "retrieved": [
+            "how-to/custom-docs-ui-assets.md",
+            "tutorial/metadata.md",
+            "deployment/docker.md",
+            "how-to/configure-swagger-ui.md",
+            "alternatives.md"
+          ]
+        },
+        {
+          "id": "q095",
+          "rank": 1,
+          "retrieved": [
+            "how-to/extending-openapi.md",
+            "alternatives.md",
+            "advanced/generate-clients.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/metadata.md"
+          ]
+        },
+        {
+          "id": "q096",
+          "rank": 1,
+          "retrieved": [
+            "how-to/separate-openapi-schemas.md",
+            "tutorial/first-steps.md",
+            "advanced/path-operation-advanced-configuration.md",
+            "tutorial/response-model.md",
+            "tutorial/dependencies/index.md"
+          ]
+        },
+        {
+          "id": "q097",
+          "rank": 1,
+          "retrieved": [
+            "how-to/custom-request-and-route.md",
+            "advanced/generate-clients.md",
+            "tutorial/bigger-applications.md",
+            "reference/responses.md",
+            "tutorial/handling-errors.md"
+          ]
+        },
+        {
+          "id": "q098",
+          "rank": 1,
+          "retrieved": [
+            "how-to/graphql.md",
+            "tutorial/sql-databases.md",
+            "tutorial/first-steps.md",
+            "advanced/dataclasses.md",
+            "advanced/using-request-directly.md"
+          ]
+        },
+        {
+          "id": "q099",
+          "rank": 1,
+          "retrieved": [
+            "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+            "tutorial/schema-extra-example.md",
+            "how-to/separate-openapi-schemas.md",
+            "deployment/docker.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q100",
+          "rank": null,
+          "retrieved": [
+            "advanced/testing-lifespan.md",
+            "advanced/testing-dependencies.md",
+            "tutorial/testing.md",
+            "advanced/async-tests.md",
+            "deployment/concepts.md"
+          ]
+        },
+        {
+          "id": "q101",
+          "rank": 1,
+          "retrieved": [
+            "advanced/testing-websockets.md",
+            "advanced/websockets.md",
+            "advanced/opentelemetry.md",
+            "reference/websockets.md",
+            "reference/httpconnection.md"
+          ]
+        },
+        {
+          "id": "q102",
+          "rank": 4,
+          "retrieved": [
+            "advanced/async-tests.md",
+            "advanced/lifespan.md",
+            "tutorial/dependencies/dependencies-with-yield.md",
+            "advanced/testing-lifespan.md",
+            "advanced/advanced-dependencies.md"
+          ]
+        },
+        {
+          "id": "q103",
+          "rank": 1,
+          "retrieved": [
+            "advanced/opentelemetry.md",
+            "tutorial/first-steps.md",
+            "deployment/docker.md",
+            "how-to/custom-docs-ui-assets.md",
+            "reference/fastapi.md"
+          ]
+        },
+        {
+          "id": "q104",
+          "rank": 1,
+          "retrieved": [
+            "deployment/concepts.md",
+            "deployment/server-workers.md",
+            "deployment/docker.md",
+            "deployment/manually.md",
+            "deployment/index.md"
+          ]
+        },
+        {
+          "id": "q105",
+          "rank": 2,
+          "retrieved": [
+            "deployment/concepts.md",
+            "deployment/https.md",
+            "deployment/docker.md",
+            "fastapi-cli.md",
+            "advanced/behind-a-proxy.md"
+          ]
+        },
+        {
+          "id": "q106",
+          "rank": 1,
+          "retrieved": [
+            "deployment/manually.md",
+            "tutorial/debugging.md",
+            "deployment/concepts.md",
+            "tutorial/security/first-steps.md",
+            "advanced/settings.md"
+          ]
+        },
+        {
+          "id": "q107",
+          "rank": 1,
+          "retrieved": [
+            "deployment/versions.md",
+            "fastapi-cli.md",
+            "tutorial/index.md",
+            "deployment/manually.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q108",
+          "rank": 3,
+          "retrieved": [
+            "tutorial/first-steps.md",
+            "index.md",
+            "deployment/fastapicloud.md",
+            "ai-development.md",
+            "deployment/cloud.md"
+          ]
+        },
+        {
+          "id": "q109",
+          "rank": 2,
+          "retrieved": [
+            "ai-development.md",
+            "deployment/cloud.md",
+            "deployment/fastapicloud.md",
+            "tutorial/first-steps.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q110",
+          "rank": 1,
+          "retrieved": [
+            "async.md",
+            "tutorial/dependencies/index.md",
+            "tutorial/first-steps.md",
+            "tutorial/stream-json-lines.md",
+            "tutorial/server-sent-events.md"
+          ]
+        },
+        {
+          "id": "q111",
+          "rank": 1,
+          "retrieved": [
+            "python-types.md",
+            "history-design-future.md",
+            "alternatives.md",
+            "features.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q112",
+          "rank": 1,
+          "retrieved": [
+            "benchmarks.md",
+            "index.md",
+            "alternatives.md",
+            "tutorial/path-params.md",
+            "tutorial/dependencies/index.md"
+          ]
+        },
+        {
+          "id": "q113",
+          "rank": null,
+          "retrieved": [
+            "tutorial/first-steps.md",
+            "advanced/index.md",
+            "deployment/manually.md",
+            "alternatives.md",
+            "tutorial/index.md"
+          ]
+        },
+        {
+          "id": "q114",
+          "rank": 1,
+          "retrieved": [
+            "fastapi-cli.md",
+            "index.md",
+            "deployment/manually.md",
+            "ai-development.md",
+            "tutorial/first-steps.md"
+          ]
+        },
+        {
+          "id": "q115",
+          "rank": 4,
+          "retrieved": [
+            "advanced/opentelemetry.md",
+            "how-to/conditional-openapi.md",
+            "advanced/settings.md",
+            "environment-variables.md",
+            "ai-development.md"
+          ]
+        },
+        {
+          "id": "q116",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/body-multiple-params.md",
+            "features.md",
+            "tutorial/path-params-numeric-validations.md",
+            "index.md"
+          ]
+        },
+        {
+          "id": "q117",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/query-params-str-validations.md",
+            "tutorial/body-multiple-params.md",
+            "tutorial/query-params.md",
+            "tutorial/query-param-models.md",
+            "tutorial/path-params-numeric-validations.md"
+          ]
+        },
+        {
+          "id": "q118",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/path-params.md",
+            "tutorial/path-params-numeric-validations.md",
+            "advanced/response-cookies.md",
+            "advanced/response-change-status-code.md",
+            "tutorial/request-files.md"
+          ]
+        },
+        {
+          "id": "q119",
+          "rank": 4,
+          "retrieved": [
+            "tutorial/query-params.md",
+            "tutorial/response-model.md",
+            "tutorial/path-params-numeric-validations.md",
+            "tutorial/path-params.md",
+            "advanced/response-change-status-code.md"
+          ]
+        },
+        {
+          "id": "q120",
+          "rank": 5,
+          "retrieved": [
+            "tutorial/query-param-models.md",
+            "tutorial/request-form-models.md",
+            "tutorial/header-param-models.md",
+            "tutorial/cookie-param-models.md",
+            "tutorial/body.md"
+          ]
+        },
+        {
+          "id": "q121",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/handling-errors.md",
+            "advanced/custom-response.md",
+            "tutorial/response-model.md",
+            "advanced/response-directly.md",
+            "tutorial/query-params-str-validations.md"
+          ]
+        },
+        {
+          "id": "q122",
+          "rank": 1,
+          "retrieved": [
+            "tutorial/middleware.md",
+            "advanced/response-headers.md",
+            "advanced/middleware.md",
+            "advanced/custom-response.md",
+            "tutorial/cors.md"
+          ]
+        }
+      ]
+    }
+  }
+}
