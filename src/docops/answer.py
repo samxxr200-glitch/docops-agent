@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
 
 import anthropic
@@ -119,17 +120,16 @@ class ClaudeAnswerer:
         # Zero-arg client: picks up ANTHROPIC_API_KEY or an `ant auth login` profile.
         self.client = client or anthropic.Anthropic()
 
-    def answer(self, question: str, hits: list[Hit]) -> Answer:
-        t0 = time.perf_counter()
-        response = self.client.beta.messages.create(
-            model=self.cfg.claude_model,
-            max_tokens=4096,
-            system=SYSTEM_PROMPT,
-            output_config={"effort": self.cfg.claude_effort},
+    def _request(self, question: str, hits: list[Hit]) -> dict:
+        return {
+            "model": self.cfg.claude_model,
+            "max_tokens": 4096,
+            "system": SYSTEM_PROMPT,
+            "output_config": {"effort": self.cfg.claude_effort},
             # If a safety classifier declines, the API retries on a fallback model.
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            messages=[
+            "betas": ["server-side-fallback-2026-07-01"],
+            "fallbacks": "default",
+            "messages": [
                 {
                     "role": "user",
                     "content": [
@@ -138,9 +138,23 @@ class ClaudeAnswerer:
                     ],
                 }
             ],
-        )
-        latency = time.perf_counter() - t0
+        }
 
+    def answer(self, question: str, hits: list[Hit]) -> Answer:
+        t0 = time.perf_counter()
+        response = self.client.beta.messages.create(**self._request(question, hits))
+        return self._to_answer(question, hits, response, time.perf_counter() - t0)
+
+    def stream(self, question: str, hits: list[Hit]) -> Iterator[tuple[str, str | Answer]]:
+        """Yield ("delta", text) as tokens arrive, then ("done", Answer) with citations."""
+        t0 = time.perf_counter()
+        with self.client.beta.messages.stream(**self._request(question, hits)) as s:
+            for text in s.text_stream:
+                yield "delta", text
+            response = s.get_final_message()
+        yield "done", self._to_answer(question, hits, response, time.perf_counter() - t0)
+
+    def _to_answer(self, question: str, hits: list[Hit], response, latency: float) -> Answer:
         parts: list[str] = []
         citations: list[Citation] = []
         seen: set[tuple[str, str]] = set()
